@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solvik — Studio d'Automatisation &amp; Systèmes Produits (FR / TR / EN)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          },
+          colors: {
+            carbon: '#09090B',
+            surface: '#111114',
+            elevated: '#18181B'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
+
+    .dot-matrix {
+      background-image: radial-gradient(rgba(9, 9, 11, 0.11) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
+    }
+    .dark .dot-matrix {
+      background-image: radial-gradient(rgba(161, 161, 170, 0.16) 1px, transparent 1px);
+    }
+
+    .spotlight {
+      background:
+        radial-gradient(65% 45% at 50% -5%, rgba(16, 185, 129, 0.08) 0%, rgba(244, 244, 245, 0.55) 55%, rgba(255, 255, 255, 0) 100%);
+    }
+    .dark .spotlight {
+      background:
+        radial-gradient(55% 40% at 50% -5%, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0) 70%),
+        radial-gradient(35% 30% at 80% 10%, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 70%);
+    }
+
+    .glass-card {
+      box-shadow:
+        0 1px 2px rgba(9, 9, 11, 0.04),
+        0 12px 32px -12px rgba(9, 9, 11, 0.08);
+    }
+    .dark .glass-card {
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+        0 20px 50px -24px rgba(0, 0, 0, 0.72);
+    }
+
+    .beam-line {
+      position: relative;
+      overflow: hidden;
+    }
+    .beam-line::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      left: -45%;
+      background: linear-gradient(90deg, transparent, #10B981, transparent);
+      animation: beamSlide 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes beamSlide {
+      0% { left: -45%; }
+      100% { left: 105%; }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: #E4E4E7;
+      outline: none;
+    }
+    .dark input[type="range"] {
+      background: rgba(161, 161, 170, 0.25);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #059669;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .dark input[type="range"]::-webkit-slider-thumb {
+      background: #10B981;
+      border: 2px solid #09090B;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 dark:bg-carbon dark:text-zinc-100 antialiased selection:bg-emerald-500 selection:text-zinc-950 transition-colors duration-200">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-full bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 px-4 py-2 text-xs font-medium shadow-2xl border border-zinc-800 dark:border-zinc-200">
+    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-carbon/80 border-b border-zinc-200/90 dark:border-white/[0.07]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-8 h-8 rounded-lg bg-zinc-950 dark:bg-white flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M16.5 6.5C15.4 5.4 13.7 4.75 11.75 4.75C8.5 4.75 6.5 6.4 6.5 8.6C6.5 10.95 8.55 11.8 11.95 12.45C15.55 13.15 17.5 14.05 17.5 16.55C17.5 18.95 15.25 20.5 11.85 20.5C9.5 20.5 7.4 19.7 6.1 18.25" class="stroke-white dark:stroke-zinc-950" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="font-display font-bold tracking-tight text-lg text-zinc-950 dark:text-white">Solvik</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium text-zinc-600 dark:text-zinc-400">
+        <a href="#systemes" class="hover:text-zinc-950 dark:hover:text-white transition-colors" data-i18n="nav_systems">Systèmes</a>
+        <a href="#calculateur" class="hover:text-zinc-950 dark:hover:text-white transition-colors" data-i18n="nav_roi">Impact</a>
+        <a href="#methode" class="hover:text-zinc-950 dark:hover:text-white transition-colors" data-i18n="nav_method">Méthode</a>
+        <a href="#faq" class="hover:text-zinc-950 dark:hover:text-white transition-colors">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-surface p-0.5 text-[11px] font-mono font-medium">
+          <button type="button" data-lang="fr" class="lang-btn px-2 py-1 rounded-md transition-colors">FR</button>
+          <button type="button" data-lang="tr" class="lang-btn px-2 py-1 rounded-md transition-colors">TR</button>
+          <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md transition-colors">EN</button>
+        </div>
+
+        <button type="button" id="theme-toggle" aria-label="Changer de thème" class="w-8 h-8 rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-surface flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-elevated transition-colors shadow-sm dark:shadow-none">
+          <span id="theme-icon" class="text-xs">☀</span>
+        </button>
+
+        <a id="nav-wa" href="https://wa.me/905340774648" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 px-3.5 py-1.5 text-xs font-semibold transition-colors shadow-sm">
+          <span>WhatsApp</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative overflow-hidden">
+    <!-- Hero -->
+    <section class="relative spotlight border-b border-zinc-200/90 dark:border-white/[0.07]">
+      <div class="pointer-events-none absolute inset-0 dot-matrix"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-24 sm:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Editorial Copy -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white dark:bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-7 shadow-sm dark:shadow-none">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span data-i18n="hero_badge">Déployé en 5 à 7 jours · Sans abonnement logiciel</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-[54px] font-bold tracking-[-0.035em] text-zinc-950 dark:text-white leading-[1.06]" data-i18n="hero_title">
+              Des systèmes WhatsApp et Workspace <span class="text-zinc-500 dark:text-zinc-500">qui tournent sans vous.</span>
+            </h1>
+
+            <p class="mt-6 text-base sm:text-[17px] text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed" data-i18n="hero_sub">
+              Solvik conçoit et installe trois automatisations prêtes à l'emploi pour les cliniques, grossistes export et PME francophones ou turques — directement sur vos comptes, avec 100 % de propriété.
+            </p>
+
+            <div class="mt-9 flex flex-wrap items-center gap-3">
+              <a href="#systemes" class="inline-flex items-center justify-center rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 px-5 py-3 text-sm font-semibold transition-colors shadow-sm" data-i18n="hero_cta_primary">
+                Explorer les 3 systèmes
+              </a>
+              <a href="https://fass067.github.io/catalogue_whatsapp.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 dark:border-white/15 bg-white hover:bg-zinc-50 dark:bg-white/[0.03] dark:hover:bg-white/[0.06] text-zinc-900 dark:text-zinc-200 px-5 py-3 text-sm font-medium transition-colors shadow-sm dark:shadow-none">
+                <span data-i18n="hero_cta_demo">Ouvrir la démo live</span>
+                <span aria-hidden="true" class="text-zinc-400">↗</span>
+              </a>
+            </div>
+
+            <div class="mt-12 grid grid-cols-3 gap-6 pt-7 border-t border-zinc-200 dark:border-white/[0.08] max-w-lg">
+              <div>
+                <p class="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">5–7 j</p>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1" data-i18n="stat_1">Mise en production</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">0 € / mois</p>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1" data-i18n="stat_2">Sans SaaS propriétaire</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">FR · TR · EN</p>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1" data-i18n="stat_3">Pont Turquie ↔ Europe</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Telemetry Panel (3 Clean Pillars) -->
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-2xl border border-zinc-200/90 dark:border-white/10 bg-white dark:bg-surface p-5">
+              <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-zinc-100 dark:border-white/[0.07]">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span class="text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300">solvik.prod / live-stack</span>
+                </div>
+                <span class="text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20">3/3 ACTIVE</span>
+              </div>
+
+              <div class="space-y-2.5 text-xs">
+                <a href="#sys-01" class="group block rounded-xl border border-zinc-200/70 dark:border-white/[0.07] bg-zinc-50/90 hover:bg-white dark:bg-elevated/70 dark:hover:bg-elevated p-3.5 hover:border-emerald-500/40 transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">01 · Assistant IA WhatsApp &amp; IG</span>
+                    <span class="font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">2 PACKS</span>
+                  </div>
+                  <p class="text-zinc-500 dark:text-zinc-400" data-i18n="tele_1">Pont bilingue FR→TR ou Vente RAG + Google Calendar</p>
+                </a>
+
+                <a href="#sys-02" class="group block rounded-xl border border-zinc-200/70 dark:border-white/[0.07] bg-zinc-50/90 hover:bg-white dark:bg-elevated/70 dark:hover:bg-elevated p-3.5 hover:border-emerald-500/40 transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">02 · Catalogue Mobile WhatsApp</span>
+                    <span class="font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">LIVE ↗</span>
+                  </div>
+                  <p class="text-zinc-500 dark:text-zinc-400" data-i18n="tele_2">PDF → Mini-App 3 langues + panier WhatsApp</p>
+                </a>
+
+                <a href="#sys-03" class="group block rounded-xl border border-zinc-200/70 dark:border-white/[0.07] bg-zinc-50/90 hover:bg-white dark:bg-elevated/70 dark:hover:bg-elevated p-3.5 hover:border-emerald-500/40 transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">03 · Back-Office Workspace</span>
+                    <span class="font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">AUTO 1H</span>
+                  </div>
+                  <p class="text-zinc-500 dark:text-zinc-400" data-i18n="tele_3">Drive/Gmail PDF → Gemini → Sheets &amp; alertes</p>
+                </a>
+              </div>
+
+              <div class="mt-4 pt-3.5 border-t border-zinc-100 dark:border-white/[0.07] flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
+                <span>n8n · Apps Script · Gemini · Meta</span>
+                <span class="text-zinc-900 dark:text-zinc-200 font-medium">100% client-owned</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monochrome Stack Bar -->
+      <div class="border-t border-zinc-200/80 dark:border-white/[0.06] bg-zinc-50/80 dark:bg-white/[0.015]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+          <span class="text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-500" data-i18n="stack_label">Déployé sur votre stack officiel</span>
+          <div class="flex flex-wrap items-center gap-x-7 gap-y-2 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>WhatsApp Cloud API</span>
+            <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>Instagram DM</span>
+            <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>Google Workspace</span>
+            <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>Gemini &amp; OpenAI</span>
+            <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/></svg>n8n</span>
+            <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Telegram</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Flagship Systems -->
+    <section id="systemes" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+      <div class="max-w-2xl mb-16 sm:mb-20">
+        <p class="text-xs font-mono font-medium uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400" data-i18n="sys_kicker">3 Systèmes Prêts à Déployer</p>
+        <h2 class="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-zinc-950 dark:text-white leading-tight" data-i18n="sys_title">
+          Un problème opérationnel précis.<br/>Un système mesurable.
+        </h2>
+      </div>
+
+      <div class="space-y-24 sm:space-y-32">
+
+        <!-- SYSTEM 01 (Fused: 2 Priced Packs + Synced 2-Mode Interactive Stage) -->
+        <article id="sys-01" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <div class="flex items-center gap-3 text-xs font-mono">
+              <span class="px-2 py-0.5 rounded bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-semibold">01</span>
+              <span class="text-zinc-500 dark:text-zinc-400 uppercase tracking-wider" data-i18n="s1_target">Cliniques · Export · Services</span>
+            </div>
+
+            <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white leading-snug" data-i18n="s1_title">
+              Assistant IA WhatsApp &amp; Instagram 24/7
+            </h3>
+
+            <div class="space-y-3.5">
+              <div class="pl-4 border-l-2 border-zinc-300 dark:border-zinc-700">
+                <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1" data-i18n="label_problem">Avant</p>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="s1_prob">
+                  Messages WhatsApp et DM Instagram traités trop tard le soir ou le week-end, traductions manuelles et créneaux vérifiés un par un : les prospects refroidissent.
+                </p>
+              </div>
+              <div class="pl-4 border-l-2 border-emerald-600 dark:border-emerald-500">
+                <p class="text-[11px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1" data-i18n="label_solution">Système Solvik</p>
+                <p class="text-sm text-zinc-800 dark:text-zinc-200 leading-relaxed" data-i18n="s1_sol">
+                  Un même moteur n8n + API officielle Meta décliné en deux packs selon votre niveau d'autonomie : pont bilingue avec alerte équipe ou vente et prise de RDV autonome.
+                </p>
+              </div>
+            </div>
+
+            <!-- 2 Clickable Priced Packs (Syncs the Interactive Demo Stage) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <button type="button" data-pack="bridge" class="pack-card text-left rounded-xl border-2 border-emerald-600 dark:border-emerald-500 bg-emerald-50/50 dark:bg-emerald-500/10 p-3.5 transition-all">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400" data-i18n="p1_name">Pack Essentiel</span>
+                  <span class="font-display font-bold text-base text-zinc-950 dark:text-white tabular-nums">600 €</span>
+                </div>
+                <p class="mt-1.5 text-xs font-semibold text-zinc-900 dark:text-white" data-i18n="p1_sub">Pont WhatsApp FR ↔ TR</p>
+                <p class="mt-1 text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="p1_desc">Réponse 24/7, qualification anti-doublon et fiche résumée en turc sur Telegram.</p>
+                <p class="mt-2 text-[10px] font-mono text-zinc-500 dark:text-zinc-400" data-i18n="pack_once">Déploiement unique</p>
+              </button>
+
+              <button type="button" data-pack="omni" class="pack-card text-left rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50/80 dark:bg-surface hover:border-zinc-400 dark:hover:border-white/25 p-3.5 transition-all">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300" data-i18n="p2_name">Pack Complet</span>
+                  <span class="font-display font-bold text-base text-zinc-950 dark:text-white tabular-nums">1 150 €</span>
+                </div>
+                <p class="mt-1.5 text-xs font-semibold text-zinc-900 dark:text-white" data-i18n="p2_sub">Omnicanal Vente &amp; RDV</p>
+                <p class="mt-1 text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="p2_desc">WhatsApp + Instagram DM, base FAQ (RAG), Google Calendar et relance auto 24 h.</p>
+                <p class="mt-2 text-[10px] font-mono text-zinc-500 dark:text-zinc-400" data-i18n="pack_once">Déploiement unique</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Interactive Stage (2 Synced Modes) -->
+          <div class="lg:col-span-7">
+            <div class="glass-card rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-surface overflow-hidden">
+              <!-- Window Header + Mode Tabs -->
+              <div class="px-4 py-3 border-b border-zinc-200/80 dark:border-white/[0.07] bg-zinc-50 dark:bg-white/[0.02] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-500">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                  <span id="s1-win-title" class="ml-2 text-zinc-700 dark:text-zinc-400">whatsapp-bridge.n8n</span>
+                </div>
+                <div class="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon p-0.5 text-[10px]">
+                  <button type="button" data-pack="bridge" class="mode-tab px-2.5 py-1 rounded-md font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950" data-i18n="tab_bridge">Essentiel · FR → TR</button>
+                  <button type="button" data-pack="omni" class="mode-tab px-2.5 py-1 rounded-md font-medium text-zinc-500 dark:text-zinc-400" data-i18n="tab_omni">Complet · RAG + RDV</button>
+                </div>
+              </div>
+
+              <!-- MODE 1: Bridge FR -> TR -->
+              <div id="stage-bridge" class="p-4 sm:p-5 space-y-4 bg-zinc-50/60 dark:bg-transparent">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
+                    <span class="px-2 py-0.5 rounded border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon text-zinc-700 dark:text-zinc-300">WhatsApp FR</span>
+                    <span class="w-6 h-px bg-zinc-300 dark:bg-zinc-700 beam-line"></span>
+                    <span class="px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-400">Gemini</span>
+                    <span class="w-6 h-px bg-zinc-300 dark:bg-zinc-700 beam-line"></span>
+                    <span class="px-2 py-0.5 rounded border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon text-zinc-700 dark:text-zinc-300">Telegram TR</span>
+                  </div>
+                  <button type="button" id="sim-wa-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 px-3 py-1.5 text-[11px] font-semibold transition-colors shadow-sm">
+                    <span data-i18n="s1_sim_btn">▶ Simuler un lead</span>
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3.5 min-h-[225px] shadow-sm dark:shadow-none">
+                    <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-zinc-100 dark:border-white/[0.06]">
+                      <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-transparent flex items-center justify-center text-[10px] font-semibold text-zinc-700 dark:text-zinc-300">JM</span>
+                        <div>
+                          <p class="text-xs font-semibold text-zinc-950 dark:text-white leading-none">Julien Moreau</p>
+                          <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">WhatsApp · +33 6 12…</p>
+                        </div>
+                      </div>
+                      <span id="sim-wa-status" class="text-[10px] font-mono text-zinc-500 dark:text-zinc-400">Prêt</span>
+                    </div>
+
+                    <div class="rounded-xl rounded-tl-sm bg-zinc-100 dark:bg-elevated p-2.5 text-xs text-zinc-800 dark:text-zinc-300 leading-relaxed">
+                      Bonjour, je cherche une clinique à Istanbul pour une greffe en février. Quel est le tarif tout compris avec hôtel ?
+                    </div>
+
+                    <div id="sim-wa-reply" class="hidden mt-3 rounded-xl rounded-tr-sm bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/25 p-2.5 text-xs text-zinc-900 dark:text-emerald-100 leading-relaxed fade-up">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] font-mono font-semibold text-emerald-700 dark:text-emerald-400">Solvik AI · 2.1s</span>
+                        <span class="text-[10px] text-emerald-600 dark:text-emerald-400">✓✓</span>
+                      </div>
+                      Bonjour Julien ! Nos forfaits tout compris avec hôtel sont disponibles en février. Je transmets votre dossier à notre équipe médicale pour un devis personnalisé rapide.
+                    </div>
+                  </div>
+
+                  <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3.5 min-h-[225px] shadow-sm dark:shadow-none">
+                    <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-zinc-100 dark:border-white/[0.06]">
+                      <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-transparent text-sky-700 dark:text-sky-400 flex items-center justify-center text-[10px] font-bold">TG</span>
+                        <div>
+                          <p class="text-xs font-semibold text-zinc-950 dark:text-white leading-none">Équipe Istanbul</p>
+                          <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">Alerte Telegram (TR)</p>
+                        </div>
+                      </div>
+                      <span id="sim-tg-status" class="text-[10px] font-mono text-zinc-500 dark:text-zinc-400">En attente</span>
+                    </div>
+
+                    <div id="sim-tg-empty" class="py-10 text-center text-xs text-zinc-500 font-mono" data-i18n="s1_tg_wait">
+                      Cliquez « Simuler » pour déclencher l'alerte TR…
+                    </div>
+
+                    <div id="sim-tg-card" class="hidden rounded-xl bg-zinc-50 dark:bg-elevated border border-zinc-200/90 dark:border-white/[0.08] p-3 text-xs space-y-2 fade-up">
+                      <div class="flex items-center justify-between">
+                        <span class="font-semibold text-zinc-950 dark:text-white">🚨 Yeni Lead (FR → TR)</span>
+                        <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-400">KALİFİYE</span>
+                      </div>
+                      <div class="text-zinc-700 dark:text-zinc-300 space-y-1 text-[11px]">
+                        <p><span class="text-zinc-500 dark:text-zinc-400">Müşteri:</span> Julien Moreau</p>
+                        <p><span class="text-zinc-500 dark:text-zinc-400">Niyet:</span> <span class="font-mono text-zinc-900 dark:text-zinc-200">pricing_package</span></p>
+                        <p class="pt-1 border-t border-zinc-200 dark:border-white/[0.06] leading-relaxed">
+                          <span class="text-zinc-500 dark:text-zinc-400">Özet (TR):</span> Şubat ayında saç ekimi ve otel dahil her şey dahil fiyat bilgisi istiyor.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- MODE 2: Omnicanal RAG + Calendar -->
+              <div id="stage-omni" class="hidden p-4 sm:p-5 space-y-4 bg-zinc-50/60 dark:bg-transparent">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon p-0.5 text-[10px] font-mono">
+                    <button type="button" data-channel="ig" class="chan-btn px-2 py-0.5 rounded font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">Instagram DM</button>
+                    <button type="button" data-channel="wa" class="chan-btn px-2 py-0.5 rounded font-medium text-zinc-500 dark:text-zinc-400">WhatsApp</button>
+                  </div>
+                  <button type="button" id="sim-bot-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 px-3 py-1.5 text-[11px] font-semibold transition-colors shadow-sm">
+                    <span data-i18n="s4_sim_btn">▶ Simuler une réservation</span>
+                  </button>
+                </div>
+
+                <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-4 space-y-3 shadow-sm dark:shadow-none">
+                  <div class="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 pb-2 border-b border-zinc-100 dark:border-white/[0.06]">
+                    <span id="bot-chan-label" class="font-semibold text-zinc-900 dark:text-white">Instagram DM · @sarah.studio</span>
+                    <span class="font-mono text-[10px] text-emerald-700 dark:text-emerald-400">RAG + Calendar · 24/7</span>
+                  </div>
+
+                  <div class="rounded-xl rounded-tl-sm bg-zinc-100 dark:bg-elevated p-2.5 text-xs text-zinc-800 dark:text-zinc-300 leading-relaxed max-w-[90%]">
+                    Bonjour ! Vous avez de la dispo jeudi après-midi pour un diagnostic complet ? Et quel est le tarif ?
+                  </div>
+
+                  <div id="bot-reply" class="hidden rounded-xl rounded-tr-sm bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/25 p-2.5 text-xs text-zinc-900 dark:text-emerald-100 leading-relaxed ml-auto max-w-[92%] fade-up">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-[10px] font-mono font-semibold text-emerald-800 dark:text-emerald-400">Base FAQ + Calendar</span>
+                      <span class="text-[10px] text-emerald-600 dark:text-emerald-400">1.8 s</span>
+                    </div>
+                    Le diagnostic complet est à 90 €. Jeudi à 15h00 est disponible — je viens de bloquer le créneau et vous envoyer le rappel automatique.
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px]">
+                  <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3 shadow-sm dark:shadow-none">
+                    <p class="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">FAQ &amp; Tarifs (RAG)</p>
+                    <p id="bot-rag-state" class="mt-1 font-semibold text-zinc-900 dark:text-white">En veille</p>
+                  </div>
+                  <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3 shadow-sm dark:shadow-none">
+                    <p class="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">Google Calendar</p>
+                    <p id="bot-cal-state" class="mt-1 font-semibold text-zinc-900 dark:text-white">Libre · Jeu 15h</p>
+                  </div>
+                  <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3 shadow-sm dark:shadow-none">
+                    <p class="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">Relance 24 h</p>
+                    <p id="bot-fup-state" class="mt-1 font-semibold text-zinc-900 dark:text-white">Prêt</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SYSTEM 02 -->
+        <article id="sys-02" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 order-2 lg:order-1">
+            <div class="glass-card rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-surface p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-center gap-7">
+              <div class="w-[230px] shrink-0 rounded-[36px] p-[7px] bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 shadow-2xl shadow-zinc-900/25 dark:shadow-black/50 border border-white/15">
+                <div class="rounded-[30px] bg-zinc-950 overflow-hidden relative">
+                  <div class="absolute top-2.5 inset-x-0 z-20 flex justify-center">
+                    <span class="w-16 h-4 rounded-full bg-black border border-white/10"></span>
+                  </div>
+
+                  <div class="relative h-[265px] w-full overflow-hidden bg-zinc-900">
+                    <img id="phone-photo" src="data:image/jpeg;base64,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" alt="Aperçu robe satin catalogue mobile Solvik" class="w-full h-full object-cover object-top transition-all duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-black/25"></div>
+                    <span class="absolute top-9 left-3 text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/55 text-white/90 backdrop-blur-md border border-white/10">MM-101</span>
+                    <span class="absolute top-9 right-3 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/95 text-zinc-950">35 € / lot</span>
+                    <div class="absolute bottom-2.5 left-3 right-3 flex items-end justify-between">
+                      <div>
+                        <p class="text-xs font-semibold text-white leading-tight">Robe Satin Drapée</p>
+                        <p id="phone-color-badge" class="text-[10px] text-emerald-400 font-mono mt-0.5">Émeraude · S–XL</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="p-3 bg-zinc-950 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <button type="button" data-color="Émeraude" data-filter="hue-rotate(0deg) saturate(1) brightness(1)" class="swatch-btn w-5 h-5 rounded-full bg-emerald-700 ring-2 ring-offset-2 ring-white ring-offset-zinc-950 transition-transform hover:scale-110" aria-label="Émeraude"></button>
+                        <button type="button" data-color="Bordeaux" data-filter="hue-rotate(175deg) saturate(1.15) brightness(0.95)" class="swatch-btn w-5 h-5 rounded-full bg-rose-900 ring-offset-2 ring-offset-zinc-950 transition-transform hover:scale-110" aria-label="Bordeaux"></button>
+                        <button type="button" data-color="Noir Satin" data-filter="saturate(0.08) brightness(0.75) contrast(1.15)" class="swatch-btn w-5 h-5 rounded-full bg-zinc-700 border border-white/20 ring-offset-2 ring-offset-zinc-950 transition-transform hover:scale-110" aria-label="Noir Satin"></button>
+                      </div>
+                      <span class="text-[10px] font-mono text-zinc-400">FR · TR · EN</span>
+                    </div>
+                    <a href="https://fass067.github.io/catalogue_whatsapp.html" target="_blank" rel="noopener noreferrer" class="block w-full text-center rounded-xl bg-emerald-500 text-zinc-950 py-2 text-[11px] font-semibold hover:bg-emerald-400 transition-colors">
+                      Panier WhatsApp ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-3 text-center sm:text-left max-w-[215px]">
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-mono font-medium text-emerald-700 dark:text-emerald-400">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span data-i18n="s2_live_badge">Démo en ligne</span>
+                </div>
+                <p class="text-sm font-semibold text-zinc-950 dark:text-white leading-snug" data-i18n="s2_live_desc">
+                  6 modèles studio, 18 variantes couleur et commande pré-remplie en 1 clic.
+                </p>
+                <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="s2_swatch_hint">
+                  Testez les pastilles couleur sur le téléphone pour voir le rendu instantané.
+                </p>
+                <p id="swatch-readout" class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 pt-1">MM-101 · Émeraude</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 order-1 lg:order-2 space-y-6">
+            <div class="flex items-center gap-3 text-xs font-mono">
+              <span class="px-2 py-0.5 rounded bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-semibold">02</span>
+              <span class="text-zinc-500 dark:text-zinc-400 uppercase tracking-wider" data-i18n="s2_target">Grossistes textile · Showrooms · B2B</span>
+            </div>
+
+            <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white leading-snug" data-i18n="s2_title">
+              Catalogue PDF → Mini-App Web Mobile WhatsApp
+            </h3>
+
+            <div class="space-y-4">
+              <div class="pl-4 border-l-2 border-zinc-300 dark:border-zinc-700">
+                <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1" data-i18n="label_problem">Avant</p>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="s2_prob">
+                  Envoyer des PDF de 40 Mo sur WhatsApp freine vos acheteurs étrangers : illisibles sur téléphone, références tapées à la main et erreurs de coloris.
+                </p>
+              </div>
+              <div class="pl-4 border-l-2 border-emerald-600 dark:border-emerald-500">
+                <p class="text-[11px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1" data-i18n="label_solution">Système Solvik</p>
+                <p class="text-sm text-zinc-800 dark:text-zinc-200 leading-relaxed" data-i18n="s2_sol">
+                  Transformation de votre PDF en mini-catalogue mobile ultra-rapide (FR / TR / EN) : changement de couleur instantané et panier pré-rempli en 1 clic vers votre WhatsApp.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <a href="https://fass067.github.io/catalogue_whatsapp.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 px-5 py-2.5 text-xs font-semibold transition-colors shadow-sm">
+                <span data-i18n="s2_open_btn">Tester la démo complète</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400" data-i18n="s2_price">À partir de 500 € · unique</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- SYSTEM 03 -->
+        <article id="sys-03" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-5 space-y-6">
+            <div class="flex items-center gap-3 text-xs font-mono">
+              <span class="px-2 py-0.5 rounded bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-semibold">03</span>
+              <span class="text-zinc-500 dark:text-zinc-400 uppercase tracking-wider" data-i18n="s3_target">PME · Cabinets · E-commerce</span>
+            </div>
+
+            <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white leading-snug" data-i18n="s3_title">
+              Back-Office Google Workspace « Zéro logiciel »
+            </h3>
+
+            <div class="space-y-4">
+              <div class="pl-4 border-l-2 border-zinc-300 dark:border-zinc-700">
+                <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1" data-i18n="label_problem">Avant</p>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="s3_prob">
+                  Factures et devis PDF éparpillés entre Gmail et Drive, ressaisie manuelle chaque mois, retards découverts trop tard et abonnements SaaS qui s'empilent.
+                </p>
+              </div>
+              <div class="pl-4 border-l-2 border-emerald-600 dark:border-emerald-500">
+                <p class="text-[11px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1" data-i18n="label_solution">Système Solvik</p>
+                <p class="text-sm text-zinc-800 dark:text-zinc-200 leading-relaxed" data-i18n="s3_sol">
+                  Script Google Workspace + Gemini qui lit vos PDF automatiquement, alimente un tableau de bord multi-devises (EUR / TRY / CHF / USD) et envoie vos alertes d'échéance.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 text-[11px] font-mono text-zinc-600 dark:text-zinc-400 pt-1">
+              <span class="px-2 py-1 rounded-md border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-surface text-zinc-800 dark:text-zinc-300">Drive / Gmail</span>
+              <span class="flex-1 h-px bg-zinc-300 dark:bg-zinc-700 beam-line"></span>
+              <span class="px-2 py-1 rounded-md border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 font-medium">Gemini</span>
+              <span class="flex-1 h-px bg-zinc-300 dark:bg-zinc-700 beam-line"></span>
+              <span class="px-2 py-1 rounded-md border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-surface text-zinc-800 dark:text-zinc-300">Sheets KPI</span>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center gap-4">
+              <button type="button" id="sim-pdf-btn" class="inline-flex items-center gap-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 px-4 py-2.5 text-xs font-semibold transition-colors shadow-sm">
+                <span data-i18n="s3_sim_btn">📄 Scanner 1 facture PDF (+2 400 €)</span>
+              </button>
+              <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400" data-i18n="s3_price">À partir de 700 € · unique</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="glass-card rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-surface overflow-hidden">
+              <div class="px-4 py-3 border-b border-zinc-200/80 dark:border-white/[0.07] bg-zinc-50 dark:bg-white/[0.02] flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                  <span class="ml-2 text-zinc-700 dark:text-zinc-400">Back-Office_IA / Tableau_de_Bord</span>
+                </div>
+                <span class="text-emerald-700 dark:text-emerald-400 font-medium">AUTO · 1H</span>
+              </div>
+
+              <div class="p-4 sm:p-5 space-y-4 bg-zinc-50/60 dark:bg-transparent">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3 shadow-sm dark:shadow-none">
+                    <p class="text-[11px] text-zinc-500 dark:text-zinc-400" data-i18n="kpi_docs">Documents</p>
+                    <p id="kpi-docs-val" class="font-display text-xl font-bold text-zinc-950 dark:text-white mt-1 tabular-nums">8</p>
+                  </div>
+                  <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3 shadow-sm dark:shadow-none">
+                    <p class="text-[11px] text-zinc-500 dark:text-zinc-400" data-i18n="kpi_rev">Recettes (EUR)</p>
+                    <p id="kpi-rev-val" class="font-display text-xl font-bold text-emerald-700 dark:text-emerald-400 mt-1 tabular-nums">6 000 €</p>
+                  </div>
+                  <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3 shadow-sm dark:shadow-none">
+                    <p class="text-[11px] text-zinc-500 dark:text-zinc-400" data-i18n="kpi_net">Solde Net</p>
+                    <p id="kpi-net-val" class="font-display text-xl font-bold text-zinc-950 dark:text-white mt-1 tabular-nums">1 716 €</p>
+                  </div>
+                  <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3 shadow-sm dark:shadow-none">
+                    <p class="text-[11px] text-zinc-500 dark:text-zinc-400" data-i18n="kpi_alerts">Alertes &lt; 7j</p>
+                    <p id="kpi-alerts-val" class="font-display text-xl font-bold text-amber-600 dark:text-amber-500 mt-1 tabular-nums">2</p>
+                  </div>
+                </div>
+
+                <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3.5 space-y-2.5 shadow-sm dark:shadow-none">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-600 dark:text-zinc-400">
+                    <span data-i18n="s3_chart_title">Trésorerie EUR (Recettes vs Dépenses)</span>
+                    <span id="s3-ratio-badge" class="text-emerald-700 dark:text-emerald-400 font-medium">58 % Recettes</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden flex">
+                    <div id="s3-bar-rev" class="h-full bg-emerald-600 dark:bg-emerald-500 transition-all duration-500" style="width: 58%;"></div>
+                    <div id="s3-bar-exp" class="h-full bg-zinc-300 dark:bg-zinc-600 transition-all duration-500" style="width: 42%;"></div>
+                  </div>
+                </div>
+
+                <div id="sim-pdf-placeholder" class="rounded-xl border border-dashed border-zinc-300 dark:border-white/15 bg-white/70 dark:bg-transparent px-3.5 py-3 text-xs font-mono text-zinc-500 text-center" data-i18n="s3_row_wait">
+                  En attente d'un nouveau PDF dans Inbox_Factures_PDF…
+                </div>
+                <div id="sim-pdf-row" class="hidden rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/25 px-3.5 py-3 text-xs flex flex-wrap items-center justify-between gap-2 fade-up">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono font-semibold text-emerald-800 dark:text-emerald-400">+ FAC-2026-099</span>
+                    <span class="text-zinc-800 dark:text-zinc-200">Atelier Merter Moda SARL</span>
+                  </div>
+                  <div class="font-mono text-[11px]">
+                    <span class="font-semibold text-zinc-950 dark:text-white">2 400,00 € TTC</span>
+                    <span class="ml-2 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400">&lt; 7j</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ROI Calculator -->
+    <section id="calculateur" class="border-t border-zinc-200/90 dark:border-white/[0.07] bg-zinc-50/80 dark:bg-transparent">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-mono font-medium uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400" data-i18n="roi_kicker">Impact Estimé</p>
+            <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white" data-i18n="roi_title">
+              Combien vous coûte la gestion manuelle ?
+            </h2>
+            <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="roi_sub">
+              Estimez le temps absorbé chaque semaine par les réponses répétitives, les commandes PDF ou la saisie de factures — et la vitesse d'amortissement d'un déploiement unique.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 glass-card rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-surface p-6 sm:p-7">
+            <div class="space-y-6">
+              <div>
+                <div class="flex items-center justify-between text-sm mb-2.5">
+                  <label for="roi-hours" class="font-medium text-zinc-700 dark:text-zinc-300" data-i18n="roi_l1">Heures manuelles / semaine</label>
+                  <span id="roi-hours-out" class="font-mono font-semibold text-zinc-950 dark:text-white tabular-nums">6 h</span>
+                </div>
+                <input id="roi-hours" type="range" min="2" max="25" value="6" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-sm mb-2.5">
+                  <label for="roi-rate" class="font-medium text-zinc-700 dark:text-zinc-300" data-i18n="roi_l2">Coût horaire équipe (€)</label>
+                  <span id="roi-rate-out" class="font-mono font-semibold text-zinc-950 dark:text-white tabular-nums">30 € / h</span>
+                </div>
+                <input id="roi-rate" type="range" min="15" max="100" step="5" value="30" class="w-full" />
+              </div>
+            </div>
+
+            <div class="mt-7 pt-6 border-t border-zinc-100 dark:border-white/[0.07] grid grid-cols-3 gap-3">
+              <div class="rounded-xl bg-zinc-50 dark:bg-carbon border border-zinc-200/80 dark:border-white/[0.07] p-3.5">
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400" data-i18n="roi_r1">Temps récupéré / an</p>
+                <p id="roi-saved-h" class="font-display text-lg sm:text-xl font-bold text-zinc-950 dark:text-white mt-1 tabular-nums">288 h</p>
+              </div>
+              <div class="rounded-xl bg-emerald-50/70 dark:bg-carbon border border-emerald-200/80 dark:border-white/[0.07] p-3.5">
+                <p class="text-[11px] text-emerald-800 dark:text-zinc-400" data-i18n="roi_r2">Coût annuel évité</p>
+                <p id="roi-saved-eur" class="font-display text-lg sm:text-xl font-bold text-emerald-700 dark:text-emerald-400 mt-1 tabular-nums">8 640 €</p>
+              </div>
+              <div class="rounded-xl bg-zinc-50 dark:bg-carbon border border-zinc-200/80 dark:border-white/[0.07] p-3.5">
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400" data-i18n="roi_r3">Amorti en</p>
+                <p id="roi-payback" class="font-display text-lg sm:text-xl font-bold text-zinc-950 dark:text-white mt-1 tabular-nums">~6 sem.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison + Method -->
+    <section id="methode" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 border-t border-zinc-200/90 dark:border-white/[0.07]">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-14">
+        <div class="rounded-2xl border border-zinc-200 dark:border-white/[0.07] bg-zinc-50/80 dark:bg-white/[0.02] p-6 sm:p-7">
+          <p class="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-4" data-i18n="cmp_bad_title">Approche classique</p>
+          <ul class="space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
+            <li class="flex items-start gap-2.5"><span class="text-zinc-400 font-bold">×</span><span data-i18n="cmp_b1">Abonnements SaaS à vie (150–400 € / mois)</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-zinc-400 font-bold">×</span><span data-i18n="cmp_b2">Développement sur-mesure long (4 à 8 semaines)</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-zinc-400 font-bold">×</span><span data-i18n="cmp_b3">Dépendance technique totale au prestataire</span></li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-white dark:bg-surface p-6 sm:p-7">
+          <p class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-4" data-i18n="cmp_good_title">Approche Solvik</p>
+          <ul class="space-y-3 text-sm text-zinc-800 dark:text-zinc-200">
+            <li class="flex items-start gap-2.5"><span class="text-emerald-600 dark:text-emerald-500 font-bold">✓</span><span data-i18n="cmp_g1">Installé sur vos comptes (Google, Meta, GitHub) — 0 € de licence cachée</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-600 dark:text-emerald-500 font-bold">✓</span><span data-i18n="cmp_g2">Systèmes déjà éprouvés, personnalisés et livrés en 5 à 7 jours</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-600 dark:text-emerald-500 font-bold">✓</span><span data-i18n="cmp_g3">Code, scripts et documentation remis intégralement en main propre</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-card rounded-2xl border border-zinc-200 dark:border-white/[0.07] bg-white dark:bg-surface p-6">
+          <span class="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400">01 / J+1</span>
+          <h3 class="mt-2 font-display font-semibold text-base text-zinc-950 dark:text-white" data-i18n="m1_t">Audit &amp; cadrage écrit</h3>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="m1_d">Vous envoyez un exemple concret (PDF, flux WhatsApp ou dossier Drive). Vous recevez le périmètre et le devis fixe sous 24 h.</p>
+        </div>
+        <div class="glass-card rounded-2xl border border-zinc-200 dark:border-white/[0.07] bg-white dark:bg-surface p-6">
+          <span class="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400">02 / J+2 à J+6</span>
+          <h3 class="mt-2 font-display font-semibold text-base text-zinc-950 dark:text-white" data-i18n="m2_t">Déploiement &amp; tests réels</h3>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="m2_d">Installation directement sur vos outils, tests sur vos vrais documents ou messages, ajustements inclus.</p>
+        </div>
+        <div class="glass-card rounded-2xl border border-zinc-200 dark:border-white/[0.07] bg-white dark:bg-surface p-6">
+          <span class="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400">03 / J+7</span>
+          <h3 class="mt-2 font-display font-semibold text-base text-zinc-950 dark:text-white" data-i18n="m3_t">Passation complète</h3>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="m3_d">Livraison avec guide clair et vidéos courtes. Maintenance mensuelle optionnelle uniquement si vous le souhaitez.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="border-t border-zinc-200/90 dark:border-white/[0.07] bg-zinc-50/70 dark:bg-transparent">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <p class="text-xs font-mono font-medium uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400 mb-2">FAQ</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white mb-8" data-i18n="faq_title">Questions fréquentes</h2>
+
+        <div class="divide-y divide-zinc-200 dark:divide-white/[0.08] border-y border-zinc-200 dark:border-white/[0.08]">
+          <div class="py-4">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left gap-4" aria-expanded="false">
+              <span class="text-sm font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="faq_q1">Faut-il payer un abonnement logiciel supplémentaire ?</span>
+              <span class="faq-icon font-mono text-zinc-500 transition-transform">+</span>
+            </button>
+            <p class="faq-panel hidden mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="faq_a1">Non. Les systèmes tournent sur votre propre Google Workspace, l'API officielle WhatsApp Cloud et l'API Gemini (avec quota gratuit généreux pour démarrer). Vous ne payez aucun abonnement propriétaire Solvik.</p>
+          </div>
+
+          <div class="py-4">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left gap-4" aria-expanded="false">
+              <span class="text-sm font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="faq_q2">Sommes-nous propriétaires du code et des données ?</span>
+              <span class="faq-icon font-mono text-zinc-500 transition-transform">+</span>
+            </button>
+            <p class="faq-panel hidden mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="faq_a2">À 100 %. Tout est installé directement sur vos comptes Drive, Sheets, Meta ou GitHub. Vos factures et messages clients ne transitent jamais par un serveur tiers Solvik.</p>
+          </div>
+
+          <div class="py-4">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left gap-4" aria-expanded="false">
+              <span class="text-sm font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="faq_q3">Comment démarrer sans passer par une réunion commerciale ?</span>
+              <span class="faq-icon font-mono text-zinc-500 transition-transform">+</span>
+            </button>
+            <p class="faq-panel hidden mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="faq_a3">Envoyez simplement un message WhatsApp ou un email avec votre contexte (ou un exemple de PDF). Nous répondons par écrit avec une proposition concrète et un délai ferme. Un échange visio n'a lieu que si vous le demandez.</p>
+          </div>
+
+          <div class="py-4">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left gap-4" aria-expanded="false">
+              <span class="text-sm font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="faq_q4">Travaillez-vous en français, turc et anglais ?</span>
+              <span class="faq-icon font-mono text-zinc-500 transition-transform">+</span>
+            </button>
+            <p class="faq-panel hidden mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="faq_a4">Oui. Solvik accompagne les entreprises en Turquie (export, cliniques, textile) et en Europe francophone (France, Belgique, Suisse) dans les trois langues.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Contact CTA -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="glass-card rounded-3xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-surface text-zinc-950 dark:text-white p-8 sm:p-12 flex flex-col md:flex-row md:items-center md:justify-between gap-8 relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 blur-3xl"></div>
+        <div class="relative max-w-xl">
+          <p class="text-xs font-mono font-medium uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400" data-i18n="cta_kicker">Contact Direct · Réponse sous 24 h</p>
+          <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="cta_title">
+            Un flux à automatiser ? Écrivez directement.
+          </h2>
+          <p class="mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="cta_sub">
+            Pas de formulaire interminable ni d'appel imposé. Indiquez le pack qui vous intéresse ou joignez un exemple de catalogue / facture.
+          </p>
+        </div>
+
+        <div class="relative flex flex-wrap items-center gap-3 shrink-0">
+          <a id="cta-wa" href="https://wa.me/905340774648" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 px-5 py-3 text-sm font-semibold transition-colors shadow-sm">
+            <span data-i18n="cta_wa_btn">Écrire sur WhatsApp</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button type="button" id="copy-email-btn" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-white/15 bg-white hover:bg-zinc-100 dark:bg-white/5 dark:hover:bg-white/10 text-zinc-900 dark:text-white px-4 py-3 text-sm font-medium transition-colors shadow-sm dark:shadow-none">
+            <span>saneydi29@gmail.com</span>
+            <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400" data-i18n="cta_copy">Copier</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Discreet Footer -->
+  <footer class="border-t border-zinc-200 dark:border-white/[0.07]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <div class="flex items-center gap-2.5">
+        <span class="font-display font-bold text-zinc-950 dark:text-white">Solvik</span>
+        <span>·</span>
+        <span data-i18n="footer_credit">Fondé par Abdoul Karim Faskoye · Ingénierie &amp; Automatisation (FR / TR / EN)</span>
+      </div>
+      <div class="flex items-center gap-5 font-mono">
+        <a href="https://github.com/fass067" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white transition-colors">GitHub ↗</a>
+        <a href="https://fass067.github.io/catalogue_whatsapp.html" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white transition-colors" data-i18n="footer_demo">Démo live ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      fr: {
+        nav_systems: "Systèmes", nav_roi: "Impact", nav_method: "Méthode",
+        hero_badge: "Déployé en 5 à 7 jours · Sans abonnement logiciel",
+        hero_title: 'Des systèmes WhatsApp et Workspace <span class="text-zinc-500 dark:text-zinc-500">qui tournent sans vous.</span>',
+        hero_sub: "Solvik conçoit et installe trois automatisations prêtes à l'emploi pour les cliniques, grossistes export et PME francophones ou turques — directement sur vos comptes, avec 100 % de propriété.",
+        hero_cta_primary: "Explorer les 3 systèmes",
+        hero_cta_demo: "Ouvrir la démo live",
+        stat_1: "Mise en production", stat_2: "Sans SaaS propriétaire", stat_3: "Pont Turquie ↔ Europe",
+        tele_1: "Pont bilingue FR→TR ou Vente RAG + Google Calendar",
+        tele_2: "PDF → Mini-App 3 langues + panier WhatsApp",
+        tele_3: "Drive/Gmail PDF → Gemini → Sheets & alertes",
+        stack_label: "Déployé sur votre stack officiel",
+        sys_kicker: "3 Systèmes Prêts à Déployer",
+        sys_title: "Un problème opérationnel précis.<br/>Un système mesurable.",
+        label_problem: "Avant", label_solution: "Système Solvik",
+        s1_target: "Cliniques · Export · Services",
+        s1_title: "Assistant IA WhatsApp & Instagram 24/7",
+        s1_prob: "Messages WhatsApp et DM Instagram traités trop tard le soir ou le week-end, traductions manuelles et créneaux vérifiés un par un : les prospects refroidissent.",
+        s1_sol: "Un même moteur n8n + API officielle Meta décliné en deux packs selon votre niveau d'autonomie : pont bilingue avec alerte équipe ou vente et prise de RDV autonome.",
+        p1_name: "Pack Essentiel", p1_sub: "Pont WhatsApp FR ↔ TR",
+        p1_desc: "Réponse 24/7, qualification anti-doublon et fiche résumée en turc sur Telegram.",
+        p2_name: "Pack Complet", p2_sub: "Omnicanal Vente & RDV",
+        p2_desc: "WhatsApp + Instagram DM, base FAQ (RAG), Google Calendar et relance auto 24 h.",
+        pack_once: "Déploiement unique",
+        tab_bridge: "Essentiel · FR → TR", tab_omni: "Complet · RAG + RDV",
+        s1_sim_btn: "▶ Simuler un lead",
+        s1_tg_wait: "Cliquez « Simuler » pour déclencher l'alerte TR…",
+        s4_sim_btn: "▶ Simuler une réservation",
+        s2_target: "Grossistes textile · Showrooms · B2B",
+        s2_title: "Catalogue PDF → Mini-App Web Mobile WhatsApp",
+        s2_prob: "Envoyer des PDF de 40 Mo sur WhatsApp freine vos acheteurs étrangers : illisibles sur téléphone, références tapées à la main et erreurs de coloris.",
+        s2_sol: "Transformation de votre PDF en mini-catalogue mobile ultra-rapide (FR / TR / EN) : changement de couleur instantané et panier pré-rempli en 1 clic vers votre WhatsApp.",
+        s2_live_badge: "Démo en ligne",
+        s2_live_desc: "6 modèles studio, 18 variantes couleur et commande pré-remplie en 1 clic.",
+        s2_swatch_hint: "Testez les pastilles couleur sur le téléphone pour voir le rendu instantané.",
+        s2_open_btn: "Tester la démo complète",
+        s2_price: "À partir de 500 € · unique",
+        s3_target: "PME · Cabinets · E-commerce",
+        s3_title: "Back-Office Google Workspace « Zéro logiciel »",
+        s3_prob: "Factures et devis PDF éparpillés entre Gmail et Drive, ressaisie manuelle chaque mois, retards découverts trop tard et abonnements SaaS qui s'empilent.",
+        s3_sol: "Script Google Workspace + Gemini qui lit vos PDF automatiquement, alimente un tableau de bord multi-devises (EUR / TRY / CHF / USD) et envoie vos alertes d'échéance.",
+        s3_sim_btn: "📄 Scanner 1 facture PDF (+2 400 €)",
+        s3_price: "À partir de 700 € · unique",
+        kpi_docs: "Documents", kpi_rev: "Recettes (EUR)", kpi_net: "Solde Net", kpi_alerts: "Alertes < 7j",
+        s3_chart_title: "Trésorerie EUR (Recettes vs Dépenses)",
+        s3_row_wait: "En attente d'un nouveau PDF dans Inbox_Factures_PDF…",
+        roi_kicker: "Impact Estimé",
+        roi_title: "Combien vous coûte la gestion manuelle ?",
+        roi_sub: "Estimez le temps absorbé chaque semaine par les réponses répétitives, les commandes PDF ou la saisie de factures — et la vitesse d'amortissement d'un déploiement unique.",
+        roi_l1: "Heures manuelles / semaine", roi_l2: "Coût horaire équipe (€)",
+        roi_r1: "Temps récupéré / an", roi_r2: "Coût annuel évité", roi_r3: "Amorti en",
+        cmp_bad_title: "Approche classique", cmp_good_title: "Approche Solvik",
+        cmp_b1: "Abonnements SaaS à vie (150–400 € / mois)",
+        cmp_b2: "Développement sur-mesure long (4 à 8 semaines)",
+        cmp_b3: "Dépendance technique totale au prestataire",
+        cmp_g1: "Installé sur vos comptes (Google, Meta, GitHub) — 0 € de licence cachée",
+        cmp_g2: "Systèmes déjà éprouvés, personnalisés et livrés en 5 à 7 jours",
+        cmp_g3: "Code, scripts et documentation remis intégralement en main propre",
+        m1_t: "Audit & cadrage écrit",
+        m1_d: "Vous envoyez un exemple concret (PDF, flux WhatsApp ou dossier Drive). Vous recevez le périmètre et le devis fixe sous 24 h.",
+        m2_t: "Déploiement & tests réels",
+        m2_d: "Installation directement sur vos outils, tests sur vos vrais documents ou messages, ajustements inclus.",
+        m3_t: "Passation complète",
+        m3_d: "Livraison avec guide clair et vidéos courtes. Maintenance mensuelle optionnelle uniquement si vous le souhaitez.",
+        faq_title: "Questions fréquentes",
+        faq_q1: "Faut-il payer un abonnement logiciel supplémentaire ?",
+        faq_a1: "Non. Les systèmes tournent sur votre propre Google Workspace, l'API officielle WhatsApp Cloud et l'API Gemini (avec quota gratuit généreux pour démarrer). Vous ne payez aucun abonnement propriétaire Solvik.",
+        faq_q2: "Sommes-nous propriétaires du code et des données ?",
+        faq_a2: "À 100 %. Tout est installé directement sur vos comptes Drive, Sheets, Meta ou GitHub. Vos factures et messages clients ne transitent jamais par un serveur tiers Solvik.",
+        faq_q3: "Comment démarrer sans passer par une réunion commerciale ?",
+        faq_a3: "Envoyez simplement un message WhatsApp ou un email avec votre contexte (ou un exemple de PDF). Nous répondons par écrit avec une proposition concrète et un délai ferme. Un échange visio n'a lieu que si vous le demandez.",
+        faq_q4: "Travaillez-vous en français, turc et anglais ?",
+        faq_a4: "Oui. Solvik accompagne les entreprises en Turquie (export, cliniques, textile) et en Europe francophone (France, Belgique, Suisse) dans les trois langues.",
+        cta_kicker: "Contact Direct · Réponse sous 24 h",
+        cta_title: "Un flux à automatiser ? Écrivez directement.",
+        cta_sub: "Pas de formulaire interminable ni d'appel imposé. Indiquez le pack qui vous intéresse ou joignez un exemple de catalogue / facture.",
+        cta_wa_btn: "Écrire sur WhatsApp", cta_copy: "Copier",
+        footer_credit: "Fondé par Abdoul Karim Faskoye · Ingénierie & Automatisation (FR / TR / EN)",
+        footer_demo: "Démo live ↗",
+        toast_email: "Email copié : saneydi29@gmail.com",
+        wa_prefill: "Bonjour Solvik, j'aimerais en savoir plus sur vos systèmes d'automatisation.",
+        unit_sem: "sem."
+      },
+      tr: {
+        nav_systems: "Sistemler", nav_roi: "Etki", nav_method: "Süreç",
+        hero_badge: "5–7 günde kurulum · Yazılım aboneliği yok",
+        hero_title: 'Siz olmadan çalışan WhatsApp ve Workspace <span class="text-zinc-500 dark:text-zinc-500">sistemleri.</span>',
+        hero_sub: "Solvik, klinikler, ihracat toptancıları ve KOBİ'ler için üç hazır otomasyon sistemini doğrudan kendi hesaplarınıza %100 mülkiyetle kurar.",
+        hero_cta_primary: "3 sistemi incele",
+        hero_cta_demo: "Canlı demoyu aç",
+        stat_1: "Canlıya geçiş", stat_2: "Gizli SaaS ücreti yok", stat_3: "Türkiye ↔ Avrupa köprüsü",
+        tele_1: "Çift dilli FR→TR köprüsü veya RAG Satış + Calendar",
+        tele_2: "PDF → 3 dilli mobil katalog + WhatsApp sepeti",
+        tele_3: "Drive/Gmail PDF → Gemini → Sheets & uyarılar",
+        stack_label: "Resmi altyapınız üzerinde çalışır",
+        sys_kicker: "Kuruluma Hazır 3 Sistem",
+        sys_title: "Net bir operasyonel sorun.<br/>Ölçülebilir bir sistem.",
+        label_problem: "Önce", label_solution: "Solvik Sistemi",
+        s1_target: "Klinikler · İhracat · Hizmetler",
+        s1_title: "7/24 WhatsApp & Instagram AI Asistanı",
+        s1_prob: "Akşam ve hafta sonu geç yanıtlanan WhatsApp ve Instagram DM mesajları, manuel çeviriler ve tek tek takvim kontrolü yüzünden sıcak talepler soğur.",
+        s1_sol: "Aynı n8n + resmi Meta API motoru iki farklı paketle sunulur : ekibinize Türkçe özet gönderen çift dilli köprü veya tamamen otonom satış & randevu botu.",
+        p1_name: "Temel Paket", p1_sub: "WhatsApp FR ↔ TR Köprüsü",
+        p1_desc: "7/24 Fransızca yanıt, tekrar önleyici eleme ve Telegram'a Türkçe özet kartı.",
+        p2_name: "Tam Paket", p2_sub: "Omnikanal Satış & Randevu",
+        p2_desc: "WhatsApp + Instagram DM, FAQ bilgi tabanı (RAG), Google Calendar ve 24s takip.",
+        pack_once: "Tek seferlik kurulum",
+        tab_bridge: "Temel · FR → TR", tab_omni: "Tam · RAG + Takvim",
+        s1_sim_btn: "▶ Lead simüle et",
+        s1_tg_wait: "TR uyarısını görmek için « Simüle et » butonuna basın…",
+        s4_sim_btn: "▶ Randevu simüle et",
+        s2_target: "Tekstil toptancıları · Showroom · B2B",
+        s2_title: "PDF Katalog → Mobil WhatsApp Web Uygulaması",
+        s2_prob: "WhatsApp'tan 40 MB PDF göndermek yabancı alıcıları yorar : telefonda okunması zor, kodlar elle yazılıyor ve renk hataları çıkıyor.",
+        s2_sol: "PDF kataloğunuz hızlı bir mobil sayfaya (FR / TR / EN) dönüşür : anında renk seçimi ve tek tıkla hazır WhatsApp sipariş sepeti.",
+        s2_live_badge: "Canlı demo",
+        s2_live_desc: "6 stüdyo modeli, 18 renk seçeneği ve tek tıkla hazır WhatsApp siparişi.",
+        s2_swatch_hint: "Anında renk değişimini görmek için telefondaki renk noktalarına tıklayın.",
+        s2_open_btn: "Tam demoyu test et",
+        s2_price: "500 €'dan başlayan · tek seferlik",
+        s3_target: "KOBİ · Ajanslar · E-ticaret",
+        s3_title: "Google Workspace Back-Office « Sıfır yazılım »",
+        s3_prob: "Gmail ve Drive'a dağılmış PDF faturalar, her ay elle veri girişi, geç fark edilen vadeler ve biriken SaaS abonelikleri.",
+        s3_sol: "Google Workspace + Gemini scripti PDF'leri otomatik okur, çoklu döviz (EUR / TRY / CHF / USD) tablosunu günceller ve vade uyarıları gönderir.",
+        s3_sim_btn: "📄 1 PDF fatura tara (+2 400 €)",
+        s3_price: "700 €'dan başlayan · tek seferlik",
+        kpi_docs: "Belgeler", kpi_rev: "Gelir (EUR)", kpi_net: "Net Bakiye", kpi_alerts: "Uyarı < 7g",
+        s3_chart_title: "EUR Nakit Akışı (Gelir vs Gider)",
+        s3_row_wait: "Inbox_Factures_PDF klasöründe yeni PDF bekleniyor…",
+        roi_kicker: "Tahmini Etki",
+        roi_title: "Manuel işler size ne kadara mal oluyor?",
+        roi_sub: "Tekrarlayan yanıtlar, PDF siparişleri veya fatura girişinin haftalık maliyetini ve tek seferlik kurulumun geri dönüş süresini hesaplayın.",
+        roi_l1: "Haftalık manuel saat", roi_l2: "Ekip saatlik maliyeti (€)",
+        roi_r1: "Yıllık kazanılan süre", roi_r2: "Önlenen yıllık maliyet", roi_r3: "Geri dönüş",
+        cmp_bad_title: "Klasik yaklaşım", cmp_good_title: "Solvik yaklaşımı",
+        cmp_b1: "Ömür boyu SaaS abonelikleri (ayda 150–400 €)",
+        cmp_b2: "Uzun özel yazılım süreçleri (4–8 hafta)",
+        cmp_b3: "Ajansa sürekli teknik bağımlılık",
+        cmp_g1: "Kendi hesaplarınıza kurulum (Google, Meta, GitHub) — gizli lisans yok",
+        cmp_g2: "Kanıtlanmış sistemler, 5–7 günde özelleştirilip teslim edilir",
+        cmp_g3: "Kod, scriptler ve dokümantasyon tamamen size devredilir",
+        m1_t: "Yazılı analiz & kapsam",
+        m1_d: "Örnek bir PDF veya WhatsApp akışı gönderin. 24 saat içinde net kapsam ve sabit fiyat teklifi alın.",
+        m2_t: "Kurulum & gerçek testler",
+        m2_d: "Doğrudan kendi araçlarınıza kurulum, gerçek belgeler ve mesajlarla uçtan uca test.",
+        m3_t: "Tam devir teslim",
+        m3_d: "Açık kılavuz ve kısa eğitim videoları ile teslim. Aylık bakım yalnızca talep ederseniz.",
+        faq_title: "Sık sorulan sorular",
+        faq_q1: "Ekstra bir yazılım aboneliği ödemek gerekiyor mu?",
+        faq_a1: "Hayır. Sistemler kendi Google Workspace hesabınız, resmi WhatsApp Cloud API ve Gemini API üzerinde çalışır. Solvik'e özel bir abonelik yoktur.",
+        faq_q2: "Kod ve verilerin mülkiyeti bizde mi oluyor?",
+        faq_a2: "%100 evet. Her şey doğrudan sizin Drive, Sheets, Meta veya GitHub hesaplarınıza kurulur.",
+        faq_q3: "Satış toplantısı olmadan nasıl başlayabiliriz?",
+        faq_a3: "WhatsApp veya e-posta üzerinden ihtiyacınızı (veya örnek bir PDF) iletmeniz yeterli. Yazılı ve net bir teklif döneriz.",
+        faq_q4: "Fransızca, Türkçe ve İngilizce destek veriyor musunuz?",
+        faq_a4: "Evet. Türkiye'deki ihracatçı firmalar, klinikler ve Avrupa'daki Fransızca konuşan işletmelerle üç dilde çalışıyoruz.",
+        cta_kicker: "Doğrudan İletişim · 24 saat içinde yanıt",
+        cta_title: "Otomatikleştirmek istediğiniz bir süreç mi var?",
+        cta_sub: "Uzun formlar veya zorunlu aramalar yok. İlgilendiğiniz paketi yazın veya örnek bir katalog / fatura paylaşın.",
+        cta_wa_btn: "WhatsApp'tan yazın", cta_copy: "Kopyala",
+        footer_credit: "Kurucu: Abdoul Karim Faskoye · Mühendislik & Otomasyon (FR / TR / EN)",
+        footer_demo: "Canlı demo ↗",
+        toast_email: "E-posta kopyalandı: saneydi29@gmail.com",
+        wa_prefill: "Merhaba Solvik, otomasyon sistemleriniz hakkında bilgi almak istiyorum.",
+        unit_sem: "hf."
+      },
+      en: {
+        nav_systems: "Systems", nav_roi: "Impact", nav_method: "Process",
+        hero_badge: "Deployed in 5–7 days · Zero software subscriptions",
+        hero_title: 'WhatsApp and Workspace systems <span class="text-zinc-500 dark:text-zinc-500">that run without you.</span>',
+        hero_sub: "Solvik designs and deploys three productized automations for clinics, export wholesalers, and SMBs across Europe and Turkey — directly on your own accounts, with 100% ownership.",
+        hero_cta_primary: "Explore the 3 systems",
+        hero_cta_demo: "Open live demo",
+        stat_1: "Go-live time", stat_2: "No proprietary SaaS", stat_3: "Turkey ↔ Europe bridge",
+        tele_1: "Bilingual FR→TR bridge or RAG Sales + Google Calendar",
+        tele_2: "PDF → 3-language mobile app + WhatsApp cart",
+        tele_3: "Drive/Gmail PDF → Gemini → Sheets & alerts",
+        stack_label: "Deployed on your official stack",
+        sys_kicker: "3 Ready-to-Deploy Systems",
+        sys_title: "One operational bottleneck.<br/>One measurable system.",
+        label_problem: "Before", label_solution: "Solvik System",
+        s1_target: "Clinics · Export · Services",
+        s1_title: "24/7 WhatsApp & Instagram AI Assistant",
+        s1_prob: "WhatsApp messages and Instagram DMs answered too late on evenings or weekends, manual translations, and slot checking one by one: warm leads go cold.",
+        s1_sol: "One n8n + official Meta API engine offered in two tiers based on autonomy: a bilingual team bridge or a fully autonomous sales & booking assistant.",
+        p1_name: "Essential Pack", p1_sub: "WhatsApp FR ↔ TR Bridge",
+        p1_desc: "24/7 replies, deduplicated qualification, and structured Turkish alerts on Telegram.",
+        p2_name: "Complete Pack", p2_sub: "Omnichannel Sales & Booking",
+        p2_desc: "WhatsApp + Instagram DM, FAQ knowledge base (RAG), Google Calendar & 24h follow-up.",
+        pack_once: "One-time setup",
+        tab_bridge: "Essential · FR → TR", tab_omni: "Complete · RAG + Cal",
+        s1_sim_btn: "▶ Simulate lead",
+        s1_tg_wait: "Click « Simulate » to trigger the Turkish alert…",
+        s4_sim_btn: "▶ Simulate booking",
+        s2_target: "Textile wholesalers · Showrooms · B2B",
+        s2_title: "PDF Catalog → Mobile WhatsApp Web App",
+        s2_prob: "Sending 40 MB PDFs over WhatsApp slows down foreign buyers: unreadable on mobile, manual SKU typing, and frequent color mix-ups.",
+        s2_sol: "Converts your PDF into a fast trilingual mobile catalog (FR / TR / EN): instant color switching and a 1-click pre-filled WhatsApp order cart.",
+        s2_live_badge: "Live demo",
+        s2_live_desc: "6 studio garments, 18 instant color variants, and 1-click WhatsApp checkout.",
+        s2_swatch_hint: "Click the color swatches on the phone to test instant switching.",
+        s2_open_btn: "Test the full live demo",
+        s2_price: "Starting at €500 · one-time",
+        s3_target: "SMBs · Agencies · E-commerce",
+        s3_title: "Zero-Software Google Workspace Back-Office",
+        s3_prob: "PDF invoices scattered across Gmail and Drive, manual data entry every month, missed due dates, and stacking SaaS bills.",
+        s3_sol: "Google Workspace + Gemini script that reads PDFs automatically, feeds a multi-currency dashboard (EUR / TRY / CHF / USD), and sends due-date alerts.",
+        s3_sim_btn: "📄 Scan 1 PDF invoice (+€2,400)",
+        s3_price: "Starting at €700 · one-time",
+        kpi_docs: "Documents", kpi_rev: "Revenue (EUR)", kpi_net: "Net Balance", kpi_alerts: "Alerts < 7d",
+        s3_chart_title: "EUR Cashflow (Revenue vs Expenses)",
+        s3_row_wait: "Waiting for a new PDF in Inbox_Factures_PDF…",
+        roi_kicker: "Estimated Impact",
+        roi_title: "How much is manual work costing you?",
+        roi_sub: "Estimate the weekly time absorbed by repetitive replies, PDF orders, or invoice entry — and how quickly a one-time deployment pays back.",
+        roi_l1: "Manual hours / week", roi_l2: "Team hourly cost (€)",
+        roi_r1: "Time saved / year", roi_r2: "Annual cost avoided", roi_r3: "Payback in",
+        cmp_bad_title: "Traditional approach", cmp_good_title: "Solvik approach",
+        cmp_b1: "Lifetime SaaS subscriptions (€150–400 / mo)",
+        cmp_b2: "Long custom development cycles (4–8 weeks)",
+        cmp_b3: "Full technical lock-in to the agency",
+        cmp_g1: "Installed on your own accounts (Google, Meta, GitHub) — €0 hidden fees",
+        cmp_g2: "Proven systems tailored and shipped in 5 to 7 days",
+        cmp_g3: "Full code, scripts, and documentation handed over cleanly",
+        m1_t: "Written audit & scope",
+        m1_d: "Send a real example (PDF, WhatsApp flow, or Drive folder). Receive a clear scope and fixed quote within 24 hours.",
+        m2_t: "Deployment & live testing",
+        m2_d: "Installed directly on your stack, tested on your real documents or messages, refinements included.",
+        m3_t: "Full handover",
+        m3_d: "Delivered with clear guides and short walkthrough videos. Optional monthly maintenance only if you want it.",
+        faq_title: "Frequently asked questions",
+        faq_q1: "Do we need to pay for extra software subscriptions?",
+        faq_a1: "No. Everything runs on your own Google Workspace, official WhatsApp Cloud API, and Gemini API. There is zero Solvik license fee.",
+        faq_q2: "Do we own 100% of the code and data?",
+        faq_a2: "Yes. Everything is deployed directly into your Drive, Sheets, Meta, or GitHub accounts. Your data never passes through a Solvik server.",
+        faq_q3: "How do we get started without a sales call?",
+        faq_a3: "Send a WhatsApp message or email with your context or a sample PDF. We reply in writing with a concrete plan and fixed timeline.",
+        faq_q4: "Do you work in French, Turkish, and English?",
+        faq_a4: "Yes. Solvik works across Turkey and French-speaking Europe in all three languages.",
+        cta_kicker: "Direct Contact · Reply within 24h",
+        cta_title: "Have a workflow to automate? Write directly.",
+        cta_sub: "No endless forms or forced discovery calls. Share which pack fits your need or attach a sample catalog or invoice.",
+        cta_wa_btn: "Message on WhatsApp", cta_copy: "Copy",
+        footer_credit: "Founded by Abdoul Karim Faskoye · Engineering & Automation (FR / TR / EN)",
+        footer_demo: "Live demo ↗",
+        toast_email: "Email copied: saneydi29@gmail.com",
+        wa_prefill: "Hi Solvik, I'd like to learn more about your automation systems.",
+        unit_sem: "wks"
+      }
+    };
+
+    let currentLang = 'fr';
+    let pdfScanned = false;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function applyLang(lang) {
+      currentLang = I18N[lang] ? lang : 'fr';
+      document.documentElement.lang = currentLang;
+      const dict = I18N[currentLang];
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (!dict[key]) return;
+        if (key === 'hero_title' || key === 'sys_title') {
+          el.innerHTML = dict[key];
+        } else {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-lang') === currentLang;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('text-zinc-950', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('dark:bg-white', active);
+        btn.classList.toggle('dark:text-zinc-950', active);
+        btn.classList.toggle('text-zinc-500', !active);
+        btn.classList.toggle('dark:text-zinc-400', !active);
+      });
+
+      const waHref = 'https://wa.me/905340774648?text=' + encodeURIComponent(dict.wa_prefill);
+      document.getElementById('nav-wa').href = waHref;
+      document.getElementById('cta-wa').href = waHref;
+      updateRoi();
+    }
+
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    function syncThemeIcon() {
+      themeIcon.textContent = document.documentElement.classList.contains('dark') ? '☀' : '☾';
+    }
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      syncThemeIcon();
+    });
+    syncThemeIcon();
+
+    // Language buttons
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+    });
+
+    // System 01 Pack Switcher (Syncs Pack Cards + Demo Stage Tabs)
+    function selectPack(pack) {
+      const isBridge = pack === 'bridge';
+      document.getElementById('stage-bridge').classList.toggle('hidden', !isBridge);
+      document.getElementById('stage-omni').classList.toggle('hidden', isBridge);
+      document.getElementById('s1-win-title').textContent = isBridge ? 'whatsapp-bridge.n8n' : 'sales-booking-rag.n8n';
+
+      document.querySelectorAll('.pack-card').forEach((card) => {
+        const active = card.getAttribute('data-pack') === pack;
+        card.classList.toggle('border-2', active);
+        card.classList.toggle('border-emerald-600', active);
+        card.classList.toggle('dark:border-emerald-500', active);
+        card.classList.toggle('bg-emerald-50/50', active);
+        card.classList.toggle('dark:bg-emerald-500/10', active);
+        card.classList.toggle('border', !active);
+        card.classList.toggle('border-zinc-200', !active);
+        card.classList.toggle('dark:border-white/10', !active);
+        card.classList.toggle('bg-zinc-50/80', !active);
+        card.classList.toggle('dark:bg-surface', !active);
+      });
+
+      document.querySelectorAll('.mode-tab').forEach((tab) => {
+        const active = tab.getAttribute('data-pack') === pack;
+        tab.classList.toggle('bg-zinc-950', active);
+        tab.classList.toggle('text-white', active);
+        tab.classList.toggle('dark:bg-white', active);
+        tab.classList.toggle('dark:text-zinc-950', active);
+        tab.classList.toggle('font-semibold', active);
+        tab.classList.toggle('text-zinc-500', !active);
+        tab.classList.toggle('dark:text-zinc-400', !active);
+        tab.classList.toggle('font-medium', !active);
+      });
+    }
+
+    document.querySelectorAll('[data-pack]').forEach((el) => {
+      el.addEventListener('click', () => selectPack(el.getAttribute('data-pack')));
+    });
+
+    // System 01 Mode 1 Simulation (Bridge FR -> TR)
+    document.getElementById('sim-wa-btn').addEventListener('click', () => {
+      const waStatus = document.getElementById('sim-wa-status');
+      const tgStatus = document.getElementById('sim-tg-status');
+      const waReply = document.getElementById('sim-wa-reply');
+      const tgEmpty = document.getElementById('sim-tg-empty');
+      const tgCard = document.getElementById('sim-tg-card');
+
+      waReply.classList.add('hidden');
+      tgCard.classList.add('hidden');
+      tgEmpty.classList.remove('hidden');
+      waStatus.textContent = 'Gemini…';
+      tgStatus.textContent = '…';
+
+      setTimeout(() => {
+        waStatus.textContent = '2.1 s ✓';
+        tgStatus.textContent = 'Reçu ✓';
+        waReply.classList.remove('hidden');
+        tgEmpty.classList.add('hidden');
+        tgCard.classList.remove('hidden');
+      }, 400);
+    });
+
+    // System 01 Mode 2 Simulation (Omnicanal RAG + Calendar)
+    document.querySelectorAll('.chan-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ch = btn.getAttribute('data-channel');
+        document.getElementById('bot-chan-label').textContent =
+          ch === 'ig' ? 'Instagram DM · @sarah.studio' : 'WhatsApp · +33 6 48…';
+        document.querySelectorAll('.chan-btn').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-zinc-950', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('dark:bg-white', active);
+          b.classList.toggle('dark:text-zinc-950', active);
+          b.classList.toggle('text-zinc-500', !active);
+          b.classList.toggle('dark:text-zinc-400', !active);
+        });
+      });
+    });
+
+    document.getElementById('sim-bot-btn').addEventListener('click', () => {
+      const reply = document.getElementById('bot-reply');
+      const rag = document.getElementById('bot-rag-state');
+      const cal = document.getElementById('bot-cal-state');
+      const fup = document.getElementById('bot-fup-state');
+
+      reply.classList.add('hidden');
+      rag.textContent = 'Recherche…';
+      cal.textContent = 'Vérification…';
+      fup.textContent = '…';
+
+      setTimeout(() => {
+        reply.classList.remove('hidden');
+        rag.textContent = 'Tarif vérifié ✓';
+        rag.className = 'mt-1 font-semibold text-emerald-700 dark:text-emerald-400';
+        cal.textContent = 'Jeu 15h · Réservé ✓';
+        cal.className = 'mt-1 font-semibold text-emerald-700 dark:text-emerald-400';
+        fup.textContent = 'Rappel J-1 actif';
+        fup.className = 'mt-1 font-semibold text-zinc-900 dark:text-white';
+      }, 380);
+    });
+
+    // System 02 Interactive Phone Swatches
+    const phonePhoto = document.getElementById('phone-photo');
+    const phoneColorBadge = document.getElementById('phone-color-badge');
+    const swatchReadout = document.getElementById('swatch-readout');
+    document.querySelectorAll('.swatch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const color = btn.getAttribute('data-color');
+        const filter = btn.getAttribute('data-filter');
+        phonePhoto.style.filter = filter;
+        phoneColorBadge.textContent = color + ' · S–XL';
+        swatchReadout.textContent = 'MM-101 · ' + color;
+
+        document.querySelectorAll('.swatch-btn').forEach((b) => {
+          b.classList.remove('ring-2', 'ring-white');
+        });
+        btn.classList.add('ring-2', 'ring-white');
+      });
+    });
+
+    // System 03 PDF Extraction Simulation
+    document.getElementById('sim-pdf-btn').addEventListener('click', () => {
+      pdfScanned = !pdfScanned;
+      const docs = document.getElementById('kpi-docs-val');
+      const rev = document.getElementById('kpi-rev-val');
+      const net = document.getElementById('kpi-net-val');
+      const alerts = document.getElementById('kpi-alerts-val');
+      const barRev = document.getElementById('s3-bar-rev');
+      const barExp = document.getElementById('s3-bar-exp');
+      const ratioBadge = document.getElementById('s3-ratio-badge');
+      const row = document.getElementById('sim-pdf-row');
+      const placeholder = document.getElementById('sim-pdf-placeholder');
+
+      if (pdfScanned) {
+        docs.textContent = '9';
+        rev.textContent = '8 400 €';
+        net.textContent = '4 116 €';
+        alerts.textContent = '3';
+        barRev.style.width = '66%';
+        barExp.style.width = '34%';
+        ratioBadge.textContent = '66 % Recettes';
+        placeholder.classList.add('hidden');
+        row.classList.remove('hidden');
+      } else {
+        docs.textContent = '8';
+        rev.textContent = '6 000 €';
+        net.textContent = '1 716 €';
+        alerts.textContent = '2';
+        barRev.style.width = '58%';
+        barExp.style.width = '42%';
+        ratioBadge.textContent = '58 % Recettes';
+        row.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    });
+
+    // ROI Calculator
+    const hoursInput = document.getElementById('roi-hours');
+    const rateInput = document.getElementById('roi-rate');
+    function updateRoi() {
+      const h = Number(hoursInput.value) || 6;
+      const r = Number(rateInput.value) || 30;
+      const savedH = h * 48;
+      const savedEur = savedH * r;
+      const paybackWeeks = Math.max(1, Math.round(900 / (h * r)));
+
+      document.getElementById('roi-hours-out').textContent = h + ' h';
+      document.getElementById('roi-rate-out').textContent = r + ' € / h';
+      document.getElementById('roi-saved-h').textContent = savedH.toLocaleString('fr-FR') + ' h';
+      document.getElementById('roi-saved-eur').textContent = savedEur.toLocaleString('fr-FR') + ' €';
+      document.getElementById('roi-payback').textContent = '~' + paybackWeeks + ' ' + I18N[currentLang].unit_sem;
+    }
+    hoursInput.addEventListener('input', updateRoi);
+    rateInput.addEventListener('input', updateRoi);
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panel = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        const isOpen = !panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        icon.textContent = isOpen ? '+' : '−';
+      });
+    });
+
+    // Copy email with fallback
+    document.getElementById('copy-email-btn').addEventListener('click', () => {
+      const email = 'saneydi29@gmail.com';
+      const done = () => showToast(I18N[currentLang].toast_email);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+
+    applyLang('fr');
+  </script>
+</body>
+</html>
