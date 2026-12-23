@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="darkreader-lock" />
   <title>Solvik — Studio d'Automatisation &amp; Systèmes Produits (FR / TR / EN)</title>
   <meta name="description" content="Solvik déploie 3 systèmes prêts à l'emploi en 5 à 7 jours sur vos propres comptes : réponses WhatsApp & Instagram 24/7, catalogue mobile WhatsApp et tri automatique de factures PDF." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://fass067.github.io/solvik.html" />
   <meta property="og:title" content="Solvik — Réponses WhatsApp 24/7, catalogue mobile & factures triées (FR / TR / EN)" />
-  <meta property="og:description" content="3 systèmes clé en main installés en 5–7 j sur vos comptes : Assistant WhatsApp/IG 24/7, Catalogue Mobile WhatsApp et Tri auto de factures PDF. Forfait unique, 0 € d'abonnement Solvik." />
+  <meta property="og:description" content="3 systèmes clé en main installés en 3–7 j sur vos comptes : Assistant WhatsApp/IG 24/7, Catalogue Mobile WhatsApp et Tri auto de factures PDF. Forfait unique, 0 $ / mois Solvik obligatoire." />
   <meta property="og:image" content="https://fass067.github.io/images/og-solvik.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Solvik — Systèmes WhatsApp & Workspace clé en main" />
@@ -39,6 +41,8 @@
     };
   </script>
   <style>
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
     body { font-family: 'Inter', system-ui, sans-serif; }
     h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
 
@@ -168,7 +172,7 @@
         </div>
 
         <button type="button" id="theme-toggle" aria-label="Changer de thème" class="w-8 h-8 rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-surface flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-elevated transition-colors shadow-sm dark:shadow-none shrink-0">
-          <span id="theme-icon" class="text-xs">☾</span>
+          <span id="theme-icon" class="text-xs">☀</span>
         </button>
 
         <a id="nav-wa" href="https://wa.me/905340774648" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold transition-colors shadow-sm shrink-0">
@@ -1817,8 +1821,11 @@ Total estimé : 190 € (10 pcs)</div>
     // Theme toggle
     const themeToggle = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
+    const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
     function syncThemeIcon() {
-      themeIcon.textContent = document.documentElement.classList.contains('dark') ? '☀' : '☾';
+      const isDark = document.documentElement.classList.contains('dark');
+      themeIcon.textContent = isDark ? '☀' : '☾';
+      if (colorSchemeMeta) colorSchemeMeta.setAttribute('content', isDark ? 'dark' : 'light');
     }
     themeToggle.addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
