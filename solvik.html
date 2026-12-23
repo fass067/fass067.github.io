@@ -207,9 +207,9 @@
               <a href="#systemes" class="inline-flex items-center justify-center rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 px-5 py-3 text-sm font-semibold transition-colors shadow-sm" data-i18n="hero_cta_primary">
                 Explorer les 3 systèmes
               </a>
-              <a href="https://fass067.github.io/catalogue_whatsapp.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 dark:border-white/15 bg-white hover:bg-zinc-50 dark:bg-white/[0.03] dark:hover:bg-white/[0.06] text-zinc-900 dark:text-zinc-200 px-5 py-3 text-sm font-medium transition-colors shadow-sm dark:shadow-none">
-                <span data-i18n="hero_cta_demo">Ouvrir la démo live</span>
-                <span aria-hidden="true" class="text-zinc-400">↗</span>
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 dark:border-white/15 bg-white hover:bg-zinc-50 dark:bg-white/[0.03] dark:hover:bg-white/[0.06] text-zinc-900 dark:text-zinc-200 px-5 py-3 text-sm font-medium transition-colors shadow-sm dark:shadow-none">
+                <span data-i18n="hero_cta_demo">Demander un cadrage écrit</span>
+                <span aria-hidden="true" class="text-zinc-400">→</span>
               </a>
             </div>
 
@@ -219,7 +219,7 @@
                 <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1" data-i18n="stat_1">Mise en production</p>
               </div>
               <div>
-                <p class="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-white" data-i18n="stat_2_val">0 € / mois</p>
+                <p class="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-white" data-i18n="stat_2_val">0 € licence</p>
                 <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1" data-i18n="stat_2">Sans SaaS propriétaire</p>
               </div>
               <div>
@@ -235,9 +235,9 @@
               <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-zinc-100 dark:border-white/[0.07]">
                 <div class="flex items-center gap-2">
                   <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span class="text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300">solvik.prod / live-stack</span>
+                  <span class="text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300" data-i18n="card_head">Solvik · 3 systèmes opérationnels</span>
                 </div>
-                <span class="text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20">3/3 ACTIVE</span>
+                <span class="text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20" data-i18n="stat_1_val">5–7 j</span>
               </div>
 
               <div class="space-y-2.5 text-xs">
@@ -260,7 +260,7 @@
                 <a href="#sys-03" class="group block rounded-xl border border-zinc-200/70 dark:border-white/[0.07] bg-zinc-50/90 hover:bg-white dark:bg-elevated/70 dark:hover:bg-elevated p-3.5 hover:border-emerald-500/40 transition-all">
                   <div class="flex items-center justify-between mb-1">
                     <span class="font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors" data-i18n="tele_3_title">03 · Back-Office Workspace</span>
-                    <span class="font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">AUTO 1H</span>
+                    <span class="font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">AUTO</span>
                   </div>
                   <p class="text-zinc-500 dark:text-zinc-400" data-i18n="tele_3">Drive/Gmail PDF → Gemini → Sheets &amp; alertes</p>
                 </a>
@@ -268,7 +268,7 @@
 
               <div class="mt-4 pt-3.5 border-t border-zinc-100 dark:border-white/[0.07] flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
                 <span>n8n · Apps Script · Gemini · Meta</span>
-                <span class="text-zinc-900 dark:text-zinc-200 font-medium">100% client-owned</span>
+                <span class="text-zinc-900 dark:text-zinc-200 font-medium" data-i18n="card_own">100 % sur vos comptes</span>
               </div>
             </div>
           </div>
@@ -351,6 +351,9 @@
                 <p class="mt-2 text-[10px] font-mono text-zinc-500 dark:text-zinc-400" data-i18n="pack_once">Déploiement unique</p>
               </button>
             </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed" data-i18n="s1_autonomy">
+              Autonomie complète : vos tarifs, horaires et réponses se modifient en 1 minute depuis un simple Google Sheet.
+            </p>
           </div>
 
           <!-- Right Interactive Stage (2 Synced Modes) -->
@@ -427,13 +430,10 @@
                       </div>
                     </div>
 
-                    <!-- Custom Free-Text Test Input -->
-                    <form id="bridge-form" class="mt-3 pt-2.5 border-t border-zinc-100 dark:border-white/[0.06] flex items-center gap-1.5">
-                      <input id="bridge-input" type="text" placeholder="Ou tapez un message client en FR…" class="w-full rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated px-2.5 py-1.5 text-[11px] text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-emerald-500" />
-                      <button type="submit" class="shrink-0 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 px-2.5 py-1.5 text-[11px] font-semibold transition-colors">
-                        →
-                      </button>
-                    </form>
+                    <div class="mt-3 pt-2.5 border-t border-zinc-100 dark:border-white/[0.06] flex items-center justify-between gap-2 text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
+                      <span data-i18n="sim_preview_tag">Aperçu simulé · 3 scénarios réels</span>
+                      <button type="button" data-video-src="videos/demo_chatbot_rag.mp4" class="text-emerald-700 dark:text-emerald-400 hover:underline font-medium" data-i18n="real_n8n_btn">▶ Voir le vrai n8n (28 s)</button>
+                    </div>
                   </div>
 
                   <!-- Telegram Team Alert Pane (TR) -->
@@ -495,9 +495,12 @@
                       <button type="button" data-sector="agence" data-i18n="sec_agency" class="sector-btn px-2 py-0.5 rounded font-medium text-zinc-500 dark:text-zinc-400">Cabinet</button>
                     </div>
                   </div>
-                  <button type="button" id="omni-reset-btn" data-i18n="btn_reset" class="text-[10px] font-mono text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">
-                    ↺ Réinitialiser
-                  </button>
+                  <div class="flex items-center gap-3">
+                    <button type="button" data-video-src="videos/demo_chatbot_rag.mp4" class="text-[10px] font-mono font-medium text-emerald-700 dark:text-emerald-400 hover:underline" data-i18n="real_n8n_btn">▶ Voir le vrai n8n (28 s)</button>
+                    <button type="button" id="omni-reset-btn" data-i18n="btn_reset" class="text-[10px] font-mono text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">
+                      ↺ Réinitialiser
+                    </button>
+                  </div>
                 </div>
 
                 <!-- Main Split: Interactive Chat + Live Backend Proof -->
@@ -748,6 +751,9 @@ Total estimé : 70 €</div>
               <span class="text-xs font-mono font-semibold text-zinc-900 dark:text-white px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-surface" data-i18n="s3_price">À partir de 700 € · unique</span>
               <span class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400" data-i18n="s3_click_hint">← Cliquez une facture à droite pour tester</span>
             </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed" data-i18n="s3_autonomy">
+              Classe et contrôle vos pièces avant transmission au comptable (sans remplacer votre logiciel comptable).
+            </p>
           </div>
 
           <div class="lg:col-span-7">
@@ -856,9 +862,9 @@ Total estimé : 70 €</div>
               <div>
                 <div class="flex items-center justify-between text-sm mb-2.5">
                   <label for="roi-rate" class="font-medium text-zinc-700 dark:text-zinc-300" data-i18n="roi_l2">Coût horaire équipe (€)</label>
-                  <span id="roi-rate-out" class="font-mono font-semibold text-zinc-950 dark:text-white tabular-nums">30 € / h</span>
+                  <span id="roi-rate-out" class="font-mono font-semibold text-zinc-950 dark:text-white tabular-nums">15 € / h</span>
                 </div>
-                <input id="roi-rate" type="range" min="15" max="100" step="5" value="30" class="w-full" />
+                <input id="roi-rate" type="range" min="5" max="80" step="5" value="15" class="w-full" />
               </div>
             </div>
 
@@ -960,6 +966,22 @@ Total estimé : 70 €</div>
             </button>
             <p class="faq-panel hidden mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="faq_a4">Oui. Solvik accompagne les entreprises en Turquie (export, cliniques, textile) et en Europe francophone (France, Belgique, Suisse) dans les trois langues.</p>
           </div>
+
+          <div class="py-4">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left gap-4" aria-expanded="false">
+              <span class="text-sm font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="faq_q5">Y a-t-il un risque pour notre numéro WhatsApp ou le contrôle des réponses ?</span>
+              <span class="faq-icon font-mono text-zinc-500 transition-transform">+</span>
+            </button>
+            <p class="faq-panel hidden mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="faq_a5">Non. Nous pouvons connecter un numéro dédié ou votre numéro existant via l'API officielle Meta (avec accompagnement pour la validation Meta Business). Votre équipe peut couper l'assistant et reprendre une conversation manuellement à tout moment.</p>
+          </div>
+
+          <div class="py-4">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left gap-4" aria-expanded="false">
+              <span class="text-sm font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="faq_q6">Quelles sont les conditions de paiement et la garantie après livraison ?</span>
+              <span class="faq-icon font-mono text-zinc-500 transition-transform">+</span>
+            </button>
+            <p class="faq-panel hidden mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="faq_a6">50 % au cadrage pour lancer l'installation, et les 50 % restants uniquement après validation en conditions réelles sur vos propres fichiers ou messages. Tout déploiement inclut 30 jours de correction gratuite en cas de bug.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1007,6 +1029,26 @@ Total estimé : 70 €</div>
     </div>
   </footer>
 
+  <!-- Discreet 16:9 Real n8n Video Proof Modal -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="relative w-full max-w-4xl rounded-2xl border border-white/15 bg-zinc-950 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10 bg-zinc-900/90">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <p id="video-modal-title" class="text-xs sm:text-sm font-mono text-zinc-200 truncate" data-i18n="modal_video_title">Capture réelle n8n · WhatsApp/IG + Catalogue + Calendar (28 s)</p>
+        </div>
+        <button type="button" id="close-video-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-zinc-200 px-2.5 py-1 text-xs font-medium transition-colors shrink-0">
+          <span data-i18n="modal_video_close">Fermer</span>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <div class="relative aspect-video bg-black">
+        <video id="demo-video-player" class="w-full h-full object-contain bg-black" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </div>
+
+
   <script>
     const I18N = {
       fr: {
@@ -1015,9 +1057,9 @@ Total estimé : 70 €</div>
         hero_title: 'Des systèmes WhatsApp et Workspace <span class="text-zinc-500 dark:text-zinc-500">qui tournent sans vous.</span>',
         hero_sub: "Solvik conçoit et installe trois automatisations prêtes à l'emploi pour les cliniques, grossistes export et PME francophones ou turques — directement sur vos comptes, avec 100 % de propriété.",
         hero_cta_primary: "Explorer les 3 systèmes",
-        hero_cta_demo: "Ouvrir la démo live",
+        hero_cta_demo: "Demander un cadrage écrit",
         stat_1: "Mise en production", stat_2: "Sans SaaS propriétaire", stat_3: "Pont Turquie ↔ Europe",
-        tele_1: "Pont bilingue FR→TR ou Vente RAG + Google Calendar",
+        tele_1: "Pont bilingue FR→TR ou Réponse 24/7 + Prise de RDV",
         tele_2: "PDF → Mini-App 3 langues + panier WhatsApp",
         tele_3: "Drive/Gmail PDF → Gemini → Sheets & alertes",
         stack_label: "Déployé sur votre stack officiel",
@@ -1091,7 +1133,7 @@ Total estimé : 70 €</div>
         toast_email: "Email copié : faskoye29@gmail.com",
         wa_prefill: "Bonjour Solvik, j'aimerais en savoir plus sur vos systèmes d'automatisation.",
         stat_1_val: "5–7 j",
-        stat_2_val: "0 € / mois",
+        stat_2_val: "0 € licence",
         tele_1_title: "01 · Assistant IA WhatsApp & IG",
         tele_2_title: "02 · Catalogue Mobile WhatsApp",
         tele_3_title: "03 · Back-Office Workspace",
@@ -1123,6 +1165,18 @@ Total estimé : 70 €</div>
         s3_pdf_dup: "Tester anti-doublon",
         s3_wait_banner: "Cliquez un PDF ci-dessus pour lancer l'extraction Gemini → Sheets…",
         s3_ratio_lbl: "Recettes",
+        card_head: "Solvik · 3 systèmes opérationnels",
+        card_own: "100 % sur vos comptes",
+        sim_preview_tag: "Aperçu simulé · 3 scénarios réels",
+        real_n8n_btn: "▶ Voir le vrai n8n (28 s)",
+        s1_autonomy: "Autonomie complète : vos tarifs, horaires et réponses se modifient en 1 minute depuis un simple Google Sheet.",
+        s3_autonomy: "Classe et contrôle vos pièces avant transmission au comptable (sans remplacer votre logiciel comptable).",
+        faq_q5: "Y a-t-il un risque pour notre numéro WhatsApp ou le contrôle des réponses ?",
+        faq_a5: "Non. Nous pouvons connecter un numéro dédié ou votre numéro existant via l'API officielle Meta (avec accompagnement pour la validation Meta Business). Votre équipe peut couper l'assistant et reprendre une conversation manuellement à tout moment.",
+        faq_q6: "Quelles sont les conditions de paiement et la garantie après livraison ?",
+        faq_a6: "50 % au cadrage pour lancer l'installation, et les 50 % restants uniquement après validation en conditions réelles sur vos propres fichiers ou messages. Tout déploiement inclut 30 jours de correction gratuite en cas de bug.",
+        modal_video_title: "Capture réelle n8n · WhatsApp/IG + Catalogue + Calendar (28 s)",
+        modal_video_close: "Fermer",
         unit_sem: "sem."
       },
       tr: {
@@ -1131,9 +1185,9 @@ Total estimé : 70 €</div>
         hero_title: 'Siz olmadan çalışan WhatsApp ve Workspace <span class="text-zinc-500 dark:text-zinc-500">sistemleri.</span>',
         hero_sub: "Solvik, klinikler, ihracat toptancıları ve KOBİ'ler için üç hazır otomasyon sistemini doğrudan kendi hesaplarınıza %100 mülkiyetle kurar.",
         hero_cta_primary: "3 sistemi incele",
-        hero_cta_demo: "Canlı demoyu aç",
+        hero_cta_demo: "Yazılı kapsam iste",
         stat_1: "Canlıya geçiş", stat_2: "Gizli SaaS ücreti yok", stat_3: "Türkiye ↔ Avrupa köprüsü",
-        tele_1: "Çift dilli FR→TR köprüsü veya RAG Satış + Calendar",
+        tele_1: "Çift dilli FR→TR köprüsü veya 7/24 Yanıt + Randevu",
         tele_2: "PDF → 3 dilli mobil katalog + WhatsApp sepeti",
         tele_3: "Drive/Gmail PDF → Gemini → Sheets & uyarılar",
         stack_label: "Resmi altyapınız üzerinde çalışır",
@@ -1207,7 +1261,7 @@ Total estimé : 70 €</div>
         toast_email: "E-posta kopyalandı: faskoye29@gmail.com",
         wa_prefill: "Merhaba Solvik, otomasyon sistemleriniz hakkında bilgi almak istiyorum.",
         stat_1_val: "5–7 gün",
-        stat_2_val: "0 € / ay",
+        stat_2_val: "0 € lisans",
         tele_1_title: "01 · WhatsApp & IG Yapay Zeka Asistanı",
         tele_2_title: "02 · Mobil WhatsApp Kataloğu",
         tele_3_title: "03 · Google Workspace Arka Ofis",
@@ -1239,6 +1293,18 @@ Total estimé : 70 €</div>
         s3_pdf_dup: "Çift fatura testi",
         s3_wait_banner: "Gemini → Sheets aktarımını görmek için yukarıdan bir PDF seçin…",
         s3_ratio_lbl: "Gelir",
+        card_head: "Solvik · 3 hazır otomasyon sistemi",
+        card_own: "%100 kendi hesaplarınızda",
+        sim_preview_tag: "Simüle önizleme · 3 gerçek senaryo",
+        real_n8n_btn: "▶ Gerçek n8n kaydı (28 sn)",
+        s1_autonomy: "Tam kontrol: fiyatlarınız, saatleriniz ve yanıtlarınız tek bir Google Sheet üzerinden 1 dakikada güncellenir.",
+        s3_autonomy: "Belgeleri muhasebecinize iletmeden önce sınıflandırır ve kontrol eder (muhasebe programınızın yerini almaz).",
+        faq_q5: "WhatsApp numaramız veya müşteri yanıtlarının kontrolü için bir risk var mı?",
+        faq_a5: "Hayır. Resmi Meta API üzerinden özel bir hat veya mevcut numaranız bağlanabilir (Meta Business doğrulamasında destek veriyoruz). Ekibiniz istediği an asistanı durdurup sohbeti devralabilir.",
+        faq_q6: "Ödeme koşulları ve teslimat sonrası garanti nasıl işler?",
+        faq_a6: "Kuruluma başlamak için %50 ön ödeme, kalan %50 yalnızca kendi gerçek mesajlarınız veya PDF'lerinizle test edilip onaylandıktan sonra alınır. Her kurulumda 30 gün ücretsiz hata düzeltme garantisi dahildir.",
+        modal_video_title: "Gerçek n8n kaydı · WhatsApp/IG + Katalog + Takvim (28 sn)",
+        modal_video_close: "Kapat",
         unit_sem: "hf."
       },
       en: {
@@ -1247,7 +1313,7 @@ Total estimé : 70 €</div>
         hero_title: 'WhatsApp and Workspace systems <span class="text-zinc-500 dark:text-zinc-500">that run without you.</span>',
         hero_sub: "Solvik designs and deploys three productized automations for clinics, export wholesalers, and SMBs across Europe and Turkey — directly on your own accounts, with 100% ownership.",
         hero_cta_primary: "Explore the 3 systems",
-        hero_cta_demo: "Open live demo",
+        hero_cta_demo: "Request written scope",
         stat_1: "Go-live time", stat_2: "No proprietary SaaS", stat_3: "Turkey ↔ Europe bridge",
         tele_1: "Bilingual FR→TR bridge or RAG Sales + Google Calendar",
         tele_2: "PDF → 3-language mobile app + WhatsApp cart",
@@ -1323,7 +1389,7 @@ Total estimé : 70 €</div>
         toast_email: "Email copied: faskoye29@gmail.com",
         wa_prefill: "Hi Solvik, I'd like to learn more about your automation systems.",
         stat_1_val: "5–7 d",
-        stat_2_val: "€0 / mo",
+        stat_2_val: "€0 license",
         tele_1_title: "01 · WhatsApp & IG AI Assistant",
         tele_2_title: "02 · Mobile WhatsApp Catalog",
         tele_3_title: "03 · Google Workspace Back-Office",
@@ -1355,6 +1421,18 @@ Total estimé : 70 €</div>
         s3_pdf_dup: "Test duplicate guard",
         s3_wait_banner: "Click any PDF above to trigger Gemini → Google Sheets extraction…",
         s3_ratio_lbl: "Revenue",
+        card_head: "Solvik · 3 production systems",
+        card_own: "100% on your accounts",
+        sim_preview_tag: "Simulated preview · 3 real scenarios",
+        real_n8n_btn: "▶ Watch real n8n run (28s)",
+        s1_autonomy: "Full autonomy: update your prices, hours, and FAQ replies in 1 minute inside a simple Google Sheet.",
+        s3_autonomy: "Sorts and checks your invoices before sending them to your accountant (without replacing your accounting tool).",
+        faq_q5: "Is there any risk to our WhatsApp number or control over client replies?",
+        faq_a5: "No. We can connect a dedicated number or your existing one via the official Meta Cloud API (with Meta Business verification guidance included). Your team can pause the assistant and take over any conversation in one click.",
+        faq_q6: "What are the payment terms and post-delivery guarantee?",
+        faq_a6: "50% upfront at scoping to start deployment, and the remaining 50% only after live validation on your own messages or PDFs. Every deployment includes a 30-day free bug-fix guarantee.",
+        modal_video_title: "Real n8n capture · WhatsApp/IG + Catalog + Calendar (28s)",
+        modal_video_close: "Close",
         unit_sem: "wks"
       }
     };
@@ -1661,36 +1739,6 @@ Total estimé : 70 €</div>
       });
     });
 
-    document.getElementById('bridge-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = document.getElementById('bridge-input');
-      const txt = input.value.trim();
-      if (!txt) return;
-      input.value = '';
-      const lower = txt.toLowerCase();
-      let intent = 'general_inquiry';
-      let reply = 'Merci pour votre message ! Je note votre demande et je la transmets immédiatement à notre équipe à Istanbul qui vous répond sous quelques minutes.';
-      let summary = 'Fransızca yeni müşteri talebi alındı: "' + txt.slice(0, 75) + '"';
-      if (lower.includes('prix') || lower.includes('tarif') || lower.includes('combien') || lower.includes('devis')) {
-        intent = 'pricing_request';
-        reply = 'Bien reçu ! Nos tarifs dépendent du volume et de la livraison. Je transmets votre demande à notre équipe pour un devis chiffré sous 15 min.';
-        summary = 'Müşteri fiyat ve teklif bilgisi istiyor: "' + txt.slice(0, 65) + '"';
-      } else if (lower.includes('livraison') || lower.includes('délai') || lower.includes('france') || lower.includes('paris') || lower.includes('lyon')) {
-        intent = 'shipping_info';
-        reply = 'Nous livrons en France et en Europe en 4 à 6 jours ouvrés avec suivi. Je préviens notre équipe logistique à Istanbul pour vous confirmer les frais.';
-        summary = 'Fransa/Avrupa teslimat süresi ve kargo ücreti soruyor.';
-      }
-      runBridgeScenario({
-        avatar: 'CL',
-        name: 'Client Test',
-        meta: 'WhatsApp · Live',
-        userMsg: txt,
-        reply,
-        intent,
-        summary,
-        latency: '1.6 s'
-      });
-    });
 
     // =========================================================================
     // SYSTEM 01 MODE 2: Omnicanal RAG + Calendar AI-Studio Simulator
@@ -2136,7 +2184,7 @@ Estimated total: €${total}`
     const rateInput = document.getElementById('roi-rate');
     function updateRoi() {
       const h = Number(hoursInput.value) || 6;
-      const r = Number(rateInput.value) || 30;
+      const r = Number(rateInput.value) || 15;
       const savedH = h * 48;
       const savedEur = savedH * r;
       const paybackWeeks = Math.max(1, Math.round(900 / (h * r)));
@@ -2185,6 +2233,35 @@ Estimated total: €${total}`
         document.body.removeChild(ta);
         done();
       }
+    });
+
+    // Discreet Real n8n Video Proof Modal
+    const videoModal = document.getElementById('video-modal');
+    const videoPlayer = document.getElementById('demo-video-player');
+    const closeVideoBtn = document.getElementById('close-video-btn');
+    function openVideoModal(src) {
+      if (videoPlayer.getAttribute('src') !== src) videoPlayer.setAttribute('src', src);
+      videoModal.classList.remove('hidden');
+      videoModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      videoPlayer.currentTime = 0;
+      const pr = videoPlayer.play();
+      if (pr && typeof pr.catch === 'function') pr.catch(() => {});
+    }
+    function closeVideoModal() {
+      videoPlayer.pause();
+      videoPlayer.currentTime = 0;
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('[data-video-src]').forEach((btn) => {
+      btn.addEventListener('click', () => openVideoModal(btn.dataset.videoSrc));
+    });
+    closeVideoBtn.addEventListener('click', closeVideoModal);
+    videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideoModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) closeVideoModal();
     });
 
     applyLang('fr');
