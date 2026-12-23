@@ -192,7 +192,7 @@
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span data-i18n="hero_badge">Déployé en 5 à 7 jours · Sans abonnement logiciel</span>
+              <span data-i18n="hero_badge">Déployé en 5 à 7 jours · Sans abonnement Solvik</span>
             </div>
 
             <h1 class="font-display text-4xl sm:text-[54px] font-bold tracking-[-0.035em] text-zinc-950 dark:text-white leading-[1.06]" data-i18n="hero_title">
@@ -278,7 +278,7 @@
       <!-- Monochrome Stack Bar -->
       <div class="border-t border-zinc-200/80 dark:border-white/[0.06] bg-zinc-50/80 dark:bg-white/[0.015]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-          <span class="text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-500" data-i18n="stack_label">Déployé sur votre stack officiel</span>
+          <span class="text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-500" data-i18n="stack_label">Connecté directement à vos outils</span>
           <div class="flex flex-wrap items-center gap-x-7 gap-y-2 text-xs font-medium text-zinc-600 dark:text-zinc-400">
             <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>WhatsApp Cloud API</span>
             <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>Instagram DM</span>
@@ -354,6 +354,9 @@
             <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed" data-i18n="s1_autonomy">
               Autonomie complète : vos tarifs, horaires et réponses se modifient en 1 minute depuis un simple Google Sheet.
             </p>
+            <p class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400" data-i18n="trust_terms_line">
+              50 % au cadrage · 50 % après validation sur vos vraies données · 30 j de garantie corrective
+            </p>
           </div>
 
           <!-- Right Interactive Stage (2 Synced Modes) -->
@@ -386,7 +389,7 @@
                     <span class="text-zinc-300 dark:text-zinc-700">→</span>
                     <span id="pipe-4" class="pipe-node px-2 py-0.5 rounded border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon text-zinc-700 dark:text-zinc-300 transition-all">4. Telegram TR</span>
                   </div>
-                  <span id="bridge-latency" data-i18n="bridge_ready" class="text-[10px] font-mono text-emerald-700 dark:text-emerald-400">Prêt · 0 € API</span>
+                  <span id="bridge-latency" data-i18n="bridge_ready" class="text-[10px] font-mono text-emerald-700 dark:text-emerald-400">Prêt · Aperçu simulé</span>
                 </div>
 
                 <!-- 3 Clickable Scenarios -->
@@ -520,13 +523,9 @@
                     <div class="mt-3 pt-2.5 border-t border-zinc-100 dark:border-white/[0.06] space-y-2">
                       <!-- Quick Scenario Chips -->
                       <div id="omni-chips" class="flex flex-wrap gap-1.5"></div>
-                      <!-- Free-text input -->
-                      <form id="omni-form" class="flex items-center gap-1.5">
-                        <input id="omni-input" type="text" placeholder="Posez une question (tarif, dispo, RDV…)" class="w-full rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated px-2.5 py-1.5 text-[11px] text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-emerald-500" />
-                        <button type="submit" data-i18n="btn_send" class="shrink-0 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 px-2.5 py-1.5 text-[11px] font-semibold transition-colors">
-                          Envoyer
-                        </button>
-                      </form>
+                      <p class="text-[10px] font-mono text-zinc-500 dark:text-zinc-400" data-i18n="omni_sim_hint">
+                        Aperçu simulé : cliquez un sujet ci-dessus ou un créneau à droite.
+                      </p>
                     </div>
                   </div>
 
@@ -547,11 +546,11 @@
                       </div>
                       <div class="space-y-1.5">
                         <button type="button" data-slot="Jeu 15h00" class="cal-slot-btn w-full flex items-center justify-between rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated px-2.5 py-1.5 text-[11px] hover:border-emerald-500 transition-colors">
-                          <span class="font-medium text-zinc-800 dark:text-zinc-200">Jeu · 15h00</span>
+                          <span class="font-medium text-zinc-800 dark:text-zinc-200" data-i18n="slot_1_lbl">Jeu · 15h00</span>
                           <span class="slot-status font-mono text-[10px] text-emerald-700 dark:text-emerald-400">Libre</span>
                         </button>
                         <button type="button" data-slot="Ven 10h30" class="cal-slot-btn w-full flex items-center justify-between rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated px-2.5 py-1.5 text-[11px] hover:border-emerald-500 transition-colors">
-                          <span class="font-medium text-zinc-800 dark:text-zinc-200">Ven · 10h30</span>
+                          <span class="font-medium text-zinc-800 dark:text-zinc-200" data-i18n="slot_2_lbl">Ven · 10h30</span>
                           <span class="slot-status font-mono text-[10px] text-emerald-700 dark:text-emerald-400">Libre</span>
                         </button>
                       </div>
@@ -709,6 +708,9 @@ Total estimé : 70 €</div>
               </a>
               <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400" data-i18n="s2_price">À partir de 500 € · unique</span>
             </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed" data-i18n="s2_autonomy">
+              Mises à jour simples : vos références, prix et ruptures de stock se gèrent depuis un Google Sheet dédié (sans repayer à chaque saison).
+            </p>
           </div>
         </article>
 
@@ -752,7 +754,7 @@ Total estimé : 70 €</div>
               <span class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400" data-i18n="s3_click_hint">← Cliquez une facture à droite pour tester</span>
             </div>
             <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed" data-i18n="s3_autonomy">
-              Classe et contrôle vos pièces avant transmission au comptable (sans remplacer votre logiciel comptable).
+              Classe et contrôle vos pièces avant transmission au comptable (sans le remplacer) ; les PDF flous ou ambigus passent en file « À vérifier » sans fausser vos totaux.
             </p>
           </div>
 
@@ -972,7 +974,7 @@ Total estimé : 70 €</div>
               <span class="text-sm font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="faq_q5">Y a-t-il un risque pour notre numéro WhatsApp ou le contrôle des réponses ?</span>
               <span class="faq-icon font-mono text-zinc-500 transition-transform">+</span>
             </button>
-            <p class="faq-panel hidden mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="faq_a5">Non. Nous pouvons connecter un numéro dédié ou votre numéro existant via l'API officielle Meta (avec accompagnement pour la validation Meta Business). Votre équipe peut couper l'assistant et reprendre une conversation manuellement à tout moment.</p>
+            <p class="faq-panel hidden mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="faq_a5">Non. Soit nous connectons un numéro dédié (votre WhatsApp mobile actuel reste intact), soit votre numéro existant via l'API officielle Meta avec une boîte partagée pour reprendre la main en 1 clic. L'assistant est strictement bridé sur votre feuille de tarifs : il n'invente jamais un prix ni un avis médical.</p>
           </div>
 
           <div class="py-4">
@@ -1053,7 +1055,7 @@ Total estimé : 70 €</div>
     const I18N = {
       fr: {
         nav_systems: "Systèmes", nav_roi: "Impact", nav_method: "Méthode",
-        hero_badge: "Déployé en 5 à 7 jours · Sans abonnement logiciel",
+        hero_badge: "Déployé en 5 à 7 jours · Sans abonnement Solvik",
         hero_title: 'Des systèmes WhatsApp et Workspace <span class="text-zinc-500 dark:text-zinc-500">qui tournent sans vous.</span>',
         hero_sub: "Solvik conçoit et installe trois automatisations prêtes à l'emploi pour les cliniques, grossistes export et PME francophones ou turques — directement sur vos comptes, avec 100 % de propriété.",
         hero_cta_primary: "Explorer les 3 systèmes",
@@ -1062,7 +1064,7 @@ Total estimé : 70 €</div>
         tele_1: "Pont bilingue FR→TR ou Réponse 24/7 + Prise de RDV",
         tele_2: "PDF → Mini-App 3 langues + panier WhatsApp",
         tele_3: "Drive/Gmail PDF → Gemini → Sheets & alertes",
-        stack_label: "Déployé sur votre stack officiel",
+        stack_label: "Connecté directement à vos outils",
         sys_kicker: "3 Systèmes Prêts à Déployer",
         sys_title: "Un problème opérationnel précis.<br/>Un système mesurable.",
         label_problem: "Avant", label_solution: "Système Solvik",
@@ -1138,7 +1140,7 @@ Total estimé : 70 €</div>
         tele_2_title: "02 · Catalogue Mobile WhatsApp",
         tele_3_title: "03 · Back-Office Workspace",
         pipe_dedup: "2. Anti-doublon",
-        bridge_ready: "Prêt · 0 € API",
+        bridge_ready: "Prêt · Aperçu simulé",
         status_ready: "Prêt",
         status_wait: "En attente",
         tg_team: "Équipe Istanbul",
@@ -1170,18 +1172,23 @@ Total estimé : 70 €</div>
         sim_preview_tag: "Aperçu simulé · 3 scénarios réels",
         real_n8n_btn: "▶ Voir le vrai n8n (28 s)",
         s1_autonomy: "Autonomie complète : vos tarifs, horaires et réponses se modifient en 1 minute depuis un simple Google Sheet.",
-        s3_autonomy: "Classe et contrôle vos pièces avant transmission au comptable (sans remplacer votre logiciel comptable).",
+        s3_autonomy: "Classe et contrôle vos pièces avant transmission au comptable (sans le remplacer) ; les PDF flous ou ambigus passent en file « À vérifier » sans fausser vos totaux.",
         faq_q5: "Y a-t-il un risque pour notre numéro WhatsApp ou le contrôle des réponses ?",
-        faq_a5: "Non. Nous pouvons connecter un numéro dédié ou votre numéro existant via l'API officielle Meta (avec accompagnement pour la validation Meta Business). Votre équipe peut couper l'assistant et reprendre une conversation manuellement à tout moment.",
+        faq_a5: "Non. Soit nous connectons un numéro dédié (votre WhatsApp mobile actuel reste intact), soit votre numéro existant via l'API officielle Meta avec une boîte partagée pour reprendre la main en 1 clic. L'assistant est strictement bridé sur votre feuille de tarifs : il n'invente jamais un prix ni un avis médical.",
         faq_q6: "Quelles sont les conditions de paiement et la garantie après livraison ?",
         faq_a6: "50 % au cadrage pour lancer l'installation, et les 50 % restants uniquement après validation en conditions réelles sur vos propres fichiers ou messages. Tout déploiement inclut 30 jours de correction gratuite en cas de bug.",
         modal_video_title: "Capture réelle n8n · WhatsApp/IG + Catalogue + Calendar (28 s)",
         modal_video_close: "Fermer",
+        omni_sim_hint: "Aperçu simulé : cliquez un sujet ci-dessus ou un créneau à droite.",
+        slot_1_lbl: "Jeu · 15h00",
+        slot_2_lbl: "Ven · 10h30",
+        s2_autonomy: "Mises à jour simples : vos références, prix et ruptures de stock se gèrent depuis un Google Sheet dédié (sans repayer à chaque saison).",
+        trust_terms_line: "50 % au cadrage · 50 % après validation sur vos vraies données · 30 j de garantie corrective",
         unit_sem: "sem."
       },
       tr: {
         nav_systems: "Sistemler", nav_roi: "Etki", nav_method: "Süreç",
-        hero_badge: "5–7 günde kurulum · Yazılım aboneliği yok",
+        hero_badge: "5–7 günde kurulum · Solvik aboneliği yok",
         hero_title: 'Siz olmadan çalışan WhatsApp ve Workspace <span class="text-zinc-500 dark:text-zinc-500">sistemleri.</span>',
         hero_sub: "Solvik, klinikler, ihracat toptancıları ve KOBİ'ler için üç hazır otomasyon sistemini doğrudan kendi hesaplarınıza %100 mülkiyetle kurar.",
         hero_cta_primary: "3 sistemi incele",
@@ -1190,7 +1197,7 @@ Total estimé : 70 €</div>
         tele_1: "Çift dilli FR→TR köprüsü veya 7/24 Yanıt + Randevu",
         tele_2: "PDF → 3 dilli mobil katalog + WhatsApp sepeti",
         tele_3: "Drive/Gmail PDF → Gemini → Sheets & uyarılar",
-        stack_label: "Resmi altyapınız üzerinde çalışır",
+        stack_label: "Mevcut araçlarınıza doğrudan kurulur",
         sys_kicker: "Kuruluma Hazır 3 Sistem",
         sys_title: "Net bir operasyonel sorun.<br/>Ölçülebilir bir sistem.",
         label_problem: "Önce", label_solution: "Solvik Sistemi",
@@ -1266,7 +1273,7 @@ Total estimé : 70 €</div>
         tele_2_title: "02 · Mobil WhatsApp Kataloğu",
         tele_3_title: "03 · Google Workspace Arka Ofis",
         pipe_dedup: "2. Çift mesaj filtresi",
-        bridge_ready: "Hazır · 0 € API",
+        bridge_ready: "Hazır · Simüle",
         status_ready: "Hazır",
         status_wait: "Bekliyor",
         tg_team: "İstanbul Ekibi",
@@ -1298,18 +1305,23 @@ Total estimé : 70 €</div>
         sim_preview_tag: "Simüle önizleme · 3 gerçek senaryo",
         real_n8n_btn: "▶ Gerçek n8n kaydı (28 sn)",
         s1_autonomy: "Tam kontrol: fiyatlarınız, saatleriniz ve yanıtlarınız tek bir Google Sheet üzerinden 1 dakikada güncellenir.",
-        s3_autonomy: "Belgeleri muhasebecinize iletmeden önce sınıflandırır ve kontrol eder (muhasebe programınızın yerini almaz).",
+        s3_autonomy: "Belgeleri muhasebecinize iletmeden önce sınıflandırır (muhasebe programınızın yerini almaz); okunaksız PDF'ler toplamları bozmadan 'Kontrol Edilecek' sekmesine alınır.",
         faq_q5: "WhatsApp numaramız veya müşteri yanıtlarının kontrolü için bir risk var mı?",
-        faq_a5: "Hayır. Resmi Meta API üzerinden özel bir hat veya mevcut numaranız bağlanabilir (Meta Business doğrulamasında destek veriyoruz). Ekibiniz istediği an asistanı durdurup sohbeti devralabilir.",
+        faq_a5: "Hayır. İsterseniz ayrı bir hat bağlarız (mevcut WhatsApp Business telefonunuz aynen kalır), isterseniz resmi Meta API + ortak ekip kutusu ile tek tıkla sohbeti devralabilirsiniz. Asistan yalnızca sizin fiyat tablonuzla sınırlıdır; asla fiyat veya tıbbi tavsiye uydurmaz.",
         faq_q6: "Ödeme koşulları ve teslimat sonrası garanti nasıl işler?",
         faq_a6: "Kuruluma başlamak için %50 ön ödeme, kalan %50 yalnızca kendi gerçek mesajlarınız veya PDF'lerinizle test edilip onaylandıktan sonra alınır. Her kurulumda 30 gün ücretsiz hata düzeltme garantisi dahildir.",
         modal_video_title: "Gerçek n8n kaydı · WhatsApp/IG + Katalog + Takvim (28 sn)",
         modal_video_close: "Kapat",
+        omni_sim_hint: "Simüle önizleme: yukarıdan bir konu veya sağdan bir saat seçin.",
+        slot_1_lbl: "Per · 15:00",
+        slot_2_lbl: "Cum · 10:30",
+        s2_autonomy: "Kolay güncelleme: modelleriniz, fiyatlarınız ve stok durumunuz tek bir Google Sheet'ten yönetilir (her sezon ek ücret yok).",
+        trust_terms_line: "%50 başlangıçta · %50 kendi gerçek verilerinizle onay sonrası · 30 gün ücretsiz hata garantisi",
         unit_sem: "hf."
       },
       en: {
         nav_systems: "Systems", nav_roi: "Impact", nav_method: "Process",
-        hero_badge: "Deployed in 5–7 days · Zero software subscriptions",
+        hero_badge: "Deployed in 5–7 days · Zero Solvik subscription",
         hero_title: 'WhatsApp and Workspace systems <span class="text-zinc-500 dark:text-zinc-500">that run without you.</span>',
         hero_sub: "Solvik designs and deploys three productized automations for clinics, export wholesalers, and SMBs across Europe and Turkey — directly on your own accounts, with 100% ownership.",
         hero_cta_primary: "Explore the 3 systems",
@@ -1318,7 +1330,7 @@ Total estimé : 70 €</div>
         tele_1: "Bilingual FR→TR bridge or RAG Sales + Google Calendar",
         tele_2: "PDF → 3-language mobile app + WhatsApp cart",
         tele_3: "Drive/Gmail PDF → Gemini → Sheets & alerts",
-        stack_label: "Deployed on your official stack",
+        stack_label: "Installed directly on your existing tools",
         sys_kicker: "3 Ready-to-Deploy Systems",
         sys_title: "One operational bottleneck.<br/>One measurable system.",
         label_problem: "Before", label_solution: "Solvik System",
@@ -1394,7 +1406,7 @@ Total estimé : 70 €</div>
         tele_2_title: "02 · Mobile WhatsApp Catalog",
         tele_3_title: "03 · Google Workspace Back-Office",
         pipe_dedup: "2. Deduplicate",
-        bridge_ready: "Ready · €0 API",
+        bridge_ready: "Ready · Simulated",
         status_ready: "Ready",
         status_wait: "Waiting",
         tg_team: "Istanbul Team",
@@ -1426,13 +1438,18 @@ Total estimé : 70 €</div>
         sim_preview_tag: "Simulated preview · 3 real scenarios",
         real_n8n_btn: "▶ Watch real n8n run (28s)",
         s1_autonomy: "Full autonomy: update your prices, hours, and FAQ replies in 1 minute inside a simple Google Sheet.",
-        s3_autonomy: "Sorts and checks your invoices before sending them to your accountant (without replacing your accounting tool).",
+        s3_autonomy: "Sorts and checks invoices before sending them to your accountant (without replacing your accounting tool); blurry or ambiguous PDFs are flagged 'To Review' so totals stay clean.",
         faq_q5: "Is there any risk to our WhatsApp number or control over client replies?",
-        faq_a5: "No. We can connect a dedicated number or your existing one via the official Meta Cloud API (with Meta Business verification guidance included). Your team can pause the assistant and take over any conversation in one click.",
+        faq_a5: "No. We can either connect a dedicated number (keeping your current WhatsApp Business phone untouched) or use the official Meta Cloud API with a shared team inbox for 1-click takeover. The assistant is strictly locked to your pricing sheet and never invents prices or medical advice.",
         faq_q6: "What are the payment terms and post-delivery guarantee?",
         faq_a6: "50% upfront at scoping to start deployment, and the remaining 50% only after live validation on your own messages or PDFs. Every deployment includes a 30-day free bug-fix guarantee.",
         modal_video_title: "Real n8n capture · WhatsApp/IG + Catalog + Calendar (28s)",
         modal_video_close: "Close",
+        omni_sim_hint: "Simulated preview: pick a topic above or click a time slot on the right.",
+        slot_1_lbl: "Thu · 15:00",
+        slot_2_lbl: "Fri · 10:30",
+        s2_autonomy: "Easy updates: manage models, prices, and out-of-stock items directly from a dedicated Google Sheet (no recurring season fee).",
+        trust_terms_line: "50% at kickoff · 50% after live validation on your real data · 30-day bug-fix guarantee",
         unit_sem: "wks"
       }
     };
@@ -1741,42 +1758,146 @@ Total estimé : 70 €</div>
 
 
     // =========================================================================
-    // SYSTEM 01 MODE 2: Omnicanal RAG + Calendar AI-Studio Simulator
+    // SYSTEM 01 MODE 2: Omnicanal RAG + Calendar Simulator (100% FR / TR / EN)
     // =========================================================================
-    const OMNI_SECTORS = {
-      clinique: {
-        igHandle: 'Instagram DM · @sarah.studio',
-        waHandle: 'WhatsApp · +33 6 48…',
-        ragFile: 'FAQ_Clinique_Tarifs_2026.sheet',
-        welcome: 'Bonjour ! Je suis l’assistant 24/7 de la clinique. Posez une question ou choisissez un sujet ci-dessous.',
-        chips: ['Tarif diagnostic ?', 'Dispos cette semaine ?', 'Réserver Jeu 15h00'],
-        priceAns: 'Le diagnostic complet (45 min) est à 90 €, déduit si vous démarrez un protocole. Souhaitez-vous voir les créneaux disponibles ?',
-        availAns: 'Nous avons encore 2 créneaux ouverts cette semaine : Jeu 15h00 ou Ven 10h30. Cliquez directement un créneau dans Google Calendar à droite pour le bloquer.'
+    const OMNI_DATA = {
+      fr: {
+        slots: ['Jeu · 15h00', 'Ven · 10h30'],
+        free: 'Libre', booked: 'Réservé ✓', slots2: '2 créneaux', bookedBadge: '1 réservé ✓',
+        leads: 'leads', waitFup: 'En attente de réservation…',
+        fupBooked: (s) => `RDV ${s} · Rappel J-1 programmé ✓`,
+        calConfirm: (s) => `C’est confirmé ! Le créneau ${s} est bloqué dans Google Calendar et votre rappel automatique J-1 est activé.`,
+        ragReady: 'Prêt', ragSearch: 'Recherche…', ragFound: 'Source vérifiée ✓', ragCal: 'Calendar API',
+        sectors: {
+          clinique: {
+            igHandle: 'Instagram DM · @sarah.studio', waHandle: 'WhatsApp · +33 6 48…', ragFile: 'FAQ_Clinique_Tarifs_2026.sheet',
+            welcome: 'Bonjour ! Assistant 24/7 de la clinique. Cliquez une question ci-dessous ou un créneau à droite.',
+            chips: [
+              { label: 'Tarif diagnostic ?', type: 'price' },
+              { label: 'Dispos cette semaine ?', type: 'avail' },
+              { label: 'Réserver Jeu 15h00', type: 'book0' }
+            ],
+            priceAns: 'Le diagnostic complet (45 min) est à 90 €, déduit si vous démarrez un protocole. Souhaitez-vous voir les créneaux disponibles ?',
+            availAns: 'Nous avons 2 créneaux libres cette semaine : Jeu 15h00 ou Ven 10h30. Cliquez un créneau à droite pour le réserver.'
+          },
+          boutique: {
+            igHandle: 'Instagram DM · @atelier.merter', waHandle: 'WhatsApp · +33 6 82…', ragFile: 'Catalogue_Stock_Merter.sheet',
+            welcome: 'Bonjour ! Assistant Showroom 24/7. Testez une question tarif/stock ou réservez une visio à droite.',
+            chips: [
+              { label: 'Minimum de commande ?', type: 'price' },
+              { label: 'Livraison France ?', type: 'avail' },
+              { label: 'Visio Jeu 15h00', type: 'book0' }
+            ],
+            priceAns: 'Le minimum est de 1 série (4 pièces S–XL) dès 35 € / lot. Livraison DHL Express Europe en 4–5 jours.',
+            availAns: 'Nous pouvons bloquer une visio showroom de 15 min : Jeu 15h00 ou Ven 10h30. Cliquez un créneau à droite.'
+          },
+          agence: {
+            igHandle: 'Instagram DM · @studio.nova', waHandle: 'WhatsApp · +33 7 61…', ragFile: 'Offres_Cabinet_2026.sheet',
+            welcome: 'Bonjour ! Assistant du cabinet 24/7. Cliquez un sujet ci-dessous ou réservez un créneau à droite.',
+            chips: [
+              { label: 'Quels sont vos tarifs ?', type: 'price' },
+              { label: 'Délai de démarrage ?', type: 'avail' },
+              { label: 'Bloquer Jeu 15h00', type: 'book0' }
+            ],
+            priceAns: 'Nos missions démarrent à 600 € en forfait fixe, avec un démarrage sous 5 jours ouvrés.',
+            availAns: 'Deux créneaux de cadrage (20 min) sont ouverts : Jeu 15h00 ou Ven 10h30. Cliquez à droite pour confirmer.'
+          }
+        }
       },
-      boutique: {
-        igHandle: 'Instagram DM · @atelier.merter',
-        waHandle: 'WhatsApp · +33 6 82…',
-        ragFile: 'Catalogue_Stock_Merter.sheet',
-        welcome: 'Bonjour ! Assistant Showroom 24/7. Vérification stock, tarifs lots ou prise de RDV visio en direct.',
-        chips: ['Minimum de commande ?', 'Livraison France ?', 'RDV visio Jeu 15h00'],
-        priceAns: 'Le minimum est de 1 série (4 pièces S–XL) dès 35 € / lot. Livraison DHL Express France en 4–5 jours.',
-        availAns: 'Je peux bloquer une visio showroom de 15 min : Jeu 15h00 ou Ven 10h30. Cliquez le créneau à droite pour confirmer.'
+      tr: {
+        slots: ['Per · 15:00', 'Cum · 10:30'],
+        free: 'Müsait', booked: 'Ayrıldı ✓', slots2: '2 uygun saat', bookedBadge: '1 ayrıldı ✓',
+        leads: 'lead', waitFup: 'Randevu bekleniyor…',
+        fupBooked: (s) => `Randevu ${s} · 24 saat hatırlatma aktif ✓`,
+        calConfirm: (s) => `Onaylandı! ${s} saati Google Takvim'de ayrıldı ve 24 saat öncesi otomatik hatırlatma kuruldu.`,
+        ragReady: 'Hazır', ragSearch: 'Aranıyor…', ragFound: 'Tablo doğrulandı ✓', ragCal: 'Takvim API',
+        sectors: {
+          clinique: {
+            igHandle: 'Instagram DM · @sarah.studio', waHandle: 'WhatsApp · +90 532…', ragFile: 'Klinik_Fiyat_Tablosu_2026.sheet',
+            welcome: 'Merhaba! Kliniğin 7/24 asistanıyım. Aşağıdan bir soru seçin veya sağdan doğrudan saat ayırtın.',
+            chips: [
+              { label: 'Muayene ücreti?', type: 'price' },
+              { label: 'Bu hafta müsaitlik?', type: 'avail' },
+              { label: 'Per 15:00 ayır', type: 'book0' }
+            ],
+            priceAns: 'Detaylı ön muayene (45 dk) 90 € olup tedavi başlangıcında toplam tutardan düşülür. Uygun saatleri görmek ister misiniz?',
+            availAns: 'Bu hafta 2 müsait saatimiz var: Per 15:00 veya Cum 10:30. Ayırmak için sağdaki takvimden saate tıklayın.'
+          },
+          boutique: {
+            igHandle: 'Instagram DM · @atelier.merter', waHandle: 'WhatsApp · +90 534…', ragFile: 'Merter_Stok_Katalog.sheet',
+            welcome: 'Merhaba! 7/24 Showroom Asistanı. Minimum sipariş, kargo veya görüntülü görüşme için tıklayın.',
+            chips: [
+              { label: 'Minimum sipariş?', type: 'price' },
+              { label: 'Avrupa kargo süresi?', type: 'avail' },
+              { label: 'Per 15:00 görüşme', type: 'book0' }
+            ],
+            priceAns: "Minimum sipariş 1 seri (4 adet S–XL), seri başı 35 €'dan başlar. Avrupa'ya 4–5 günde ekspres kargo.",
+            availAns: '15 dakikalık canlı showroom görüşmesi için Per 15:00 veya Cum 10:30 müsait. Sağdan seçerek kilitleyebilirsiniz.'
+          },
+          agence: {
+            igHandle: 'Instagram DM · @studio.nova', waHandle: 'WhatsApp · +90 535…', ragFile: 'Hizmet_Fiyatlari_2026.sheet',
+            welcome: 'Merhaba! 7/24 ofis asistanı. Aşağıdan bir soru seçin veya sağdaki takvimden randevu alın.',
+            chips: [
+              { label: 'Fiyatlarınız nedir?', type: 'price' },
+              { label: 'Başlangıç süresi?', type: 'avail' },
+              { label: 'Per 15:00 ayır', type: 'book0' }
+            ],
+            priceAns: "Sabit fiyatlı paketlerimiz 600 €'dan başlar ve 5 iş günü içinde kuruluma geçilir.",
+            availAns: 'Bu hafta 2 görüşme saati açık: Per 15:00 veya Cum 10:30. Onaylamak için sağdan bir saate tıklayın.'
+          }
+        }
       },
-      agence: {
-        igHandle: 'Instagram DM · @studio.nova',
-        waHandle: 'WhatsApp · +33 7 61…',
-        ragFile: 'Offres_Cabinet_2026.doc',
-        welcome: 'Bonjour ! Assistant du cabinet disponible 24/7. Demandez nos tarifs, délais ou bloquez un créneau.',
-        chips: ['Quels sont vos tarifs ?', 'Délai de démarrage ?', 'Bloquer Jeu 15h00'],
-        priceAns: 'Nos missions démarrent à 600 € en forfait fixe, avec un démarrage sous 5 jours ouvrés.',
-        availAns: 'Deux créneaux de cadrage (20 min) sont libres : Jeu 15h00 ou Ven 10h30. Cliquez un créneau à droite pour réserver.'
+      en: {
+        slots: ['Thu · 15:00', 'Fri · 10:30'],
+        free: 'Open', booked: 'Booked ✓', slots2: '2 open slots', bookedBadge: '1 booked ✓',
+        leads: 'leads', waitFup: 'Waiting for booking…',
+        fupBooked: (s) => `Booked ${s} · 24h reminder active ✓`,
+        calConfirm: (s) => `Confirmed! ${s} is now locked in Google Calendar and your automatic 24h reminder is scheduled.`,
+        ragReady: 'Ready', ragSearch: 'Checking…', ragFound: 'Sheet verified ✓', ragCal: 'Calendar API',
+        sectors: {
+          clinique: {
+            igHandle: 'Instagram DM · @sarah.studio', waHandle: 'WhatsApp · +44 770…', ragFile: 'Clinic_Pricing_2026.sheet',
+            welcome: 'Hi! 24/7 clinic assistant. Pick a quick question below or click an open slot on the right.',
+            chips: [
+              { label: 'Consultation price?', type: 'price' },
+              { label: 'Availability this week?', type: 'avail' },
+              { label: 'Book Thu 15:00', type: 'book0' }
+            ],
+            priceAns: 'A full consultation (45 min) is €90, credited toward your treatment if you proceed. Would you like to see open times?',
+            availAns: 'We have 2 slots open this week: Thu 15:00 or Fri 10:30. Click a slot on the right to lock it in.'
+          },
+          boutique: {
+            igHandle: 'Instagram DM · @atelier.merter', waHandle: 'WhatsApp · +33 6 82…', ragFile: 'Merter_Stock_Catalog.sheet',
+            welcome: 'Hi! 24/7 Showroom Assistant. Test a pricing/shipping query or book a video call on the right.',
+            chips: [
+              { label: 'Minimum order?', type: 'price' },
+              { label: 'Shipping to Europe?', type: 'avail' },
+              { label: 'Video call Thu 15:00', type: 'book0' }
+            ],
+            priceAns: 'Minimum order is 1 size set (4 pcs S–XL) starting at €35/set. Express DHL shipping across Europe in 4–5 days.',
+            availAns: 'We can book a 15-min showroom video call: Thu 15:00 or Fri 10:30. Click a slot on the right to confirm.'
+          },
+          agence: {
+            igHandle: 'Instagram DM · @studio.nova', waHandle: 'WhatsApp · +41 79…', ragFile: 'Studio_Pricing_2026.sheet',
+            welcome: 'Hi! 24/7 studio assistant. Pick a quick question below or book a scoping slot on the right.',
+            chips: [
+              { label: 'What are your rates?', type: 'price' },
+              { label: 'Start timeline?', type: 'avail' },
+              { label: 'Book Thu 15:00', type: 'book0' }
+            ],
+            priceAns: 'Fixed-scope engagements start at €600, with kickoff within 5 business days.',
+            availAns: 'Two scoping slots (20 min) are open: Thu 15:00 or Fri 10:30. Click a slot on the right to book.'
+          }
+        }
       }
     };
 
     let omniChannel = 'ig';
     let omniSector = 'clinique';
-    let omniBookedSlot = null;
+    let omniBookedIdx = -1;
     let omniLeads = 12;
+
+    function getOmniPack() { return OMNI_DATA[currentLang] || OMNI_DATA.fr; }
 
     function appendOmniBubble(role, text, meta) {
       const log = document.getElementById('omni-chat-log');
@@ -1786,83 +1907,85 @@ Total estimé : 70 €</div>
         div.textContent = text;
       } else {
         div.className = 'rounded-xl rounded-tr-sm bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/25 p-2.5 text-zinc-900 dark:text-emerald-100 leading-relaxed ml-auto max-w-[92%] fade-up';
-        div.innerHTML = `<div class="flex items-center justify-between mb-1"><span class="text-[10px] font-mono font-semibold text-emerald-800 dark:text-emerald-400">${meta || 'Base FAQ + Calendar'}</span><span class="text-[10px] text-emerald-600 dark:text-emerald-400">1.4 s</span></div><p></p>`;
+        div.innerHTML = `<div class="flex items-center justify-between mb-1"><span class="text-[10px] font-mono font-semibold text-emerald-800 dark:text-emerald-400"></span><span class="text-[10px] text-emerald-600 dark:text-emerald-400">1.4 s</span></div><p></p>`;
+        div.querySelector('span').textContent = meta || 'Google Sheet + Calendar';
         div.querySelector('p').textContent = text;
       }
       log.appendChild(div);
       log.scrollTop = log.scrollHeight;
     }
 
-    function bookCalendarSlot(slotName) {
-      if (omniBookedSlot === slotName) return;
-      omniBookedSlot = slotName;
+    function bookCalendarSlotByIndex(idx) {
+      const pack = getOmniPack();
+      if (omniBookedIdx === idx) return;
+      omniBookedIdx = idx;
       omniLeads += 1;
-      document.querySelectorAll('.cal-slot-btn').forEach((btn) => {
-        const isBooked = btn.dataset.slot === slotName;
+      const slotLabel = pack.slots[idx];
+      document.querySelectorAll('.cal-slot-btn').forEach((btn, i) => {
+        const isBooked = i === idx;
         const st = btn.querySelector('.slot-status');
         if (isBooked) {
           btn.className = 'cal-slot-btn w-full flex items-center justify-between rounded-lg border border-emerald-500 bg-emerald-50 dark:bg-emerald-500/15 px-2.5 py-1.5 text-[11px] transition-colors';
-          st.textContent = 'Réservé ✓';
+          st.textContent = pack.booked;
           st.className = 'slot-status font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400';
         } else {
           btn.className = 'cal-slot-btn w-full flex items-center justify-between rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated px-2.5 py-1.5 text-[11px] hover:border-emerald-500 transition-colors';
-          st.textContent = 'Libre';
+          st.textContent = pack.free;
           st.className = 'slot-status font-mono text-[10px] text-zinc-500 dark:text-zinc-400';
         }
       });
-      document.getElementById('bot-cal-badge').textContent = '1 réservé ✓';
-      document.getElementById('bot-crm-count').textContent = omniLeads + ' leads';
-      document.getElementById('bot-fup-state').textContent = 'RDV ' + slotName + ' · Rappel J-1 programmé ✓';
+      document.getElementById('bot-cal-badge').textContent = pack.bookedBadge;
+      document.getElementById('bot-crm-count').textContent = omniLeads + ' ' + pack.leads;
+      document.getElementById('bot-fup-state').textContent = pack.fupBooked(slotLabel);
       document.getElementById('bot-fup-state').className = 'mt-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400';
-      appendOmniBubble('bot', 'C’est confirmé ! Le créneau ' + slotName + ' est bloqué dans Google Calendar et votre rappel automatique J-1 est activé.', 'Google Calendar ✓');
+      appendOmniBubble('bot', pack.calConfirm(slotLabel), 'Google Calendar ✓');
     }
 
-    function handleOmniMessage(text) {
-      appendOmniBubble('user', text);
-      const sec = OMNI_SECTORS[omniSector];
-      const lower = text.toLowerCase();
+    function handleOmniChip(chip) {
+      const pack = getOmniPack();
+      const sec = pack.sectors[omniSector];
+      appendOmniBubble('user', chip.label);
       const ragBadge = document.getElementById('bot-rag-badge');
       const ragState = document.getElementById('bot-rag-state');
-      ragBadge.textContent = 'Recherche…';
+      ragBadge.textContent = pack.ragSearch;
 
       setTimeout(() => {
-        if (lower.includes('15h') || lower.includes('jeu') || lower.includes('réserver') || lower.includes('bloquer')) {
-          ragBadge.textContent = 'Calendar API';
-          ragState.textContent = 'Créneau vérifié · ' + sec.ragFile;
-          bookCalendarSlot('Jeu 15h00');
-        } else if (lower.includes('10h') || lower.includes('ven')) {
-          ragBadge.textContent = 'Calendar API';
-          ragState.textContent = 'Créneau vérifié · ' + sec.ragFile;
-          bookCalendarSlot('Ven 10h30');
-        } else if (lower.includes('tarif') || lower.includes('prix') || lower.includes('minimum') || lower.includes('livraison') || lower.includes('délai')) {
-          ragBadge.textContent = 'Source trouvée ✓';
-          ragBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300';
-          ragState.textContent = sec.ragFile + ' (ligne vérifiée)';
-          appendOmniBubble('bot', sec.priceAns, 'RAG · ' + sec.ragFile);
-        } else {
-          ragBadge.textContent = 'Calendar + FAQ ✓';
+        if (chip.type === 'book0') {
+          ragBadge.textContent = pack.ragCal;
           ragBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300';
           ragState.textContent = sec.ragFile;
-          appendOmniBubble('bot', sec.availAns, 'Base FAQ + Calendar');
+          bookCalendarSlotByIndex(0);
+        } else if (chip.type === 'price') {
+          ragBadge.textContent = pack.ragFound;
+          ragBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300';
+          ragState.textContent = sec.ragFile;
+          appendOmniBubble('bot', sec.priceAns, sec.ragFile);
+        } else {
+          ragBadge.textContent = pack.ragFound;
+          ragBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300';
+          ragState.textContent = sec.ragFile;
+          appendOmniBubble('bot', sec.availAns, 'Google Calendar');
         }
-      }, 280);
+      }, 260);
     }
 
     function renderOmniState() {
-      const sec = OMNI_SECTORS[omniSector];
-      omniBookedSlot = null;
+      const pack = getOmniPack();
+      const sec = pack.sectors[omniSector];
+      omniBookedIdx = -1;
       document.getElementById('bot-chan-label').textContent = omniChannel === 'ig' ? sec.igHandle : sec.waHandle;
       document.getElementById('bot-rag-state').textContent = sec.ragFile;
-      document.getElementById('bot-rag-badge').textContent = 'Prêt';
+      document.getElementById('bot-rag-badge').textContent = pack.ragReady;
       document.getElementById('bot-rag-badge').className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-400';
-      document.getElementById('bot-cal-badge').textContent = '2 créneaux';
-      document.getElementById('bot-fup-state').textContent = 'En attente de réservation…';
+      document.getElementById('bot-cal-badge').textContent = pack.slots2;
+      document.getElementById('bot-crm-count').textContent = omniLeads + ' ' + pack.leads;
+      document.getElementById('bot-fup-state').textContent = pack.waitFup;
       document.getElementById('bot-fup-state').className = 'mt-1 text-xs font-medium text-zinc-700 dark:text-zinc-300';
 
-      document.querySelectorAll('.cal-slot-btn').forEach((btn) => {
+      document.querySelectorAll('.cal-slot-btn').forEach((btn, i) => {
         btn.className = 'cal-slot-btn w-full flex items-center justify-between rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated px-2.5 py-1.5 text-[11px] hover:border-emerald-500 transition-colors';
         const st = btn.querySelector('.slot-status');
-        st.textContent = 'Libre';
+        st.textContent = pack.free;
         st.className = 'slot-status font-mono text-[10px] text-emerald-700 dark:text-emerald-400';
       });
 
@@ -1872,12 +1995,12 @@ Total estimé : 70 €</div>
 
       const chipsEl = document.getElementById('omni-chips');
       chipsEl.innerHTML = '';
-      sec.chips.forEach((label) => {
+      sec.chips.forEach((chip) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'px-2 py-1 rounded-md border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated hover:border-emerald-500 text-[10px] font-medium text-zinc-700 dark:text-zinc-300 transition-colors';
-        b.textContent = label;
-        b.addEventListener('click', () => handleOmniMessage(label));
+        b.className = 'px-2.5 py-1 rounded-md border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated hover:border-emerald-500 text-[11px] font-medium text-zinc-700 dark:text-zinc-300 transition-colors';
+        b.textContent = chip.label;
+        b.addEventListener('click', () => handleOmniChip(chip));
         chipsEl.appendChild(b);
       });
     }
@@ -1891,8 +2014,8 @@ Total estimé : 70 €</div>
             ? 'chan-btn px-2 py-0.5 rounded font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
             : 'chan-btn px-2 py-0.5 rounded font-medium text-zinc-500 dark:text-zinc-400';
         });
-        document.getElementById('bot-chan-label').textContent =
-          omniChannel === 'ig' ? OMNI_SECTORS[omniSector].igHandle : OMNI_SECTORS[omniSector].waHandle;
+        const sec = getOmniPack().sectors[omniSector];
+        document.getElementById('bot-chan-label').textContent = omniChannel === 'ig' ? sec.igHandle : sec.waHandle;
       });
     });
 
@@ -1909,17 +2032,8 @@ Total estimé : 70 €</div>
       });
     });
 
-    document.querySelectorAll('.cal-slot-btn').forEach((btn) => {
-      btn.addEventListener('click', () => bookCalendarSlot(btn.dataset.slot));
-    });
-
-    document.getElementById('omni-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const inp = document.getElementById('omni-input');
-      const val = inp.value.trim();
-      if (!val) return;
-      inp.value = '';
-      handleOmniMessage(val);
+    document.querySelectorAll('.cal-slot-btn').forEach((btn, idx) => {
+      btn.addEventListener('click', () => bookCalendarSlotByIndex(idx));
     });
 
     document.getElementById('omni-reset-btn').addEventListener('click', renderOmniState);
@@ -2094,76 +2208,7 @@ Estimated total: €${total}`
 
     document.getElementById('s3-reset-btn').addEventListener('click', resetS3);
 
-    const OMNI_UI_I18N = {
-      fr: {
-        placeholder: 'Posez une question (tarif, dispo, RDV…)',
-        slots2: '2 créneaux',
-        free: 'Libre',
-        waitFup: 'En attente de réservation…',
-        leads: 'leads',
-        welcome: {
-          clinique: 'Bonjour ! Je suis l’assistant 24/7 de la clinique. Posez une question ou choisissez un sujet ci-dessous.',
-          boutique: 'Bonjour ! Assistant Showroom 24/7. Vérification stock, tarifs lots ou prise de RDV visio en direct.',
-          agence: 'Bonjour ! Assistant du cabinet disponible 24/7. Demandez nos tarifs, délais ou bloquez un créneau.'
-        },
-        chips: {
-          clinique: ['Tarif diagnostic ?', 'Dispos cette semaine ?', 'Réserver Jeu 15h00'],
-          boutique: ['Minimum de commande ?', 'Livraison France ?', 'RDV visio Jeu 15h00'],
-          agence: ['Quels sont vos tarifs ?', 'Délai de démarrage ?', 'Bloquer Jeu 15h00']
-        }
-      },
-      tr: {
-        placeholder: 'Bir soru yazın (fiyat, müsaitlik, randevu…)',
-        slots2: '2 uygun saat',
-        free: 'Müsait',
-        waitFup: 'Randevu bekleniyor…',
-        leads: 'lead',
-        welcome: {
-          clinique: 'Merhaba! Kliniğin 7/24 asistanıyım. Fiyat, müsaitlik sorabilir veya doğrudan randevu seçebilirsiniz.',
-          boutique: 'Merhaba! 7/24 Showroom Asistanı. Stok, seri fiyatları veya görüntülü görüşme randevusu için yazın.',
-          agence: 'Merhaba! 7/24 ofis asistanı. Hizmet fiyatlarımızı sorun veya sağdan uygun bir saat seçin.'
-        },
-        chips: {
-          clinique: ['Muayene ücreti?', 'Bu hafta müsaitlik?', 'Per 15:00 ayır'],
-          boutique: ['Minimum sipariş?', 'Avrupa kargo?', 'Per 15:00 görüşme'],
-          agence: ['Fiyatlarınız nedir?', 'Başlangıç süresi?', 'Per 15:00 ayır']
-        }
-      },
-      en: {
-        placeholder: 'Ask a question (pricing, availability, booking…)',
-        slots2: '2 open slots',
-        free: 'Open',
-        waitFup: 'Waiting for booking…',
-        leads: 'leads',
-        welcome: {
-          clinique: 'Hi! I am the clinic 24/7 assistant. Ask a question or pick a quick topic below.',
-          boutique: 'Hi! 24/7 Showroom Assistant. Check stock, wholesale pricing, or book a video call.',
-          agence: 'Hi! 24/7 studio assistant. Ask about pricing, timelines, or book a slot on the right.'
-        },
-        chips: {
-          clinique: ['Consultation price?', 'Availability this week?', 'Book Thu 15:00'],
-          boutique: ['Minimum order?', 'Shipping to Europe?', 'Video call Thu 15:00'],
-          agence: ['What are your rates?', 'Start timeline?', 'Book Thu 15:00']
-        }
-      }
-    };
-
-    function syncOmniLang() {
-      const ui = OMNI_UI_I18N[currentLang] || OMNI_UI_I18N.fr;
-      const inp = document.getElementById('omni-input');
-      if (inp) inp.placeholder = ui.placeholder;
-      OMNI_SECTORS.clinique.welcome = ui.welcome.clinique;
-      OMNI_SECTORS.boutique.welcome = ui.welcome.boutique;
-      OMNI_SECTORS.agence.welcome = ui.welcome.agence;
-      OMNI_SECTORS.clinique.chips = ui.chips.clinique;
-      OMNI_SECTORS.boutique.chips = ui.chips.boutique;
-      OMNI_SECTORS.agence.chips = ui.chips.agence;
-      renderOmniState();
-      document.getElementById('bot-cal-badge').textContent = ui.slots2;
-      document.getElementById('bot-fup-state').textContent = ui.waitFup;
-      document.getElementById('bot-crm-count').textContent = omniLeads + ' ' + ui.leads;
-      document.querySelectorAll('.cal-slot-btn .slot-status').forEach((s) => { s.textContent = ui.free; });
-    }
+    function syncOmniLang() { renderOmniState(); }
 
     function syncS3Lang() {
       const dict = I18N[currentLang] || I18N.fr;
