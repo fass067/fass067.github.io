@@ -427,7 +427,7 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-rose-400/75 dark:bg-zinc-700"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-amber-400/75 dark:bg-zinc-700"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/75 dark:bg-zinc-700"></span>
-                  <span id="s1-win-title" class="ml-2 text-zinc-700 dark:text-zinc-400">whatsapp-bridge.n8n</span>
+                  <span id="s1-win-title" class="ml-2 text-zinc-700 dark:text-zinc-400">solvik-assistant.live</span>
                 </div>
                 <div class="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon p-0.5 text-[10px]">
                   <button type="button" data-pack="bridge" class="mode-tab px-2.5 py-1 rounded-md font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950" data-i18n="tab_bridge">Essentiel · FR → TR</button>
@@ -494,7 +494,7 @@
 
                     <div class="mt-3 pt-2.5 border-t border-zinc-100 dark:border-white/[0.06] flex items-center justify-between gap-2 text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
                       <span data-i18n="sim_preview_tag">Aperçu simulé · 3 scénarios réels</span>
-                      <button type="button" data-video-src="videos/demo_chatbot_rag.mp4" class="text-emerald-700 dark:text-emerald-400 hover:underline font-medium" data-i18n="real_n8n_btn">▶ Voir le vrai n8n (28 s)</button>
+                      <button type="button" data-video-src="videos/demo_chatbot_rag.mp4" class="text-emerald-700 dark:text-emerald-400 hover:underline font-medium" data-i18n="real_n8n_btn">▶ Voir la démo en action (17 s)</button>
                     </div>
                   </div>
 
@@ -558,69 +558,134 @@
                     </div>
                   </div>
                   <div class="flex items-center gap-3">
-                    <button type="button" data-video-src="videos/demo_chatbot_rag.mp4" class="text-[10px] font-mono font-medium text-emerald-700 dark:text-emerald-400 hover:underline" data-i18n="real_n8n_btn">▶ Voir le vrai n8n (28 s)</button>
+                    <button type="button" data-video-src="videos/demo_chatbot_rag.mp4" class="text-[10px] font-mono font-medium text-emerald-700 dark:text-emerald-400 hover:underline" data-i18n="real_n8n_btn">▶ Voir la démo en action (17 s)</button>
                     <button type="button" id="omni-reset-btn" data-i18n="btn_reset" class="text-[10px] font-mono text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">
                       ↺ Réinitialiser
                     </button>
                   </div>
                 </div>
 
-                <!-- Main Split: Interactive Chat + Live Backend Proof -->
+                <!-- Main Split: Interactive Chat + Live Google Calendar & Sheets Pages -->
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
-                  <!-- Left: Multi-turn Chat Simulator -->
-                  <div class="md:col-span-7 rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3.5 flex flex-col justify-between min-h-[265px] shadow-sm dark:shadow-none">
+                  <!-- Left: Multi-turn Chat Simulator (3 pre-written messages) -->
+                  <div class="md:col-span-5 rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3.5 flex flex-col justify-between min-h-[330px] shadow-sm dark:shadow-none">
                     <div>
                       <div class="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 pb-2 mb-2.5 border-b border-zinc-100 dark:border-white/[0.06]">
-                        <span id="bot-chan-label" class="font-semibold text-zinc-900 dark:text-white">Instagram DM · @sarah.studio</span>
-                        <span class="font-mono text-[10px] text-emerald-700 dark:text-emerald-400">RAG + Calendar</span>
+                        <span id="bot-chan-label" class="font-semibold text-zinc-900 dark:text-white truncate">Instagram DM · @sarah.studio</span>
+                        <span class="font-mono text-[10px] text-emerald-700 dark:text-emerald-400 shrink-0 ml-2">IA 24/7</span>
                       </div>
 
                       <!-- Scrollable Chat Messages -->
-                      <div id="omni-chat-log" class="space-y-2.5 max-h-[165px] overflow-y-auto pr-1 text-xs"></div>
+                      <div id="omni-chat-log" class="space-y-2.5 max-h-[205px] overflow-y-auto pr-1 text-xs"></div>
                     </div>
 
                     <div class="mt-3 pt-2.5 border-t border-zinc-100 dark:border-white/[0.06] space-y-2">
-                      <!-- Quick Scenario Chips -->
+                      <!-- 3 Pre-written Quick Scenario Chips -->
                       <div id="omni-chips" class="flex flex-wrap gap-1.5"></div>
                       <p class="text-[11px] text-zinc-500 dark:text-zinc-400" data-i18n="omni_sim_hint">
-                        Aperçu simulé : cliquez un sujet ci-dessus ou un créneau à droite.
+                        Cliquez un message ci-dessus : Google Calendar et Google Sheets se mettent à jour en direct.
                       </p>
                     </div>
                   </div>
 
-                  <!-- Right: Live Proof Stack (RAG Source + Mini Google Calendar + CRM) -->
-                  <div class="md:col-span-5 flex flex-col gap-2.5 text-[11px]">
-                    <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3 shadow-sm dark:shadow-none">
-                      <div class="flex items-center justify-between">
-                        <p class="font-mono text-[10px] text-zinc-500 dark:text-zinc-400" data-i18n="omni_rag_lbl">Base FAQ / Catalogue (RAG)</p>
-                        <span id="bot-rag-badge" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-400">Prêt</span>
+                  <!-- Right: Live Mini Google Calendar + Mini Google Sheets -->
+                  <div class="md:col-span-7 flex flex-col gap-3 text-[11px]">
+                    <!-- Mini Google Calendar Page -->
+                    <div id="mini-gcal-card" class="rounded-xl border border-zinc-200/90 dark:border-white/[0.08] bg-white dark:bg-carbon overflow-hidden shadow-sm dark:shadow-none transition-all duration-300">
+                      <div class="flex items-center justify-between px-3 py-2 border-b border-zinc-100 dark:border-white/[0.06] bg-zinc-50/80 dark:bg-white/[0.02]">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="w-4 h-4 rounded bg-blue-600 text-white text-[9px] font-bold flex items-center justify-center shrink-0">24</span>
+                          <span class="font-semibold text-zinc-900 dark:text-white truncate">Google Calendar</span>
+                          <span id="omni-cal-month" class="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">Déc. 2026</span>
+                        </div>
+                        <span id="bot-cal-badge" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-300 shrink-0">2 créneaux</span>
                       </div>
-                      <p id="bot-rag-state" class="mt-1 text-xs font-medium text-zinc-900 dark:text-white leading-snug">Grille_Tarifs_2026.sheet</p>
+                      <div class="p-2.5">
+                        <div class="grid grid-cols-4 gap-1.5 text-[10px]">
+                          <div></div>
+                          <div id="cal-day-0" class="text-center font-mono text-zinc-400 dark:text-zinc-500 pb-0.5">Mer 23</div>
+                          <div id="cal-day-1" class="text-center font-mono font-semibold text-blue-600 dark:text-blue-400 pb-0.5">Jeu 24</div>
+                          <div id="cal-day-2" class="text-center font-mono text-zinc-500 dark:text-zinc-400 pb-0.5">Ven 25</div>
+
+                          <!-- Row 10:30 -->
+                          <div class="font-mono text-[9px] text-zinc-400 dark:text-zinc-500 flex items-center">10:30</div>
+                          <div class="rounded-md bg-zinc-100/90 dark:bg-white/[0.04] border border-zinc-200/70 dark:border-white/[0.05] px-1.5 py-1 text-[9px] text-zinc-500 dark:text-zinc-400 truncate">
+                            <span id="cal-busy-0">Suivi client</span>
+                          </div>
+                          <div class="rounded-md bg-zinc-100/90 dark:bg-white/[0.04] border border-zinc-200/70 dark:border-white/[0.05] px-1.5 py-1 text-[9px] text-zinc-500 dark:text-zinc-400 truncate">
+                            <span id="cal-busy-1">Interne</span>
+                          </div>
+                          <button type="button" data-slot-idx="1" class="cal-slot-btn rounded-md border border-dashed border-emerald-500/60 bg-emerald-50/70 dark:bg-emerald-500/10 px-1.5 py-1 text-left transition-all hover:border-emerald-500 hover:bg-emerald-100/80 dark:hover:bg-emerald-500/20">
+                            <span class="slot-label block text-[9px] font-semibold text-emerald-700 dark:text-emerald-300 truncate">+ Libre</span>
+                          </button>
+
+                          <!-- Row 15:00 -->
+                          <div class="font-mono text-[9px] text-zinc-400 dark:text-zinc-500 flex items-center">15:00</div>
+                          <div class="rounded-md bg-zinc-100/90 dark:bg-white/[0.04] border border-zinc-200/70 dark:border-white/[0.05] px-1.5 py-1 text-[9px] text-zinc-500 dark:text-zinc-400 truncate">
+                            <span id="cal-busy-2">Point équipe</span>
+                          </div>
+                          <button type="button" data-slot-idx="0" class="cal-slot-btn rounded-md border border-dashed border-emerald-500/60 bg-emerald-50/70 dark:bg-emerald-500/10 px-1.5 py-1 text-left transition-all hover:border-emerald-500 hover:bg-emerald-100/80 dark:hover:bg-emerald-500/20">
+                            <span class="slot-label block text-[9px] font-semibold text-emerald-700 dark:text-emerald-300 truncate">+ Libre</span>
+                          </button>
+                          <div class="rounded-md bg-zinc-100/90 dark:bg-white/[0.04] border border-zinc-200/70 dark:border-white/[0.05] px-1.5 py-1 text-[9px] text-zinc-500 dark:text-zinc-400 truncate">
+                            <span id="cal-busy-3">Livraison</span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
 
-                    <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3 shadow-sm dark:shadow-none space-y-2">
-                      <div class="flex items-center justify-between">
-                        <p class="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">Google Calendar (Live)</p>
-                        <span id="bot-cal-badge" class="text-[9px] font-mono text-zinc-500 dark:text-zinc-400">2 créneaux</span>
+                    <!-- Mini Google Sheets Page (FAQ_Tarifs + CRM_Leads) -->
+                    <div id="mini-gsheet-card" class="rounded-xl border border-zinc-200/90 dark:border-white/[0.08] bg-white dark:bg-carbon overflow-hidden shadow-sm dark:shadow-none flex flex-col justify-between transition-all duration-300">
+                      <div class="flex items-center justify-between px-3 py-2 border-b border-zinc-100 dark:border-white/[0.06] bg-zinc-50/80 dark:bg-white/[0.02]">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="w-4 h-4 rounded bg-emerald-600 text-white flex items-center justify-center shrink-0" aria-hidden="true">
+                            <svg class="w-2.5 h-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="1.5" width="9" height="9" rx="1"/><line x1="1.5" y1="4.8" x2="10.5" y2="4.8"/><line x1="5" y1="4.8" x2="5" y2="10.5"/></svg>
+                          </span>
+                          <span id="bot-rag-state" class="font-semibold text-zinc-900 dark:text-white truncate">FAQ_Clinique_Tarifs_2026.sheet</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0 ml-2">
+                          <span id="bot-rag-badge" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-300">Prêt</span>
+                          <span id="bot-crm-count" class="text-[9px] font-mono font-semibold text-emerald-700 dark:text-emerald-400">12 leads</span>
+                        </div>
                       </div>
-                      <div class="space-y-1.5">
-                        <button type="button" data-slot="Jeu 15h00" class="cal-slot-btn w-full flex items-center justify-between rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated px-2.5 py-1.5 text-[11px] hover:border-emerald-500 transition-colors">
-                          <span class="font-medium text-zinc-800 dark:text-zinc-200" data-i18n="slot_1_lbl">Jeu · 15h00</span>
-                          <span class="slot-status font-mono text-[10px] text-emerald-700 dark:text-emerald-400">Libre</span>
-                        </button>
-                        <button type="button" data-slot="Ven 10h30" class="cal-slot-btn w-full flex items-center justify-between rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated px-2.5 py-1.5 text-[11px] hover:border-emerald-500 transition-colors">
-                          <span class="font-medium text-zinc-800 dark:text-zinc-200" data-i18n="slot_2_lbl">Ven · 10h30</span>
-                          <span class="slot-status font-mono text-[10px] text-emerald-700 dark:text-emerald-400">Libre</span>
-                        </button>
-                      </div>
-                    </div>
 
-                    <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3 shadow-sm dark:shadow-none">
-                      <div class="flex items-center justify-between">
-                        <p class="font-mono text-[10px] text-zinc-500 dark:text-zinc-400" data-i18n="omni_crm_lbl">CRM + Relance 24 h</p>
-                        <span id="bot-crm-count" class="text-[10px] font-mono font-semibold text-emerald-700 dark:text-emerald-400">12 leads</span>
+                      <!-- Tab 1: FAQ_Tarifs -->
+                      <div id="sheet-view-faq" class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-[10px]">
+                          <thead>
+                            <tr class="bg-zinc-50 dark:bg-white/[0.03] text-zinc-500 dark:text-zinc-400 font-mono text-[9px] border-b border-zinc-200/80 dark:border-white/[0.06]">
+                              <th id="faq-col-0" class="py-1 px-2 font-medium border-r border-zinc-200/70 dark:border-white/[0.06]">Service</th>
+                              <th id="faq-col-1" class="py-1 px-2 font-medium border-r border-zinc-200/70 dark:border-white/[0.06]">Tarif</th>
+                              <th id="faq-col-2" class="py-1 px-2 font-medium">Détail</th>
+                            </tr>
+                          </thead>
+                          <tbody id="sheet-faq-body" class="divide-y divide-zinc-100 dark:divide-white/[0.05] text-zinc-700 dark:text-zinc-300"></tbody>
+                        </table>
                       </div>
-                      <p id="bot-fup-state" class="mt-1 text-xs font-medium text-zinc-700 dark:text-zinc-300">En attente de réservation…</p>
+
+                      <!-- Tab 2: CRM_Leads -->
+                      <div id="sheet-view-crm" class="hidden overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-[10px]">
+                          <thead>
+                            <tr class="bg-zinc-50 dark:bg-white/[0.03] text-zinc-500 dark:text-zinc-400 font-mono text-[9px] border-b border-zinc-200/80 dark:border-white/[0.06]">
+                              <th id="crm-col-0" class="py-1 px-2 font-medium border-r border-zinc-200/70 dark:border-white/[0.06]">Heure</th>
+                              <th id="crm-col-1" class="py-1 px-2 font-medium border-r border-zinc-200/70 dark:border-white/[0.06]">Client</th>
+                              <th id="crm-col-2" class="py-1 px-2 font-medium border-r border-zinc-200/70 dark:border-white/[0.06]">Créneau</th>
+                              <th id="crm-col-3" class="py-1 px-2 font-medium">Statut</th>
+                            </tr>
+                          </thead>
+                          <tbody id="sheet-crm-body" class="divide-y divide-zinc-100 dark:divide-white/[0.05] text-zinc-700 dark:text-zinc-300"></tbody>
+                        </table>
+                      </div>
+
+                      <!-- Bottom Google Sheets Tabs + Follow-up Status -->
+                      <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 border-t border-zinc-200/80 dark:border-white/[0.06] bg-zinc-50/90 dark:bg-white/[0.02]">
+                        <div class="flex items-center gap-1 font-mono text-[9px]">
+                          <button type="button" id="sheet-tab-faq" class="px-2 py-0.5 rounded font-semibold bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition-colors">FAQ_Tarifs</button>
+                          <button type="button" id="sheet-tab-crm" class="px-2 py-0.5 rounded font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white border border-transparent transition-colors">CRM_Leads</button>
+                        </div>
+                        <span id="bot-fup-state" class="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 truncate">En attente de réservation…</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1256,7 +1321,7 @@ Total estimé : 190 € (10 pcs)</div>
       <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10 bg-zinc-900/90">
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-          <p id="video-modal-title" class="text-xs sm:text-sm font-mono text-zinc-200 truncate" data-i18n="modal_video_title">Capture réelle n8n · WhatsApp/IG + Catalogue + Calendar (28 s)</p>
+          <p id="video-modal-title" class="text-xs sm:text-sm font-mono text-zinc-200 truncate" data-i18n="modal_video_title">Démo réelle · WhatsApp + Google Calendar + CRM (17 s)</p>
         </div>
         <button type="button" id="close-video-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-zinc-200 px-2.5 py-1 text-xs font-medium transition-colors shrink-0">
           <span data-i18n="modal_video_close">Fermer</span>
@@ -1431,7 +1496,7 @@ Total estimé : 190 € (10 pcs)</div>
         card_head: "Solvik · 3 systèmes opérationnels",
         card_own: "100 % sur vos comptes",
         sim_preview_tag: "Aperçu simulé · 3 scénarios réels",
-        real_n8n_btn: "▶ Voir le vrai n8n (28 s)",
+        real_n8n_btn: "▶ Voir la démo en action (17 s)",
         real_s3_btn: "▶ Voir la vraie capture",
         s1_third_party_costs: '<strong class="font-semibold text-zinc-950 dark:text-white">0 $ / mois Solvik obligatoire :</strong> usage direct à prix coûtant (~10 à 30 $/mois + Meta : 1 000 réponses/mois gratuites, puis 0,0009 $/réponse). <span class="text-emerald-700 dark:text-emerald-400 font-medium">Option maintenance clinique sans engagement : 149 $ / mois</span>.',
         s1_autonomy: "Autonomie complète : vos tarifs, horaires et réponses se modifient en 1 minute depuis un simple Google Sheet (l'IA reste strictement verrouillée sur cette feuille).",
@@ -1443,7 +1508,7 @@ Total estimé : 190 € (10 pcs)</div>
         faq_a5: "Non. Deux options au choix : soit nous connectons un numéro dédié (vos commerciaux gardent l'app WhatsApp Business intacte sur leurs téléphones), soit nous connectons votre numéro existant via l'API officielle Meta avec une boîte partagée web/mobile pour reprendre la main en 1 clic. Dans tous les cas, l'IA est strictement verrouillée sur votre feuille Google Sheets : elle n'invente jamais un prix, un stock ni un avis médical.",
         faq_q6: "Quelles sont les conditions de paiement et la garantie après livraison ?",
         faq_a6: "Test gratuit sur vos propres données avant engagement, puis 50 % au cadrage (ex. 325 $ / 325 $ pour le Catalogue livré en 3–5 j) et 50 % uniquement après validation en conditions réelles. Remboursement complet en cas de non-satisfaction à la livraison. Règlement par virement bancaire (USD / EUR / TRY via IBAN ou Wise) avec reçu écrit. Tout déploiement inclut 30 jours de garantie corrective gratuite.",
-        modal_video_title: "Capture réelle n8n · WhatsApp/IG + Catalogue + Calendar (28 s)",
+        modal_video_title: "Démo réelle · WhatsApp + Google Calendar + CRM (17 s)",
         modal_video_s3_title: "Capture réelle Back-Office · Drive PDF → Gemini → Google Sheets",
         modal_video_close: "Fermer",
         omni_sim_hint: "Aperçu simulé : cliquez un sujet ci-dessus ou un créneau à droite.",
@@ -1612,7 +1677,7 @@ Total estimé : 190 € (10 pcs)</div>
         card_head: "Solvik · 3 hazır otomasyon sistemi",
         card_own: "%100 kendi hesaplarınızda",
         sim_preview_tag: "Simüle önizleme · 3 gerçek senaryo",
-        real_n8n_btn: "▶ Gerçek n8n kaydı (28 sn)",
+        real_n8n_btn: "▶ Canlı demoyu izle (17 sn)",
         real_s3_btn: "▶ Gerçek kaydı izle",
         s1_third_party_costs: '<strong class="font-semibold text-zinc-950 dark:text-white">0 $ / ay zorunlu Solvik ücreti:</strong> gerçek kullanımınızı maliyetine ödersiniz (~10–30 $/ay + Meta: ayda 1.000 ücretsiz yanıt sonrası 0,0009 $/yanıt). <span class="text-emerald-700 dark:text-emerald-400 font-medium">Opsiyonel klinik bakım (taahhütsüz): 149 $ / ay</span>.',
         s1_autonomy: "Tam kontrol: fiyatlarınız, saatleriniz ve yanıtlarınız tek bir Google Sheet üzerinden 1 dakikada güncellenir (YZ yalnızca bu tabloya kilitlidir).",
@@ -1624,7 +1689,7 @@ Total estimé : 190 € (10 pcs)</div>
         faq_a5: "Hayır. İki seçenek sunarız: isterseniz ayrı bir hat bağlarız (satış ekibinizin telefonundaki WhatsApp Business uygulaması aynen kalır), isterseniz mevcut numaranızı resmi Meta API + web/mobil ortak kutuya bağlarız ve tek tıkla sohbeti devralırsınız. Her iki durumda da YZ yalnızca Google Sheet fiyat tablonuza kilitlidir; asla fiyat, stok veya tıbbi tavsiye uydurmaz.",
         faq_q6: "Ödeme koşulları ve teslimat sonrası garanti nasıl işler?",
         faq_a6: "Önce kendi verilerinizle ücretsiz test/önizleme, ardından yazılı kapsam onayında %50 ön ödeme (örn. 3–5 günde teslim Katalog için 325 $ / 325 $) ve kalan %50 yalnızca gerçek verilerle onay sonrası. Memnun kalmazsanız teslimde tam para iadesi garantisi. Ödemeler USD / EUR / TRY banka havalesi (IBAN / Wise) ile yazılı makbuz karşılığında yapılır ve 30 gün ücretsiz hata düzeltme garantisi dahildir.",
-        modal_video_title: "Gerçek n8n kaydı · WhatsApp/IG + Katalog + Takvim (28 sn)",
+        modal_video_title: "Gerçek demo · WhatsApp + Google Takvim + CRM (17 sn)",
         modal_video_s3_title: "Gerçek Back-Office kaydı · Drive PDF → Gemini → Google Sheets",
         modal_video_close: "Kapat",
         omni_sim_hint: "Simüle önizleme: yukarıdan bir konu veya sağdan bir saat seçin.",
@@ -1793,7 +1858,7 @@ Total estimé : 190 € (10 pcs)</div>
         card_head: "Solvik · 3 production systems",
         card_own: "100% on your accounts",
         sim_preview_tag: "Simulated preview · 3 real scenarios",
-        real_n8n_btn: "▶ Watch real n8n run (28s)",
+        real_n8n_btn: "▶ Watch live demo (17s)",
         real_s3_btn: "▶ Watch real capture",
         s1_third_party_costs: '<strong class="font-semibold text-zinc-950 dark:text-white">$0/mo mandatory to Solvik:</strong> direct at-cost usage (~$10–30/mo hosting + Meta: 1,000 free service replies/mo, then $0.0009/reply). <span class="text-emerald-700 dark:text-emerald-400 font-medium">Optional no-lock-in clinic care plan: $149/mo</span>.',
         s1_autonomy: "Full autonomy: update your prices, hours, and FAQ replies in 1 minute inside a simple Google Sheet (the AI stays strictly locked to that sheet).",
@@ -1805,7 +1870,7 @@ Total estimé : 190 € (10 pcs)</div>
         faq_a5: "No. Two choices: either connect a dedicated number (your team keeps their standard WhatsApp Business phone app completely untouched), or connect your existing number via the official Meta Cloud API with a shared web/mobile inbox for 1-click human takeover. In both cases, the AI is strictly locked to your Google Sheet and never invents prices, stock, or medical advice.",
         faq_q6: "What are the payment terms and post-delivery guarantee?",
         faq_a6: "Start with a free live test on your own data, then 50% upon written scope approval (e.g. $325 / $325 for the Catalog delivered in 3–5 days) and 50% only after live validation. Full refund if you are not satisfied at delivery. Payable by bank transfer (USD / EUR / TRY via IBAN or Wise) with a written receipt. Every deployment includes a 30-day free bug-fix guarantee.",
-        modal_video_title: "Real n8n capture · WhatsApp/IG + Catalog + Calendar (28s)",
+        modal_video_title: "Real live demo · WhatsApp + Google Calendar + CRM (17s)",
         modal_video_s3_title: "Real Back-Office capture · Drive PDF → Gemini → Google Sheets",
         modal_video_close: "Close",
         omni_sim_hint: "Simulated preview: pick a topic above or click a time slot on the right.",
@@ -1893,7 +1958,7 @@ Total estimé : 190 € (10 pcs)</div>
       const isBridge = pack === 'bridge';
       document.getElementById('stage-bridge').classList.toggle('hidden', !isBridge);
       document.getElementById('stage-omni').classList.toggle('hidden', isBridge);
-      document.getElementById('s1-win-title').textContent = isBridge ? 'whatsapp-bridge.n8n' : 'sales-booking-rag.n8n';
+      document.getElementById('s1-win-title').textContent = isBridge ? 'solvik-bridge.live' : 'solvik-assistant.live';
 
       document.querySelectorAll('.pack-card').forEach((card) => {
         const active = card.getAttribute('data-pack') === pack;
@@ -2145,138 +2210,303 @@ Total estimé : 190 € (10 pcs)</div>
 
 
     // =========================================================================
-    // SYSTEM 01 MODE 2: Omnicanal RAG + Calendar Simulator (100% FR / TR / EN)
+    // SYSTEM 01 MODE 2: Live Chat + Google Calendar & Google Sheets Pages (FR/TR/EN)
     // =========================================================================
     const OMNI_DATA = {
       fr: {
+        month: 'Déc. 2026',
+        days: ['Mer 23', 'Jeu 24', 'Ven 25'],
         slots: ['Jeu · 15h00', 'Ven · 10h30'],
-        free: 'Libre', booked: 'Réservé ✓', slots2: '2 créneaux', bookedBadge: '1 réservé ✓',
-        leads: 'leads', waitFup: 'En attente de réservation…',
+        slotShort: ['Jeu 15h', 'Ven 10h30'],
+        free: '+ Libre',
+        bookedPrefix: 'RDV · ',
+        slots2: '2 créneaux',
+        slotsSync: 'Synchro…',
+        bookedBadge: '1 RDV ajouté ✓',
+        leads: 'leads',
+        waitFup: 'En attente de réservation…',
         fupBooked: (s) => `RDV ${s} · Rappel J-1 programmé ✓`,
-        calConfirm: (s) => `C’est confirmé ! Le créneau ${s} est bloqué dans Google Calendar et votre rappel automatique J-1 est activé.`,
-        calAlready: (s, alt) => `Le créneau ${s} est déjà confirmé dans Google Calendar. Cliquez « ${alt} » à droite si vous préférez déplacer.`,
-        ragReady: 'Prêt', ragSearch: 'Recherche…', ragFound: 'Source vérifiée ✓', ragCal: 'Calendar API',
+        calConfirm: (s) => `C’est confirmé ! Le créneau ${s} est bloqué dans Google Calendar et ajouté dans CRM_Leads (rappel J-1 activé).`,
+        calAlready: (s, alt) => `Le créneau ${s} est déjà bloqué dans Google Calendar. Cliquez « ${alt} » dans l’agenda pour déplacer.`,
+        ragReady: 'Prêt',
+        ragSearch: 'Lecture…',
+        ragFound: 'Ligne lue ✓',
+        ragCrmAdded: '+1 ligne CRM ✓',
+        readTag: 'Lu ✓',
+        confirmedStatus: 'Confirmé ✓',
+        doneStatus: 'Qualifié',
+        faqCols: ['Service', 'Tarif', 'Détail'],
+        crmCols: ['Heure', 'Client', 'Créneau', 'Statut'],
         sectors: {
           clinique: {
-            igHandle: 'Instagram DM · @sarah.studio', waHandle: 'WhatsApp · +33 6 48…', ragFile: 'FAQ_Clinique_Tarifs_2026.sheet',
-            welcome: 'Bonjour ! Assistant 24/7 de la clinique. Cliquez une question ci-dessous ou un créneau à droite.',
+            igHandle: 'Instagram DM · @sarah.studio',
+            waHandle: 'WhatsApp · +33 6 48…',
+            clientName: 'Sarah M.',
+            ragFile: 'FAQ_Clinique_Tarifs_2026.sheet',
+            busy: ['Dr. Kaya', 'Bilan VIP', 'Suivi J+7', 'Contrôle'],
+            welcome: 'Bonjour ! Assistant 24/7 de la clinique. Cliquez un des 3 messages ci-dessous pour voir Google Calendar et Google Sheets réagir en direct.',
             chips: [
               { label: 'Tarif diagnostic ?', type: 'price' },
               { label: 'Dispos cette semaine ?', type: 'avail' },
               { label: 'Réserver Jeu 15h00', type: 'book0' }
             ],
-            priceAns: 'Le diagnostic complet (45 min) est à 90 €, déduit si vous démarrez un protocole. Souhaitez-vous voir les créneaux disponibles ?',
-            availAns: 'Nous avons 2 créneaux libres cette semaine : Jeu 15h00 ou Ven 10h30. Cliquez un créneau à droite pour le réserver.'
+            priceAns: 'Selon notre grille FAQ_Tarifs, le diagnostic complet (45 min) est à 90 €, déduit si vous démarrez un protocole. Souhaitez-vous voir nos créneaux ?',
+            availAns: 'J’ai vérifié Google Calendar en direct : 2 créneaux sont libres cette semaine (Jeu 15h00 ou Ven 10h30). Cliquez un créneau ou confirmez ci-dessous.',
+            faqRows: [
+              ['Diagnostic complet (45 min)', '90 €', 'Déduit du protocole'],
+              ['Protocole Laser / Esthétique', 'Dès 240 €', 'Sur devis validé'],
+              ['Consultation visio (15 min)', 'Offert', 'FR / TR / EN']
+            ],
+            crmSeed: [
+              ['11:20', 'Nadia B.', 'Mer 14h00', 'Confirmé ✓'],
+              ['09:45', 'Karim L.', 'Ven 16h00', 'Qualifié']
+            ]
           },
           boutique: {
-            igHandle: 'Instagram DM · @atelier.merter', waHandle: 'WhatsApp · +33 6 82…', ragFile: 'Catalogue_Stock_Merter.sheet',
-            welcome: 'Bonjour ! Assistant Showroom 24/7. Testez une question tarif/stock ou réservez une visio à droite.',
+            igHandle: 'Instagram DM · @atelier.merter',
+            waHandle: 'WhatsApp · +33 6 82…',
+            clientName: 'Lina Mode',
+            ragFile: 'Catalogue_Stock_Merter.sheet',
+            busy: ['DHL Paris', 'Réassort', 'Showroom', 'Colis Lyon'],
+            welcome: 'Bonjour ! Assistant Showroom 24/7. Testez une question ci-dessous : le tarif Sheets et le créneau visio Calendar se mettent à jour en direct.',
             chips: [
               { label: 'Minimum de commande ?', type: 'price' },
-              { label: 'Livraison France ?', type: 'avail' },
+              { label: 'Visio showroom dispo ?', type: 'avail' },
               { label: 'Visio Jeu 15h00', type: 'book0' }
             ],
-            priceAns: 'Le minimum est de 1 série (4 pièces S–XL) dès 35 € / lot. Livraison DHL Express Europe en 4–5 jours.',
-            availAns: 'Nous pouvons bloquer une visio showroom de 15 min : Jeu 15h00 ou Ven 10h30. Cliquez un créneau à droite.'
+            priceAns: 'D’après Catalogue_Stock_Merter, le minimum est de 1 série (4 pièces S–XL) dès 35 € / lot, avec expédition DHL Express Europe en 4–5 jours.',
+            availAns: 'Deux créneaux visio showroom (15 min) sont libres sur Google Calendar : Jeu 15h00 ou Ven 10h30.',
+            faqRows: [
+              ['1 série (4 pcs S–XL)', 'Dès 35 €', 'En stock Merter'],
+              ['Expédition DHL Express EU', '4–5 jours', 'Suivi WhatsApp'],
+              ['Visio sélection showroom', 'Gratuit', '15 min en direct']
+            ],
+            crmSeed: [
+              ['12:05', 'Boutique Aura', 'Mer 11h00', 'Confirmé ✓'],
+              ['10:15', 'Maison Nora', 'Ven 14h30', 'Qualifié']
+            ]
           },
           agence: {
-            igHandle: 'Instagram DM · @studio.nova', waHandle: 'WhatsApp · +33 7 61…', ragFile: 'Offres_Cabinet_2026.sheet',
-            welcome: 'Bonjour ! Assistant du cabinet 24/7. Cliquez un sujet ci-dessous ou réservez un créneau à droite.',
+            igHandle: 'Instagram DM · @cabinet.conseil',
+            waHandle: 'WhatsApp · +33 1 86…',
+            clientName: 'Marc D.',
+            ragFile: 'Grille_Honoraires_Cabinet.sheet',
+            busy: ['Dossier SAS', 'Compta Q4', 'Client VIP', 'Revue'],
+            welcome: 'Bonjour ! Assistant 24/7 du cabinet. Cliquez un message ci-dessous pour voir la lecture Sheets et la réservation Calendar en temps réel.',
             chips: [
-              { label: 'Quels sont vos tarifs ?', type: 'price' },
-              { label: 'Délai de démarrage ?', type: 'avail' },
-              { label: 'Bloquer Jeu 15h00', type: 'book0' }
+              { label: 'Tarif premier audit ?', type: 'price' },
+              { label: 'Créneaux consultation ?', type: 'avail' },
+              { label: 'Audit Jeu 15h00', type: 'book0' }
             ],
-            priceAns: 'Nos missions démarrent à 600 € en forfait fixe, avec un démarrage sous 5 jours ouvrés.',
-            availAns: 'Deux créneaux de cadrage (20 min) sont ouverts : Jeu 15h00 ou Ven 10h30. Cliquez à droite pour confirmer.'
+            priceAns: 'Le premier audit express (20 min) est offert, puis un devis forfaitaire fixe est envoyé sous 24 h (voir ligne 1 de Grille_Honoraires_Cabinet).',
+            availAns: 'Google Calendar indique 2 créneaux ouverts cette semaine : Jeu 15h00 ou Ven 10h30.',
+            faqRows: [
+              ['Audit express (20 min)', 'Offert', 'Devis sous 24 h'],
+              ['Accompagnement mensuel', 'Dès 450 €', 'Forfait fixe'],
+              ['Dossier express urgent', 'Sur devis', 'Réponse < 4 h']
+            ],
+            crmSeed: [
+              ['11:50', 'Studio K.', 'Mer 16h00', 'Confirmé ✓'],
+              ['09:30', 'Cabinet R.', 'Ven 11h30', 'Qualifié']
+            ]
           }
         }
       },
       tr: {
+        month: 'Ara 2026',
+        days: ['Çar 23', 'Per 24', 'Cum 25'],
         slots: ['Per · 15:00', 'Cum · 10:30'],
-        free: 'Müsait', booked: 'Ayrıldı ✓', slots2: '2 uygun saat', bookedBadge: '1 ayrıldı ✓',
-        leads: 'lead', waitFup: 'Randevu bekleniyor…',
-        fupBooked: (s) => `Randevu ${s} · 24 saat hatırlatma aktif ✓`,
-        calConfirm: (s) => `Onaylandı! ${s} saati Google Takvim'de ayrıldı ve 24 saat öncesi otomatik hatırlatma kuruldu.`,
-        calAlready: (s, alt) => `${s} saati Google Takvim'de zaten ayrıldı. Değiştirmek isterseniz sağdan « ${alt} » saatine tıklayın.`,
-        ragReady: 'Hazır', ragSearch: 'Aranıyor…', ragFound: 'Tablo doğrulandı ✓', ragCal: 'Takvim API',
+        slotShort: ['Per 15:00', 'Cum 10:30'],
+        free: '+ Müsait',
+        bookedPrefix: 'RDV · ',
+        slots2: '2 slot',
+        slotsSync: 'Senkron…',
+        bookedBadge: '1 randevu eklendi ✓',
+        leads: 'lead',
+        waitFup: 'Randevu bekleniyor…',
+        fupBooked: (s) => `Randevu ${s} · 24s hatırlatma aktif ✓`,
+        calConfirm: (s) => `Onaylandı! ${s} slotu Google Calendar’a eklendi ve CRM_Leads sekmesine kaydedildi (24s hatırlatma aktif).`,
+        calAlready: (s, alt) => `${s} slotu zaten Google Calendar’da ayrıldı. Taşımak için takvimden « ${alt} » slotuna tıklayın.`,
+        ragReady: 'Hazır',
+        ragSearch: 'Okunuyor…',
+        ragFound: 'Satır okundu ✓',
+        ragCrmAdded: '+1 CRM satırı ✓',
+        readTag: 'Okundu ✓',
+        confirmedStatus: 'Onaylı ✓',
+        doneStatus: 'Nitelikli',
+        faqCols: ['Hizmet', 'Fiyat', 'Detay'],
+        crmCols: ['Saat', 'Müşteri', 'Slot', 'Durum'],
         sectors: {
           clinique: {
-            igHandle: 'Instagram DM · @sarah.studio', waHandle: 'WhatsApp · +90 532…', ragFile: 'Klinik_Fiyat_Tablosu_2026.sheet',
-            welcome: 'Merhaba! Kliniğin 7/24 asistanıyım. Aşağıdan bir soru seçin veya sağdan doğrudan saat ayırtın.',
+            igHandle: 'Instagram DM · @sarah.studio',
+            waHandle: 'WhatsApp · +90 532…',
+            clientName: 'Selin Y.',
+            ragFile: 'FAQ_Klinik_Fiyat_2026.sheet',
+            busy: ['Dr. Kaya', 'VIP Kontrol', 'Takip', 'Muayene'],
+            welcome: 'Merhaba! 7/24 klinik asistanı. Aşağıdaki 3 mesajdan birine tıklayın: Google Calendar ve Google Sheets anlık güncellenir.',
             chips: [
-              { label: 'Muayene ücreti?', type: 'price' },
+              { label: 'Ön görüşme ücreti?', type: 'price' },
               { label: 'Bu hafta müsaitlik?', type: 'avail' },
-              { label: 'Per 15:00 ayır', type: 'book0' }
+              { label: 'Per 15:00 ayırt', type: 'book0' }
             ],
-            priceAns: 'Detaylı ön muayene (45 dk) 90 € olup tedavi başlangıcında toplam tutardan düşülür. Uygun saatleri görmek ister misiniz?',
-            availAns: 'Bu hafta 2 müsait saatimiz var: Per 15:00 veya Cum 10:30. Ayırmak için sağdaki takvimden saate tıklayın.'
+            priceAns: 'FAQ_Tarifs tablosuna göre detaylı ön değerlendirme (45 dk) 90 €’dur; tedavi başlarsa tutardan düşülür.',
+            availAns: 'Google Calendar canlı kontrol edildi: Bu hafta 2 boş slot var (Per 15:00 veya Cum 10:30).',
+            faqRows: [
+              ['Detaylı ön değerlendirme', '90 €', 'Protokolden düşülür'],
+              ['Lazer / Estetik protokol', '240 €+', 'Onaylı plan ile'],
+              ['Online ön görüşme (15 dk)', 'Ücretsiz', 'TR / FR / EN']
+            ],
+            crmSeed: [
+              ['11:20', 'Merve A.', 'Çar 14:00', 'Onaylı ✓'],
+              ['09:45', 'Emre K.', 'Cum 16:00', 'Nitelikli']
+            ]
           },
           boutique: {
-            igHandle: 'Instagram DM · @atelier.merter', waHandle: 'WhatsApp · +90 534…', ragFile: 'Merter_Stok_Katalog.sheet',
-            welcome: 'Merhaba! 7/24 Showroom Asistanı. Minimum sipariş, kargo veya görüntülü görüşme için tıklayın.',
+            igHandle: 'Instagram DM · @atelier.merter',
+            waHandle: 'WhatsApp · +90 534…',
+            clientName: 'Elif Tekstil',
+            ragFile: 'Katalog_Stok_Merter.sheet',
+            busy: ['DHL Paris', 'Stok Giriş', 'Showroom', 'Kargo'],
+            welcome: 'Merhaba! 7/24 Toptan Showroom Asistanı. Bir mesaja tıklayın: fiyat tablosu ve takvim canlı değişir.',
             chips: [
               { label: 'Minimum sipariş?', type: 'price' },
-              { label: 'Avrupa kargo süresi?', type: 'avail' },
+              { label: 'Görüntülü görüşme?', type: 'avail' },
               { label: 'Per 15:00 görüşme', type: 'book0' }
             ],
-            priceAns: "Minimum sipariş 1 seri (4 adet S–XL), seri başı 35 €'dan başlar. Avrupa'ya 4–5 günde ekspres kargo.",
-            availAns: '15 dakikalık canlı showroom görüşmesi için Per 15:00 veya Cum 10:30 müsait. Sağdan seçerek kilitleyebilirsiniz.'
+            priceAns: 'Minimum sipariş 1 seridir (4 parça S–XL), seri başı 35 €’dan başlar. Avrupa DHL Express 4–5 günde teslim edilir.',
+            availAns: 'Google Calendar’da 15 dk showroom görüşmesi için 2 boş saat var: Per 15:00 veya Cum 10:30.',
+            faqRows: [
+              ['1 seri (4 parça S–XL)', '35 €+', 'Merter stokta'],
+              ['DHL Express Avrupa', '4–5 gün', 'WhatsApp takip'],
+              ['Showroom canlı seçki', 'Ücretsiz', '15 dk video']
+            ],
+            crmSeed: [
+              ['12:05', 'Aura Butik', 'Çar 11:00', 'Onaylı ✓'],
+              ['10:15', 'Nora Moda', 'Cum 14:30', 'Nitelikli']
+            ]
           },
           agence: {
-            igHandle: 'Instagram DM · @studio.nova', waHandle: 'WhatsApp · +90 535…', ragFile: 'Hizmet_Fiyatlari_2026.sheet',
-            welcome: 'Merhaba! 7/24 ofis asistanı. Aşağıdan bir soru seçin veya sağdaki takvimden randevu alın.',
+            igHandle: 'Instagram DM · @ofis.danismanlik',
+            waHandle: 'WhatsApp · +90 212…',
+            clientName: 'Can D.',
+            ragFile: 'Hizmet_Tarifesi_Ofis.sheet',
+            busy: ['Dosya AŞ', 'Q4 Rapor', 'VIP Müvekkil', 'Revize'],
+            welcome: 'Merhaba! 7/24 ofis asistanı. Aşağıdaki mesajlardan birini seçin: Sheets ve Calendar anlık senkronize olur.',
             chips: [
-              { label: 'Fiyatlarınız nedir?', type: 'price' },
-              { label: 'Başlangıç süresi?', type: 'avail' },
-              { label: 'Per 15:00 ayır', type: 'book0' }
+              { label: 'İlk analiz ücreti?', type: 'price' },
+              { label: 'Müsait saatler?', type: 'avail' },
+              { label: 'Per 15:00 randevu', type: 'book0' }
             ],
-            priceAns: "Sabit fiyatlı paketlerimiz 600 €'dan başlar ve 5 iş günü içinde kuruluma geçilir.",
-            availAns: 'Bu hafta 2 görüşme saati açık: Per 15:00 veya Cum 10:30. Onaylamak için sağdan bir saate tıklayın.'
+            priceAns: 'İlk 20 dakikalık ön analiz ücretsizdir; ardından 24 saat içinde sabit fiyatlı teklif iletilir.',
+            availAns: 'Google Calendar’da bu hafta 2 müsait slot bulunuyor: Per 15:00 veya Cum 10:30.',
+            faqRows: [
+              ['Ön analiz (20 dk)', 'Ücretsiz', '24 saatte teklif'],
+              ['Aylık danışmanlık', '450 €+', 'Sabit paket'],
+              ['Acil dosya inceleme', 'Teklif ile', '< 4 saat dönüş']
+            ],
+            crmSeed: [
+              ['11:50', 'K. Stüdyo', 'Çar 16:00', 'Onaylı ✓'],
+              ['09:30', 'R. Danışmanlık', 'Cum 11:30', 'Nitelikli']
+            ]
           }
         }
       },
       en: {
+        month: 'Dec 2026',
+        days: ['Wed 23', 'Thu 24', 'Fri 25'],
         slots: ['Thu · 15:00', 'Fri · 10:30'],
-        free: 'Open', booked: 'Booked ✓', slots2: '2 open slots', bookedBadge: '1 booked ✓',
-        leads: 'leads', waitFup: 'Waiting for booking…',
-        fupBooked: (s) => `Booked ${s} · 24h reminder active ✓`,
-        calConfirm: (s) => `Confirmed! ${s} is now locked in Google Calendar and your automatic 24h reminder is scheduled.`,
-        calAlready: (s, alt) => `${s} is already locked in Google Calendar. Click « ${alt} » on the right if you want to reschedule.`,
-        ragReady: 'Ready', ragSearch: 'Checking…', ragFound: 'Sheet verified ✓', ragCal: 'Calendar API',
+        slotShort: ['Thu 15:00', 'Fri 10:30'],
+        free: '+ Open',
+        bookedPrefix: 'Booked · ',
+        slots2: '2 open slots',
+        slotsSync: 'Syncing…',
+        bookedBadge: '1 event added ✓',
+        leads: 'leads',
+        waitFup: 'Waiting for booking…',
+        fupBooked: (s) => `Booked ${s} · 24h reminder set ✓`,
+        calConfirm: (s) => `Confirmed! ${s} is now blocked in Google Calendar and logged in CRM_Leads (24h reminder active).`,
+        calAlready: (s, alt) => `${s} is already booked in Google Calendar. Click “${alt}” on the calendar to reschedule.`,
+        ragReady: 'Ready',
+        ragSearch: 'Reading…',
+        ragFound: 'Row verified ✓',
+        ragCrmAdded: '+1 CRM row ✓',
+        readTag: 'Read ✓',
+        confirmedStatus: 'Confirmed ✓',
+        doneStatus: 'Qualified',
+        faqCols: ['Service', 'Rate', 'Details'],
+        crmCols: ['Time', 'Client', 'Slot', 'Status'],
         sectors: {
           clinique: {
-            igHandle: 'Instagram DM · @sarah.studio', waHandle: 'WhatsApp · +44 770…', ragFile: 'Clinic_Pricing_2026.sheet',
-            welcome: 'Hi! 24/7 clinic assistant. Pick a quick question below or click an open slot on the right.',
+            igHandle: 'Instagram DM · @sarah.studio',
+            waHandle: 'WhatsApp · +44 7700…',
+            clientName: 'Sarah M.',
+            ragFile: 'FAQ_Clinic_Pricing_2026.sheet',
+            busy: ['Dr. Kaya', 'VIP Consult', 'Follow-up', 'Check-in'],
+            welcome: 'Hello! 24/7 clinic assistant. Click any of the 3 messages below to watch Google Calendar and Google Sheets update live.',
             chips: [
-              { label: 'Consultation price?', type: 'price' },
-              { label: 'Availability this week?', type: 'avail' },
+              { label: 'Consultation fee?', type: 'price' },
+              { label: 'Open slots this week?', type: 'avail' },
               { label: 'Book Thu 15:00', type: 'book0' }
             ],
-            priceAns: 'A full consultation (45 min) is €90, credited toward your treatment if you proceed. Would you like to see open times?',
-            availAns: 'We have 2 slots open this week: Thu 15:00 or Fri 10:30. Click a slot on the right to lock it in.'
+            priceAns: 'Per our FAQ_Tarifs sheet, a full consultation (45 min) is €90, credited toward your treatment plan. Want to see open slots?',
+            availAns: 'I checked Google Calendar live: 2 slots are open this week (Thu 15:00 or Fri 10:30). Click a slot or confirm below.',
+            faqRows: [
+              ['Full consultation (45 min)', '€90', 'Credited to plan'],
+              ['Laser / Aesthetic protocol', 'From €240', 'Custom quote'],
+              ['Video intro call (15 min)', 'Free', 'EN / FR / TR']
+            ],
+            crmSeed: [
+              ['11:20', 'Nadia B.', 'Wed 14:00', 'Confirmed ✓'],
+              ['09:45', 'Karim L.', 'Fri 16:00', 'Qualified']
+            ]
           },
           boutique: {
-            igHandle: 'Instagram DM · @atelier.merter', waHandle: 'WhatsApp · +33 6 82…', ragFile: 'Merter_Stock_Catalog.sheet',
-            welcome: 'Hi! 24/7 Showroom Assistant. Test a pricing/shipping query or book a video call on the right.',
+            igHandle: 'Instagram DM · @atelier.merter',
+            waHandle: 'WhatsApp · +44 7700…',
+            clientName: 'Lina Boutique',
+            ragFile: 'Wholesale_Stock_Merter.sheet',
+            busy: ['DHL EU', 'Restock', 'Showroom', 'Dispatch'],
+            welcome: 'Hello! 24/7 Wholesale Showroom Assistant. Click a message below to see Sheets pricing & Calendar sync live.',
             chips: [
               { label: 'Minimum order?', type: 'price' },
-              { label: 'Shipping to Europe?', type: 'avail' },
-              { label: 'Video call Thu 15:00', type: 'book0' }
+              { label: 'Showroom call slots?', type: 'avail' },
+              { label: 'Call Thu 15:00', type: 'book0' }
             ],
-            priceAns: 'Minimum order is 1 size set (4 pcs S–XL) starting at €35/set. Express DHL shipping across Europe in 4–5 days.',
-            availAns: 'We can book a 15-min showroom video call: Thu 15:00 or Fri 10:30. Click a slot on the right to confirm.'
+            priceAns: 'Minimum order is 1 series (4 pieces S–XL) from €35 / pack, shipped via DHL Express across Europe in 4–5 days.',
+            availAns: 'Google Calendar shows 2 open 15-min showroom video slots: Thu 15:00 or Fri 10:30.',
+            faqRows: [
+              ['1 series (4 pcs S–XL)', 'From €35', 'In stock Merter'],
+              ['DHL Express Europe', '4–5 days', 'WhatsApp tracking'],
+              ['Live showroom selection', 'Free', '15-min video call']
+            ],
+            crmSeed: [
+              ['12:05', 'Aura Store', 'Wed 11:00', 'Confirmed ✓'],
+              ['10:15', 'Nora House', 'Fri 14:30', 'Qualified']
+            ]
           },
           agence: {
-            igHandle: 'Instagram DM · @studio.nova', waHandle: 'WhatsApp · +41 79…', ragFile: 'Studio_Pricing_2026.sheet',
-            welcome: 'Hi! 24/7 studio assistant. Pick a quick question below or book a scoping slot on the right.',
+            igHandle: 'Instagram DM · @advisory.firm',
+            waHandle: 'WhatsApp · +44 20 79…',
+            clientName: 'Mark D.',
+            ragFile: 'Advisory_Fee_Schedule.sheet',
+            busy: ['Tax Review', 'Q4 Filing', 'VIP Client', 'Audit'],
+            welcome: 'Hello! 24/7 firm assistant. Click any message below to watch Google Sheets and Google Calendar update in real time.',
             chips: [
-              { label: 'What are your rates?', type: 'price' },
-              { label: 'Start timeline?', type: 'avail' },
+              { label: 'Initial audit fee?', type: 'price' },
+              { label: 'Open consultation slots?', type: 'avail' },
               { label: 'Book Thu 15:00', type: 'book0' }
             ],
-            priceAns: 'Fixed-scope engagements start at €600, with kickoff within 5 business days.',
-            availAns: 'Two scoping slots (20 min) are open: Thu 15:00 or Fri 10:30. Click a slot on the right to book.'
+            priceAns: 'Your initial 20-minute scoping audit is free, followed by a fixed-fee quote within 24 hours (see Row 1 in Advisory_Fee_Schedule).',
+            availAns: 'Google Calendar has 2 open slots this week: Thu 15:00 or Fri 10:30.',
+            faqRows: [
+              ['Scoping audit (20 min)', 'Free', 'Quote in 24h'],
+              ['Monthly retainer', 'From €450', 'Fixed scope'],
+              ['Priority urgent review', 'Custom', 'Reply < 4h']
+            ],
+            crmSeed: [
+              ['11:50', 'Studio K.', 'Wed 16:00', 'Confirmed ✓'],
+              ['09:30', 'R. Partners', 'Fri 11:30', 'Qualified']
+            ]
           }
         }
       }
@@ -2284,138 +2514,308 @@ Total estimé : 190 € (10 pcs)</div>
 
     let omniChannel = 'ig';
     let omniSector = 'clinique';
-    let omniBookedIdx = -1;
     let omniLeads = 12;
+    let omniBookedSlot = null;
+    let omniSheetTab = 'faq';
+    let omniFaqHighlighted = false;
+    let omniCalHighlighted = false;
+    let omniTimer = null;
 
-    function getOmniPack() { return OMNI_DATA[currentLang] || OMNI_DATA.fr; }
+    const omniLog = document.getElementById('omni-chat-log');
+    const omniChips = document.getElementById('omni-chips');
+    const botChanLabel = document.getElementById('bot-chan-label');
+    const botRagState = document.getElementById('bot-rag-state');
+    const botRagBadge = document.getElementById('bot-rag-badge');
+    const botCalBadge = document.getElementById('bot-cal-badge');
+    const botCrmCount = document.getElementById('bot-crm-count');
+    const botFupState = document.getElementById('bot-fup-state');
+    const miniGcalCard = document.getElementById('mini-gcal-card');
+    const miniGsheetCard = document.getElementById('mini-gsheet-card');
+    const sheetTabFaq = document.getElementById('sheet-tab-faq');
+    const sheetTabCrm = document.getElementById('sheet-tab-crm');
+    const sheetViewFaq = document.getElementById('sheet-view-faq');
+    const sheetViewCrm = document.getElementById('sheet-view-crm');
+    const sheetFaqBody = document.getElementById('sheet-faq-body');
+    const sheetCrmBody = document.getElementById('sheet-crm-body');
 
-    function appendOmniBubble(role, text, meta) {
-      const log = document.getElementById('omni-chat-log');
-      const div = document.createElement('div');
-      if (role === 'user') {
-        div.className = 'rounded-xl rounded-tl-sm bg-zinc-100 dark:bg-elevated p-2.5 text-zinc-800 dark:text-zinc-200 leading-relaxed max-w-[88%] fade-up';
-        div.textContent = text;
-      } else {
-        div.className = 'rounded-xl rounded-tr-sm bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/25 p-2.5 text-zinc-900 dark:text-emerald-100 leading-relaxed ml-auto max-w-[92%] fade-up';
-        div.innerHTML = `<div class="flex items-center justify-between mb-1"><span class="text-[10px] font-mono font-semibold text-emerald-800 dark:text-emerald-400"></span><span class="text-[10px] text-emerald-600 dark:text-emerald-400">1.4 s</span></div><p></p>`;
-        div.querySelector('span').textContent = meta || 'Google Sheet + Calendar';
-        div.querySelector('p').textContent = text;
-      }
-      log.appendChild(div);
-      log.scrollTop = log.scrollHeight;
+    function getOmniLang() { return OMNI_DATA[currentLang] || OMNI_DATA.fr; }
+
+    function flashCard(el, color) {
+      if (!el) return;
+      const cls = color === 'blue'
+        ? ['ring-2', 'ring-blue-500/50']
+        : ['ring-2', 'ring-emerald-500/50'];
+      el.classList.add(...cls);
+      setTimeout(() => el.classList.remove(...cls), 900);
     }
 
-    function bookCalendarSlotByIndex(idx) {
-      const pack = getOmniPack();
-      const slotLabel = pack.slots[idx];
-      if (omniBookedIdx === idx) {
-        const altLabel = pack.slots[idx === 0 ? 1 : 0];
-        appendOmniBubble('bot', pack.calAlready(slotLabel, altLabel), 'Google Calendar ✓');
-        return;
+    function setOmniSheetTab(tab) {
+      omniSheetTab = tab;
+      const isFaq = tab === 'faq';
+      sheetViewFaq.classList.toggle('hidden', !isFaq);
+      sheetViewCrm.classList.toggle('hidden', isFaq);
+      const activeCls = 'px-2 py-0.5 rounded font-semibold bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition-colors';
+      const idleCls = 'px-2 py-0.5 rounded font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white border border-transparent transition-colors';
+      sheetTabFaq.className = isFaq ? activeCls : idleCls;
+      sheetTabCrm.className = isFaq ? idleCls : activeCls;
+    }
+
+    function renderFaqSheet() {
+      const L = getOmniLang();
+      const s = L.sectors[omniSector];
+      L.faqCols.forEach((col, i) => {
+        const th = document.getElementById(`faq-col-${i}`);
+        if (th) th.textContent = col;
+      });
+      sheetFaqBody.innerHTML = '';
+      s.faqRows.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+        const hi = omniFaqHighlighted && idx === 0;
+        tr.className = hi
+          ? 'bg-emerald-50/90 dark:bg-emerald-500/15 text-emerald-950 dark:text-emerald-100 transition-colors duration-300'
+          : 'transition-colors duration-300';
+        row.forEach((cell, cIdx) => {
+          const td = document.createElement('td');
+          td.className = 'py-1.5 px-2' + (cIdx < 2 ? ' border-r border-zinc-100 dark:border-white/[0.05]' : '');
+          if (hi && cIdx === 0) {
+            td.innerHTML = `<span class="font-semibold">${cell}</span>`;
+          } else if (hi && cIdx === 2) {
+            td.innerHTML = `<span>${cell}</span> <span class="ml-1 inline-block font-mono text-[8px] px-1 py-0.2 rounded bg-emerald-600 text-white">${L.readTag}</span>`;
+          } else if (cIdx === 1) {
+            td.className += ' font-mono font-semibold text-zinc-900 dark:text-white whitespace-nowrap';
+            td.textContent = cell;
+          } else {
+            td.textContent = cell;
+          }
+          tr.appendChild(td);
+        });
+        sheetFaqBody.appendChild(tr);
+      });
+    }
+
+    function renderCrmSheet() {
+      const L = getOmniLang();
+      const s = L.sectors[omniSector];
+      L.crmCols.forEach((col, i) => {
+        const th = document.getElementById(`crm-col-${i}`);
+        if (th) th.textContent = col;
+      });
+      sheetCrmBody.innerHTML = '';
+      const rows = [];
+      if (omniBookedSlot !== null) {
+        rows.push({
+          isNew: true,
+          cells: ['13:34', s.clientName, L.slotShort[omniBookedSlot], L.confirmedStatus]
+        });
       }
-      omniBookedIdx = idx;
-      omniLeads += 1;
-      document.querySelectorAll('.cal-slot-btn').forEach((btn, i) => {
-        const isBooked = i === idx;
-        const st = btn.querySelector('.slot-status');
-        if (isBooked) {
-          btn.className = 'cal-slot-btn w-full flex items-center justify-between rounded-lg border border-emerald-500 bg-emerald-50 dark:bg-emerald-500/15 px-2.5 py-1.5 text-[11px] transition-colors';
-          st.textContent = pack.booked;
-          st.className = 'slot-status font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400';
+      s.crmSeed.forEach((r) => rows.push({ isNew: false, cells: r }));
+      rows.forEach((row) => {
+        const tr = document.createElement('tr');
+        tr.className = row.isNew
+          ? 'fade-up bg-emerald-50/90 dark:bg-emerald-500/15 text-emerald-950 dark:text-emerald-100 font-medium'
+          : 'text-zinc-600 dark:text-zinc-400';
+        row.cells.forEach((cell, cIdx) => {
+          const td = document.createElement('td');
+          td.className = 'py-1.5 px-2 whitespace-nowrap' + (cIdx < 3 ? ' border-r border-zinc-100 dark:border-white/[0.05]' : '');
+          if (cIdx === 0) td.className += ' font-mono text-[9px]';
+          if (cIdx === 3 && row.isNew) {
+            td.innerHTML = `<span class="inline-block font-mono text-[9px] px-1.5 py-0.5 rounded bg-emerald-600 text-white">${cell}</span>`;
+          } else if (cIdx === 3) {
+            td.className += ' font-mono text-[9px]';
+            td.textContent = cell;
+          } else {
+            td.textContent = cell;
+          }
+          tr.appendChild(td);
+        });
+        sheetCrmBody.appendChild(tr);
+      });
+    }
+
+    function renderCalGrid() {
+      const L = getOmniLang();
+      const s = L.sectors[omniSector];
+      const monthEl = document.getElementById('omni-cal-month');
+      if (monthEl) monthEl.textContent = L.month;
+      L.days.forEach((d, i) => {
+        const el = document.getElementById(`cal-day-${i}`);
+        if (el) el.textContent = d;
+      });
+      s.busy.forEach((b, i) => {
+        const el = document.getElementById(`cal-busy-${i}`);
+        if (el) el.textContent = b;
+      });
+      document.querySelectorAll('.cal-slot-btn').forEach((btn) => {
+        const idx = Number(btn.dataset.slotIdx);
+        const label = btn.querySelector('.slot-label');
+        if (omniBookedSlot === idx) {
+          btn.className = 'cal-slot-btn fade-up rounded-md border border-blue-600 bg-blue-600 text-white px-1.5 py-1 text-left shadow-sm transition-all';
+          label.className = 'slot-label block text-[9px] font-semibold text-white truncate';
+          label.textContent = `${L.bookedPrefix}${s.clientName}`;
+        } else if (omniCalHighlighted) {
+          btn.className = 'cal-slot-btn rounded-md border border-emerald-500 bg-emerald-100/90 dark:bg-emerald-500/25 ring-2 ring-emerald-500/50 px-1.5 py-1 text-left transition-all';
+          label.className = 'slot-label block text-[9px] font-semibold text-emerald-800 dark:text-emerald-200 truncate';
+          label.textContent = L.free;
         } else {
-          btn.className = 'cal-slot-btn w-full flex items-center justify-between rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated px-2.5 py-1.5 text-[11px] hover:border-emerald-500 transition-colors';
-          st.textContent = pack.free;
-          st.className = 'slot-status font-mono text-[10px] text-zinc-500 dark:text-zinc-400';
+          btn.className = 'cal-slot-btn rounded-md border border-dashed border-emerald-500/60 bg-emerald-50/70 dark:bg-emerald-500/10 px-1.5 py-1 text-left transition-all hover:border-emerald-500 hover:bg-emerald-100/80 dark:hover:bg-emerald-500/20';
+          label.className = 'slot-label block text-[9px] font-semibold text-emerald-700 dark:text-emerald-300 truncate';
+          label.textContent = L.free;
         }
       });
-      document.getElementById('bot-cal-badge').textContent = pack.bookedBadge;
-      document.getElementById('bot-crm-count').textContent = omniLeads + ' ' + pack.leads;
-      document.getElementById('bot-fup-state').textContent = pack.fupBooked(slotLabel);
-      document.getElementById('bot-fup-state').className = 'mt-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400';
-      appendOmniBubble('bot', pack.calConfirm(slotLabel), 'Google Calendar ✓');
     }
 
-    function handleOmniChip(chip) {
-      const pack = getOmniPack();
-      const sec = pack.sectors[omniSector];
-      appendOmniBubble('user', chip.label);
-      const ragBadge = document.getElementById('bot-rag-badge');
-      const ragState = document.getElementById('bot-rag-state');
-      ragBadge.textContent = pack.ragSearch;
-
-      setTimeout(() => {
-        if (chip.type === 'book0') {
-          ragBadge.textContent = pack.ragCal;
-          ragBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300';
-          ragState.textContent = sec.ragFile;
-          bookCalendarSlotByIndex(0);
-        } else if (chip.type === 'price') {
-          ragBadge.textContent = pack.ragFound;
-          ragBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300';
-          ragState.textContent = sec.ragFile;
-          appendOmniBubble('bot', sec.priceAns, sec.ragFile);
-        } else {
-          ragBadge.textContent = pack.ragFound;
-          ragBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300';
-          ragState.textContent = sec.ragFile;
-          appendOmniBubble('bot', sec.availAns, 'Google Calendar');
-        }
-      }, 260);
+    function appendOmniMsg(role, text) {
+      const wrap = document.createElement('div');
+      wrap.className = role === 'user' ? 'flex justify-end fade-up' : 'flex justify-start fade-up';
+      const bubble = document.createElement('div');
+      bubble.className = role === 'user'
+        ? 'rounded-2xl rounded-tr-sm bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 px-3 py-2 max-w-[88%] leading-relaxed font-medium'
+        : 'rounded-2xl rounded-tl-sm bg-zinc-100 dark:bg-elevated border border-zinc-200/80 dark:border-white/[0.06] px-3 py-2 max-w-[92%] text-zinc-700 dark:text-zinc-200 leading-relaxed';
+      bubble.textContent = text;
+      wrap.appendChild(bubble);
+      omniLog.appendChild(wrap);
+      omniLog.scrollTop = omniLog.scrollHeight;
     }
 
     function renderOmniState() {
-      const pack = getOmniPack();
-      const sec = pack.sectors[omniSector];
-      omniBookedIdx = -1;
-      document.getElementById('bot-chan-label').textContent = omniChannel === 'ig' ? sec.igHandle : sec.waHandle;
-      document.getElementById('bot-rag-state').textContent = sec.ragFile;
-      document.getElementById('bot-rag-badge').textContent = pack.ragReady;
-      document.getElementById('bot-rag-badge').className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-400';
-      document.getElementById('bot-cal-badge').textContent = pack.slots2;
-      document.getElementById('bot-crm-count').textContent = omniLeads + ' ' + pack.leads;
-      document.getElementById('bot-fup-state').textContent = pack.waitFup;
-      document.getElementById('bot-fup-state').className = 'mt-1 text-xs font-medium text-zinc-700 dark:text-zinc-300';
+      if (omniTimer) clearTimeout(omniTimer);
+      const L = getOmniLang();
+      const s = L.sectors[omniSector];
+      omniLeads = 12;
+      omniBookedSlot = null;
+      omniFaqHighlighted = false;
+      omniCalHighlighted = false;
 
-      document.querySelectorAll('.cal-slot-btn').forEach((btn, i) => {
-        btn.className = 'cal-slot-btn w-full flex items-center justify-between rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated px-2.5 py-1.5 text-[11px] hover:border-emerald-500 transition-colors';
-        const st = btn.querySelector('.slot-status');
-        st.textContent = pack.free;
-        st.className = 'slot-status font-mono text-[10px] text-emerald-700 dark:text-emerald-400';
-      });
+      botChanLabel.textContent = omniChannel === 'ig' ? s.igHandle : s.waHandle;
+      botRagState.textContent = s.ragFile;
+      botRagBadge.textContent = L.ragReady;
+      botRagBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-300';
+      botCalBadge.textContent = L.slots2;
+      botCalBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-300 shrink-0';
+      botCrmCount.textContent = `${omniLeads} ${L.leads}`;
+      botFupState.textContent = L.waitFup;
+      botFupState.className = 'text-[10px] font-medium text-zinc-500 dark:text-zinc-400 truncate';
 
-      const log = document.getElementById('omni-chat-log');
-      log.innerHTML = '';
-      appendOmniBubble('bot', sec.welcome, 'Assistant 24/7');
+      setOmniSheetTab('faq');
+      renderCalGrid();
+      renderFaqSheet();
+      renderCrmSheet();
 
-      const chipsEl = document.getElementById('omni-chips');
-      chipsEl.innerHTML = '';
-      sec.chips.forEach((chip) => {
+      omniLog.innerHTML = '';
+      appendOmniMsg('bot', s.welcome);
+
+      omniChips.innerHTML = '';
+      s.chips.forEach((c) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'px-2.5 py-1 rounded-md border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated hover:border-emerald-500 text-[11px] font-medium text-zinc-700 dark:text-zinc-300 transition-colors';
-        b.textContent = chip.label;
-        b.addEventListener('click', () => handleOmniChip(chip));
-        chipsEl.appendChild(b);
+        b.className = 'px-2.5 py-1 rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated text-[11px] font-medium text-zinc-700 dark:text-zinc-200 hover:border-emerald-500 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors';
+        b.textContent = c.label;
+        b.addEventListener('click', () => handleOmniChip(c));
+        omniChips.appendChild(b);
       });
     }
 
+    function syncOmniLang() {
+      renderOmniState();
+    }
+
+    function handleOmniChip(chip) {
+      const L = getOmniLang();
+      const s = L.sectors[omniSector];
+      appendOmniMsg('user', chip.label);
+
+      if (chip.type === 'book0') {
+        bookCalendarSlot(0, true);
+        return;
+      }
+
+      if (chip.type === 'price') {
+        botRagBadge.textContent = L.ragSearch;
+        botRagBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300';
+        setOmniSheetTab('faq');
+        flashCard(miniGsheetCard, 'emerald');
+      } else {
+        botCalBadge.textContent = L.slotsSync;
+        botCalBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-700 dark:text-blue-300 shrink-0';
+        flashCard(miniGcalCard, 'blue');
+      }
+
+      omniTimer = setTimeout(() => {
+        if (chip.type === 'price') {
+          omniFaqHighlighted = true;
+          botRagBadge.textContent = L.ragFound;
+          botRagBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+          setOmniSheetTab('faq');
+          renderFaqSheet();
+          appendOmniMsg('bot', s.priceAns);
+        } else {
+          omniCalHighlighted = true;
+          botCalBadge.textContent = omniBookedSlot !== null ? L.bookedBadge : `${L.slots2} ✓`;
+          botCalBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shrink-0';
+          renderCalGrid();
+          appendOmniMsg('bot', s.availAns);
+        }
+      }, 360);
+    }
+
+    function bookCalendarSlot(slotIdx, fromChip) {
+      const L = getOmniLang();
+      const slotLabel = L.slots[slotIdx];
+      const altLabel = L.slots[slotIdx === 0 ? 1 : 0];
+      if (!fromChip) appendOmniMsg('user', slotLabel);
+
+      if (omniBookedSlot === slotIdx) {
+        appendOmniMsg('bot', L.calAlready(slotLabel, altLabel));
+        return;
+      }
+
+      const wasUnbooked = omniBookedSlot === null;
+      omniBookedSlot = slotIdx;
+      omniCalHighlighted = false;
+
+      if (wasUnbooked) omniLeads += 1;
+      botCalBadge.textContent = L.bookedBadge;
+      botCalBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shrink-0';
+      botRagBadge.textContent = L.ragCrmAdded;
+      botRagBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+      botCrmCount.textContent = `${omniLeads} ${L.leads}`;
+      botFupState.textContent = L.fupBooked(slotLabel);
+      botFupState.className = 'text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 truncate';
+
+      renderCalGrid();
+      setOmniSheetTab('crm');
+      renderCrmSheet();
+      flashCard(miniGcalCard, 'blue');
+      flashCard(miniGsheetCard, 'emerald');
+
+      omniTimer = setTimeout(() => {
+        appendOmniMsg('bot', L.calConfirm(slotLabel));
+      }, 280);
+    }
+
+    document.querySelectorAll('.cal-slot-btn').forEach((btn) => {
+      btn.addEventListener('click', () => bookCalendarSlot(Number(btn.dataset.slotIdx), false));
+    });
+
+    sheetTabFaq.addEventListener('click', () => setOmniSheetTab('faq'));
+    sheetTabCrm.addEventListener('click', () => setOmniSheetTab('crm'));
+
     document.querySelectorAll('.chan-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        omniChannel = btn.getAttribute('data-channel');
+        omniChannel = btn.dataset.channel;
         document.querySelectorAll('.chan-btn').forEach((b) => {
           const active = b === btn;
           b.className = active
             ? 'chan-btn px-2 py-0.5 rounded font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
             : 'chan-btn px-2 py-0.5 rounded font-medium text-zinc-500 dark:text-zinc-400';
         });
-        const sec = getOmniPack().sectors[omniSector];
-        document.getElementById('bot-chan-label').textContent = omniChannel === 'ig' ? sec.igHandle : sec.waHandle;
+        renderOmniState();
       });
     });
 
     document.querySelectorAll('.sector-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        omniSector = btn.getAttribute('data-sector');
+        omniSector = btn.dataset.sector;
         document.querySelectorAll('.sector-btn').forEach((b) => {
           const active = b === btn;
           b.className = active
@@ -2424,10 +2824,6 @@ Total estimé : 190 € (10 pcs)</div>
         });
         renderOmniState();
       });
-    });
-
-    document.querySelectorAll('.cal-slot-btn').forEach((btn, idx) => {
-      btn.addEventListener('click', () => bookCalendarSlotByIndex(idx));
     });
 
     document.getElementById('omni-reset-btn').addEventListener('click', renderOmniState);
@@ -2839,6 +3235,7 @@ Estimated total: €${total} (${totalPcs} ${meta.pcs})`
     });
 
     applyLang('fr');
+    selectPack('omni');
   </script>
 </body>
 </html>
