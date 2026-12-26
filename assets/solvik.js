@@ -29,9 +29,20 @@
       home_cta_systems: 'Découvrir nos systèmes',
       home_cta_wa: 'WhatsApp',
 
-      // Homepage About (3 lines max, factual)
-      about_kicker: 'À propos de Solvik',
-      about_text: 'Studio indépendant d’automatisation IA (FR / TR / EN) basé en Turquie pour les entreprises d’Europe et de Turquie. Chaque système est livré clé en main en 3 à 5 jours directement sur vos propres comptes — sans abonnement SaaS imposé.',
+      // Homepage Proof Strip (3 key proofs, no portrait)
+      proof_1_val: '3–5 jours',
+      proof_1_lbl: 'Mise en prod',
+      proof_2_val: '0 $/mois',
+      proof_2_lbl: 'Sans abonnement imposé',
+      proof_3_val: 'FR · TR · EN',
+      proof_3_lbl: 'Europe & Turquie',
+
+      // Homepage Mini-Visual Labels
+      mv1_fr_msg: 'Tarif 50 robes livrées à Lyon ?',
+      mv1_tr_tag: 'Fiche TR',
+      mv1_tr_msg: 'Lyon 50 adet · Kalifiye',
+      mv2_cta: 'WhatsApp ↗',
+      mv3_badge: 'OK',
 
       // Homepage Services Cards
       home_sys_kicker: '3 systèmes prêts à déployer',
@@ -233,9 +244,20 @@
       home_cta_systems: 'Sistemleri incele',
       home_cta_wa: 'WhatsApp',
 
-      // Homepage About (3 lines max)
-      about_kicker: 'Solvik Hakkında',
-      about_text: 'Avrupa ve Türkiye’deki işletmeler için Türkiye merkezli bağımsız yapay zekâ otomasyon stüdyosu (FR / TR / EN). Tüm sistemler 3–5 gün içinde doğrudan kendi araçlarınıza anahtar teslim kurulur; zorunlu yazılım aboneliği yoktur.',
+      // Homepage Proof Strip (3 key proofs, no portrait)
+      proof_1_val: '3–5 gün',
+      proof_1_lbl: 'Canlı kurulum',
+      proof_2_val: '0 $/ay',
+      proof_2_lbl: 'Zorunlu abonelik yok',
+      proof_3_val: 'FR · TR · EN',
+      proof_3_lbl: 'Avrupa & Türkiye',
+
+      // Homepage Mini-Visual Labels
+      mv1_fr_msg: 'Lyon’a 50 elbise fiyatı nedir?',
+      mv1_tr_tag: 'TR Özet',
+      mv1_tr_msg: 'Lyon 50 adet · Kalifiye',
+      mv2_cta: 'WhatsApp ↗',
+      mv3_badge: 'OK',
 
       // Homepage Services Cards
       home_sys_kicker: 'Kuruluma hazır 3 sistem',
@@ -437,9 +459,20 @@
       home_cta_systems: 'Explore our systems',
       home_cta_wa: 'WhatsApp',
 
-      // Homepage About (3 lines max)
-      about_kicker: 'About Solvik',
-      about_text: 'Independent AI automation studio (FR / TR / EN) based in Turkey serving businesses across Europe and Turkey. Turnkey systems delivered in 3–5 days directly on your own accounts, with no forced SaaS subscription.',
+      // Homepage Proof Strip (3 key proofs, no portrait)
+      proof_1_val: '3–5 days',
+      proof_1_lbl: 'Live delivery',
+      proof_2_val: '$0/mo',
+      proof_2_lbl: 'No forced SaaS fee',
+      proof_3_val: 'FR · TR · EN',
+      proof_3_lbl: 'Europe & Turkey',
+
+      // Homepage Mini-Visual Labels
+      mv1_fr_msg: 'Price for 50 dresses to Lyon?',
+      mv1_tr_tag: 'TR Card',
+      mv1_tr_msg: 'Lyon 50 pcs · Qualified',
+      mv2_cta: 'WhatsApp ↗',
+      mv3_badge: 'OK',
 
       // Homepage Services Cards
       home_sys_kicker: '3 turnkey systems',
