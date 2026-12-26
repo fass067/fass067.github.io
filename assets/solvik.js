@@ -31,7 +31,7 @@
 
       // Homepage Proof Strip (3 key proofs, no portrait)
       proof_1_val: '3–5 jours',
-      proof_1_lbl: 'Mise en prod',
+      proof_1_lbl: 'Mise en ligne',
       proof_2_val: '0 $/mois',
       proof_2_lbl: 'Sans abonnement imposé',
       proof_3_val: 'FR · TR · EN',
