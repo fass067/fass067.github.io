@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark scroll-smooth">
+<html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="darkreader-lock" />
   <title>Système 01 — Assistant IA WhatsApp &amp; Instagram 24/7 — Solvik</title>
   <meta name="description" content="Testez la démo interactive de l'Assistant IA WhatsApp & Instagram 24/7 (FR/TR/EN) : Essentiel 790 $ ou Complet RAG + Google Calendar 1 490 $." />
@@ -16,8 +16,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-weight='700' font-size='36'%3ES%3C/text%3E%3C/svg%3E" />
   <script>
     try {
-      if (localStorage.getItem('solvik_theme') === 'light') {
-        document.documentElement.classList.remove('dark');
+      if (localStorage.getItem('solvik_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
       }
     } catch (e) {}
   </script>
@@ -46,10 +46,10 @@
   </script>
   <link rel="stylesheet" href="assets/solvik.css" />
 </head>
-<body data-page="assistant" class="bg-[#F7F7F9] text-zinc-900 dark:bg-carbon dark:text-zinc-100 antialiased selection:bg-emerald-500 selection:text-zinc-950 transition-colors duration-200">
+<body data-page="assistant" class="bg-[#F9F9F7] text-[#111827] dark:bg-carbon dark:text-zinc-100 antialiased selection:bg-[#059669] selection:text-white transition-colors duration-200">
 
   <!-- Shared Header -->
-  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-carbon/85 border-b border-slate-900/[0.07] dark:border-white/[0.07]">
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#F9F9F7]/85 dark:bg-carbon/85 border-b border-slate-900/[0.08] dark:border-white/[0.07]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
       <a href="/" class="flex items-center gap-2 shrink-0 group">
         <span class="w-8 h-8 rounded-lg bg-zinc-950 dark:bg-white flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
@@ -74,7 +74,7 @@
         </div>
 
         <button type="button" id="theme-toggle" aria-label="Changer de thème" class="w-8 h-8 rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-surface flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-elevated transition-colors shadow-sm dark:shadow-none shrink-0">
-          <span id="theme-icon" class="text-xs">☀</span>
+          <span id="theme-icon" class="text-xs">☾</span>
         </button>
 
         <a data-wa-link href="https://wa.me/905340774648" target="_blank" rel="noopener noreferrer" class="btn-tactile-emerald inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold transition-all shrink-0">

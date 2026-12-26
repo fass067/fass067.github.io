@@ -681,8 +681,8 @@
   }
 
   function initTheme() {
-    const saved = readStorage(STORAGE_THEME_KEY, 'dark');
-    applyTheme(saved === 'light' ? 'light' : 'dark');
+    const saved = readStorage(STORAGE_THEME_KEY, 'light');
+    applyTheme(saved === 'dark' ? 'dark' : 'light');
     const btn = document.getElementById('theme-toggle');
     if (btn) {
       btn.addEventListener('click', () => {
