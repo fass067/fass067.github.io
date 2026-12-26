@@ -1,0 +1,140 @@
+/* Solvik Studio — Shared Stylesheet (Dark + Attio/Stripe Light Mode) */
+html {
+  color-scheme: light;
+  overflow-x: clip;
+}
+html.dark {
+  color-scheme: dark;
+}
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+html:not(.dark) body {
+  background-color: #F7F7F9;
+  color: #111215;
+}
+h1, h2, h3, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+/* Attio / Cal.com Architectural Grid in Light Mode · Subtle Dot Matrix in Dark */
+.dot-matrix {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+}
+.dark .dot-matrix {
+  background-image: radial-gradient(rgba(161, 161, 170, 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Stripe / Attio Multi-Tone Aura */
+.spotlight {
+  background:
+    radial-gradient(60% 48% at 50% -8%, rgba(16, 185, 129, 0.11) 0%, rgba(16, 185, 129, 0.02) 48%, rgba(247, 247, 249, 0) 100%),
+    radial-gradient(40% 35% at 88% 8%, rgba(14, 165, 233, 0.06) 0%, rgba(247, 247, 249, 0) 75%),
+    linear-gradient(180deg, #FFFFFF 0%, #F7F7F9 52%, #F7F7F9 100%);
+}
+.dark .spotlight {
+  background:
+    radial-gradient(55% 40% at 50% -5%, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0) 70%),
+    radial-gradient(35% 30% at 80% 10%, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+/* Attio Layered Surface Elevation */
+.glass-card {
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.04),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 26px -10px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.dark .glass-card {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 20px 50px -24px rgba(0, 0, 0, 0.72);
+}
+
+/* Tactile Buttons (Light Mode Keycap Finish) */
+html:not(.dark) .btn-tactile-dark {
+  background: linear-gradient(180deg, #1E2025 0%, #111215 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(15, 23, 42, 0.18),
+    0 8px 18px -6px rgba(15, 23, 42, 0.28);
+}
+html:not(.dark) .btn-tactile-dark:hover {
+  background: linear-gradient(180deg, #272A30 0%, #16181C 100%);
+  transform: translateY(-0.5px);
+}
+html:not(.dark) .btn-tactile-emerald {
+  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 1px 2px rgba(5, 150, 105, 0.22),
+    0 8px 20px -6px rgba(5, 150, 105, 0.36);
+}
+html:not(.dark) .btn-tactile-emerald:hover {
+  background: linear-gradient(180deg, #059669 0%, #047857 100%);
+  transform: translateY(-0.5px);
+}
+html:not(.dark) .btn-tactile-light {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), inset 0 -1px 0 rgba(15, 23, 42, 0.03);
+}
+html:not(.dark) .btn-tactile-light:hover {
+  background: #FAFAFB;
+  border-color: rgba(15, 23, 42, 0.2);
+}
+
+/* Beam pipeline connector */
+.beam-line {
+  position: relative;
+  overflow: hidden;
+}
+.beam-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  left: -45%;
+  background: linear-gradient(90deg, transparent, #10B981, transparent);
+  animation: beamSlide 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes beamSlide {
+  0% { left: -45%; }
+  100% { left: 105%; }
+}
+
+.fade-up {
+  animation: fadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Clean Details / Accordion Disclosure */
+details.solvik-accordion > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.solvik-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+details.solvik-accordion[open] .accordion-chevron {
+  transform: rotate(180deg);
+}
+.accordion-chevron {
+  transition: transform 0.2s ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="darkreader-lock" />
+  <title>Système 01 — Assistant IA WhatsApp &amp; Instagram 24/7 — Solvik</title>
+  <meta name="description" content="Testez la démo interactive de l'Assistant IA WhatsApp & Instagram 24/7 (FR/TR/EN) : Essentiel 790 $ ou Complet RAG + Google Calendar 1 490 $." />
+  <link rel="canonical" href="https://solvik.studio/assistant.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://solvik.studio/assistant.html" />
+  <meta property="og:title" content="Système 01 — Assistant IA WhatsApp & Instagram 24/7 — Solvik" />
+  <meta property="og:description" content="Réponses 24/7 en FR/TR/EN, anti-doublon et prise de RDV Google Calendar. Dès 790 $, sans abonnement Solvik." />
+  <meta property="og:image" content="https://solvik.studio/images/og-solvik.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-weight='700' font-size='36'%3ES%3C/text%3E%3C/svg%3E" />
+  <script>
+    try {
+      if (localStorage.getItem('solvik_theme') === 'light') {
+        document.documentElement.classList.remove('dark');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          },
+          colors: {
+            carbon: '#09090B',
+            surface: '#111114',
+            elevated: '#18181B'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/solvik.css" />
+</head>
+<body data-page="assistant" class="bg-[#F7F7F9] text-zinc-900 dark:bg-carbon dark:text-zinc-100 antialiased selection:bg-emerald-500 selection:text-zinc-950 transition-colors duration-200">
+
+  <!-- Shared Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-carbon/85 border-b border-slate-900/[0.07] dark:border-white/[0.07]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <a href="/" class="flex items-center gap-2 shrink-0 group">
+        <span class="w-8 h-8 rounded-lg bg-zinc-950 dark:bg-white flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M16.5 6.5C15.4 5.4 13.7 4.75 11.75 4.75C8.5 4.75 6.5 6.4 6.5 8.6C6.5 10.95 8.55 11.8 11.95 12.45C15.55 13.15 17.5 14.05 17.5 16.55C17.5 18.95 15.25 20.5 11.85 20.5C9.5 20.5 7.4 19.7 6.1 18.25" class="stroke-white dark:stroke-zinc-950" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="font-display font-bold tracking-tight text-base sm:text-lg text-zinc-950 dark:text-white">Solvik</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium text-zinc-600 dark:text-zinc-400">
+        <a href="/" class="hover:text-zinc-950 dark:hover:text-white transition-colors" data-i18n="nav_home">Accueil</a>
+        <a href="index.html#systemes" class="text-zinc-950 dark:text-white font-semibold" data-i18n="nav_systems">Systèmes</a>
+        <a href="packs.html" class="hover:text-zinc-950 dark:hover:text-white transition-colors" data-i18n="nav_packs">Packs</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="inline-flex items-center rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-surface p-0.5 text-[11px] font-mono font-medium">
+          <button type="button" data-lang="fr" class="lang-btn px-1.5 sm:px-2 py-1 rounded-md transition-colors">FR</button>
+          <button type="button" data-lang="tr" class="lang-btn px-1.5 sm:px-2 py-1 rounded-md transition-colors">TR</button>
+          <button type="button" data-lang="en" class="lang-btn px-1.5 sm:px-2 py-1 rounded-md transition-colors">EN</button>
+        </div>
+
+        <button type="button" id="theme-toggle" aria-label="Changer de thème" class="w-8 h-8 rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-surface flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-elevated transition-colors shadow-sm dark:shadow-none shrink-0">
+          <span id="theme-icon" class="text-xs">☀</span>
+        </button>
+
+        <a data-wa-link href="https://wa.me/905340774648" target="_blank" rel="noopener noreferrer" class="btn-tactile-emerald inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold transition-all shrink-0">
+          <span>WhatsApp</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Sub-Nav -->
+    <nav class="md:hidden border-t border-slate-900/[0.06] dark:border-white/[0.06] bg-white/70 dark:bg-carbon/70">
+      <div class="max-w-5xl mx-auto px-4 h-10 flex items-center justify-around text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <a href="/" class="hover:text-zinc-950 dark:hover:text-white transition-colors" data-i18n="nav_home">Accueil</a>
+        <a href="index.html#systemes" class="text-zinc-950 dark:text-white font-semibold" data-i18n="nav_systems">Systèmes</a>
+        <a href="packs.html" class="text-emerald-700 dark:text-emerald-400 font-semibold" data-i18n="nav_packs_badge">Packs (−150 $)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative overflow-x-clip">
+    <!-- Compact Hero + System Switcher -->
+    <section class="relative spotlight border-b border-zinc-200/80 dark:border-white/[0.07]">
+      <div class="pointer-events-none absolute inset-0 dot-matrix"></div>
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-10 sm:pt-12 sm:pb-12">
+        <div class="flex flex-wrap items-center gap-2 mb-6 text-xs font-mono">
+          <a href="assistant.html" class="px-2.5 py-1 rounded-lg border border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold" data-i18n="sys_tab_01">01 · Assistant IA</a>
+          <a href="catalogue.html" class="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-surface text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors" data-i18n="sys_tab_02">02 · Catalogue</a>
+          <a href="backoffice.html" class="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-surface text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors" data-i18n="sys_tab_03">03 · Back-Office</a>
+          <a href="packs.html" class="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-surface text-zinc-600 dark:text-zinc-400 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors" data-i18n="sys_tab_packs">Packs (−150 $)</a>
+        </div>
+
+        <p class="text-[11px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold" data-i18n="s1_kicker">Système 01 · Cliniques · Export · Services</p>
+        <h1 class="mt-2 font-display text-2xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white leading-tight" data-i18n="s1_title">
+          Assistant IA WhatsApp &amp; Instagram 24/7
+        </h1>
+        <p class="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed" data-i18n="s1_lead">
+          Réponses instantanées en FR/TR/EN, qualification anti-doublon et prise de rendez-vous connectée à votre agenda — installé sur vos propres comptes.
+        </p>
+      </div>
+    </section>
+
+    <!-- Featured Interactive Demo + 2 Pricing Packs -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+      <!-- Interactive Demo Stage (Full Width Spotlight) -->
+      <div class="glass-card rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-surface overflow-hidden">
+        <!-- Window Header + Mode Tabs -->
+        <div class="px-4 py-3 border-b border-zinc-200/80 dark:border-white/[0.07] bg-zinc-50 dark:bg-white/[0.02] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-500">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400/75 dark:bg-zinc-700"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400/75 dark:bg-zinc-700"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/75 dark:bg-zinc-700"></span>
+            <span id="s1-win-title" class="ml-2 text-zinc-700 dark:text-zinc-400">solvik-assistant.live</span>
+          </div>
+          <div class="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon p-0.5 text-[10px]">
+            <button type="button" data-pack="bridge" class="mode-tab px-2.5 py-1 rounded-md font-medium text-zinc-500 dark:text-zinc-400" data-i18n="tab_bridge">Essentiel · FR → TR</button>
+            <button type="button" data-pack="omni" class="mode-tab px-2.5 py-1 rounded-md font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950" data-i18n="tab_omni">Complet · RAG + RDV</button>
+          </div>
+        </div>
+
+        <!-- MODE 1: Bridge FR -> TR -->
+        <div id="stage-bridge" class="hidden p-4 sm:p-5 space-y-3.5 bg-zinc-50/60 dark:bg-transparent">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
+              <span id="pipe-1" class="pipe-node px-2 py-0.5 rounded border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon text-zinc-700 dark:text-zinc-300 transition-all">1. Webhook</span>
+              <span class="text-zinc-300 dark:text-zinc-700">→</span>
+              <span id="pipe-2" data-i18n="pipe_dedup" class="pipe-node px-2 py-0.5 rounded border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon text-zinc-700 dark:text-zinc-300 transition-all">2. Anti-doublon</span>
+              <span class="text-zinc-300 dark:text-zinc-700">→</span>
+              <span id="pipe-3" class="pipe-node px-2 py-0.5 rounded border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon text-zinc-700 dark:text-zinc-300 transition-all">3. Gemini</span>
+              <span class="text-zinc-300 dark:text-zinc-700">→</span>
+              <span id="pipe-4" class="pipe-node px-2 py-0.5 rounded border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon text-zinc-700 dark:text-zinc-300 transition-all">4. Telegram TR</span>
+            </div>
+            <span id="bridge-latency" data-i18n="bridge_ready" class="text-[10px] font-mono text-emerald-700 dark:text-emerald-400">Prêt · Aperçu simulé</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-bridge-sc="grossiste" class="bridge-sc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-emerald-600/40 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 transition-colors">
+              📦 50 pièces livrées à Lyon
+            </button>
+            <button type="button" data-bridge-sc="clinique" class="bridge-sc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-white/25 transition-colors">
+              🏥 Greffe février + hôtel
+            </button>
+            <button type="button" data-bridge-sc="doublon" class="bridge-sc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon text-zinc-700 dark:text-zinc-300 hover:border-amber-500/50 transition-colors">
+              🛡 Tester un doublon
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- WhatsApp Client Pane -->
+            <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3.5 flex flex-col justify-between min-h-[235px] shadow-sm dark:shadow-none min-w-0">
+              <div>
+                <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-zinc-100 dark:border-white/[0.06]">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span id="bridge-avatar" class="w-6 h-6 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-transparent flex items-center justify-center text-[10px] font-semibold text-zinc-700 dark:text-zinc-300 shrink-0">NS</span>
+                    <div class="min-w-0">
+                      <p id="bridge-client-name" class="text-xs font-semibold text-zinc-950 dark:text-white leading-none truncate">Nadia Slimani</p>
+                      <p id="bridge-client-meta" class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">WhatsApp · +33 6 74…</p>
+                    </div>
+                  </div>
+                  <span id="sim-wa-status" data-i18n="status_ready" class="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 shrink-0">Prêt</span>
+                </div>
+
+                <div id="bridge-user-msg" class="rounded-xl rounded-tl-sm bg-zinc-100 dark:bg-elevated p-2.5 text-xs text-zinc-800 dark:text-zinc-300 leading-relaxed">
+                  Bonjour, vous faites quel tarif pour 50 robes satinées livrées à Lyon sous 7 jours ?
+                </div>
+
+                <div id="sim-wa-reply" class="hidden mt-2.5 rounded-xl rounded-tr-sm bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/25 p-2.5 text-xs text-zinc-900 dark:text-emerald-100 leading-relaxed fade-up">
+                  <div class="flex items-center justify-between mb-1">
+                    <span id="bridge-reply-badge" class="text-[10px] font-mono font-semibold text-emerald-700 dark:text-emerald-400">Solvik AI · 1.8 s</span>
+                    <span class="text-[10px] text-emerald-600 dark:text-emerald-400">✓✓</span>
+                  </div>
+                  <p id="bridge-reply-text">Bonjour Nadia ! Pour 50 pièces, le tarif grossiste démarre à 32 € / pièce avec livraison express Lyon en 5 jours. Je transmets votre demande à notre équipe à Istanbul pour le devis exact.</p>
+                </div>
+              </div>
+
+              <div class="mt-3 pt-2.5 border-t border-zinc-100 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
+                <span data-i18n="sim_preview_tag">Aperçu simulé · 3 scénarios</span>
+                <button type="button" data-video-src="videos/demo_chatbot_rag.mp4" class="text-emerald-700 dark:text-emerald-400 hover:underline font-medium" data-i18n="real_n8n_btn">▶ Voir la démo vidéo (17 s)</button>
+              </div>
+            </div>
+
+            <!-- Telegram Team Alert Pane (TR) -->
+            <div class="rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3.5 min-h-[235px] shadow-sm dark:shadow-none min-w-0">
+              <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-zinc-100 dark:border-white/[0.06]">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-6 h-6 rounded-full bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-transparent text-sky-700 dark:text-sky-400 flex items-center justify-center text-[10px] font-bold shrink-0">TG</span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold text-zinc-950 dark:text-white leading-none truncate" data-i18n="tg_team">Équipe Istanbul</p>
+                    <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5 truncate" data-i18n="tg_sub">Alerte Telegram (TR)</p>
+                  </div>
+                </div>
+                <span id="sim-tg-status" data-i18n="status_wait" class="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 shrink-0">En attente</span>
+              </div>
+
+              <div id="sim-tg-empty" class="py-10 text-center text-xs text-zinc-500 font-mono">
+                Cliquez un scénario ci-dessus pour déclencher l’alerte TR…
+              </div>
+
+              <div id="sim-tg-dup" class="hidden rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 p-3 text-xs space-y-1.5 fade-up">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-amber-900 dark:text-amber-300" data-i18n="dup_title">🛡 Doublon bloqué</span>
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300" data-i18n="dup_badge">DOUBLON IGNORÉ</span>
+                </div>
+                <p class="text-[11px] text-amber-800 dark:text-amber-200/90 leading-relaxed" data-i18n="dup_desc">
+                  Message déjà traité il y a 12 s. Aucun double envoi au client, aucune alerte inutile sur Telegram.
+                </p>
+              </div>
+
+              <div id="sim-tg-card" class="hidden rounded-xl bg-zinc-50 dark:bg-elevated border border-zinc-200/90 dark:border-white/[0.08] p-3 text-xs space-y-2 fade-up">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-zinc-950 dark:text-white">🚨 Yeni Lead (FR → TR)</span>
+                  <span id="tg-tag" class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-400">KALİFİYE</span>
+                </div>
+                <div class="text-zinc-700 dark:text-zinc-300 space-y-1 text-[11px]">
+                  <p><span class="text-zinc-500 dark:text-zinc-400">Müşteri:</span> <span id="tg-name">Nadia Slimani</span></p>
+                  <p><span class="text-zinc-500 dark:text-zinc-400">Niyet:</span> <span id="tg-intent" class="font-mono text-zinc-900 dark:text-zinc-200">wholesale_quote</span></p>
+                  <p class="pt-1 border-t border-zinc-200 dark:border-white/[0.06] leading-relaxed">
+                    <span class="text-zinc-500 dark:text-zinc-400">Özet (TR):</span> <span id="tg-summary">Lyon’a 7 gün içinde teslim edilmek üzere 50 adet saten elbise toptan fiyatı istiyor.</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE 2: Omnicanal RAG + Live Calendar & Sheets -->
+        <div id="stage-omni" class="p-4 sm:p-5 space-y-3.5 bg-zinc-50/60 dark:bg-transparent">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <div class="inline-flex items-center gap-0.5 rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon p-0.5 text-[10px] font-mono">
+                <button type="button" data-channel="ig" class="chan-btn px-2 py-0.5 rounded font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">Instagram DM</button>
+                <button type="button" data-channel="wa" class="chan-btn px-2 py-0.5 rounded font-medium text-zinc-500 dark:text-zinc-400">WhatsApp</button>
+              </div>
+              <div class="inline-flex items-center gap-0.5 rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon p-0.5 text-[10px] font-mono">
+                <button type="button" data-sector="clinique" data-i18n="sec_clinic" class="sector-btn px-2 py-0.5 rounded font-semibold bg-emerald-600 text-white dark:bg-emerald-500 dark:text-zinc-950">Clinique</button>
+                <button type="button" data-sector="boutique" data-i18n="sec_wholesale" class="sector-btn px-2 py-0.5 rounded font-medium text-zinc-500 dark:text-zinc-400">Grossiste</button>
+                <button type="button" data-sector="agence" data-i18n="sec_agency" class="sector-btn px-2 py-0.5 rounded font-medium text-zinc-500 dark:text-zinc-400">Cabinet</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" data-video-src="videos/demo_chatbot_rag.mp4" class="text-[10px] font-mono font-medium text-emerald-700 dark:text-emerald-400 hover:underline" data-i18n="real_n8n_btn">▶ Voir la démo vidéo (17 s)</button>
+              <button type="button" id="omni-reset-btn" data-i18n="btn_reset" class="text-[10px] font-mono text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">
+                ↺ Réinitialiser
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+            <!-- Client Chat -->
+            <div class="md:col-span-5 rounded-xl border border-zinc-200/90 dark:border-white/[0.07] bg-white dark:bg-carbon p-3.5 flex flex-col justify-between min-h-[330px] shadow-sm dark:shadow-none min-w-0">
+              <div>
+                <div class="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 pb-2 mb-2.5 border-b border-zinc-100 dark:border-white/[0.06]">
+                  <span id="bot-chan-label" class="font-semibold text-zinc-900 dark:text-white truncate">Instagram DM · @sarah.studio</span>
+                  <span class="font-mono text-[10px] text-emerald-700 dark:text-emerald-400 shrink-0 ml-2">IA 24/7</span>
+                </div>
+                <div id="omni-chat-log" class="space-y-2.5 max-h-[215px] overflow-y-auto pr-1 text-xs"></div>
+              </div>
+
+              <div class="mt-3 pt-2.5 border-t border-zinc-100 dark:border-white/[0.06] space-y-2">
+                <div id="omni-chips" class="flex flex-wrap gap-1.5"></div>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400" data-i18n="omni_sim_hint">
+                  Aperçu simulé : cliquez sur un sujet ci-dessus ou directement sur un créneau.
+                </p>
+              </div>
+            </div>
+
+            <!-- Live Google Calendar + Google Sheets Proof Panels -->
+            <div class="md:col-span-7 flex flex-col gap-3 text-[11px] min-w-0">
+              <!-- Mini Google Calendar -->
+              <div id="mini-gcal-card" class="rounded-xl border border-zinc-200/90 dark:border-white/[0.08] bg-white dark:bg-carbon overflow-hidden shadow-sm dark:shadow-none transition-all duration-300">
+                <div class="flex items-center justify-between px-3 py-2 border-b border-zinc-100 dark:border-white/[0.06] bg-zinc-50/80 dark:bg-white/[0.02]">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-4 h-4 rounded bg-blue-600 text-white text-[9px] font-bold flex items-center justify-center shrink-0">24</span>
+                    <span class="font-semibold text-zinc-900 dark:text-white truncate">Google Calendar</span>
+                    <span id="omni-cal-month" class="font-mono text-[10px] text-zinc-500 dark:text-zinc-400 shrink-0">Déc. 2026</span>
+                  </div>
+                  <span id="bot-cal-badge" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-300 shrink-0">2 créneaux</span>
+                </div>
+                <div class="p-2.5">
+                  <div class="grid grid-cols-4 gap-1.5 text-[10px]">
+                    <div></div>
+                    <div id="cal-day-0" class="text-center font-mono text-zinc-400 dark:text-zinc-500 pb-0.5">Mer 23</div>
+                    <div id="cal-day-1" class="text-center font-mono font-semibold text-blue-600 dark:text-blue-400 pb-0.5">Jeu 24</div>
+                    <div id="cal-day-2" class="text-center font-mono text-zinc-500 dark:text-zinc-400 pb-0.5">Ven 25</div>
+
+                    <div class="font-mono text-[9px] text-zinc-400 dark:text-zinc-500 flex items-center">10:30</div>
+                    <div class="rounded-md bg-zinc-100/90 dark:bg-white/[0.04] border border-zinc-200/70 dark:border-white/[0.05] px-1.5 py-1 text-[9px] text-zinc-500 dark:text-zinc-400 truncate">
+                      <span id="cal-busy-0">Dr. Kaya</span>
+                    </div>
+                    <div class="rounded-md bg-zinc-100/90 dark:bg-white/[0.04] border border-zinc-200/70 dark:border-white/[0.05] px-1.5 py-1 text-[9px] text-zinc-500 dark:text-zinc-400 truncate">
+                      <span id="cal-busy-1">Bilan VIP</span>
+                    </div>
+                    <button type="button" data-slot-idx="1" class="cal-slot-btn rounded-md border border-dashed border-emerald-500/60 bg-emerald-50/70 dark:bg-emerald-500/10 px-1.5 py-1 text-left transition-all hover:border-emerald-500 hover:bg-emerald-100/80 dark:hover:bg-emerald-500/20">
+                      <span class="slot-label block text-[9px] font-semibold text-emerald-700 dark:text-emerald-300 truncate">+ Libre</span>
+                    </button>
+
+                    <div class="font-mono text-[9px] text-zinc-400 dark:text-zinc-500 flex items-center">15:00</div>
+                    <div class="rounded-md bg-zinc-100/90 dark:bg-white/[0.04] border border-zinc-200/70 dark:border-white/[0.05] px-1.5 py-1 text-[9px] text-zinc-500 dark:text-zinc-400 truncate">
+                      <span id="cal-busy-2">Suivi J+7</span>
+                    </div>
+                    <button type="button" data-slot-idx="0" class="cal-slot-btn rounded-md border border-dashed border-emerald-500/60 bg-emerald-50/70 dark:bg-emerald-500/10 px-1.5 py-1 text-left transition-all hover:border-emerald-500 hover:bg-emerald-100/80 dark:hover:bg-emerald-500/20">
+                      <span class="slot-label block text-[9px] font-semibold text-emerald-700 dark:text-emerald-300 truncate">+ Libre</span>
+                    </button>
+                    <div class="rounded-md bg-zinc-100/90 dark:bg-white/[0.04] border border-zinc-200/70 dark:border-white/[0.05] px-1.5 py-1 text-[9px] text-zinc-500 dark:text-zinc-400 truncate">
+                      <span id="cal-busy-3">Contrôle</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mini Google Sheets -->
+              <div id="mini-gsheet-card" class="rounded-xl border border-zinc-200/90 dark:border-white/[0.08] bg-white dark:bg-carbon overflow-hidden shadow-sm dark:shadow-none flex flex-col justify-between transition-all duration-300">
+                <div class="flex items-center justify-between px-3 py-2 border-b border-zinc-100 dark:border-white/[0.06] bg-zinc-50/80 dark:bg-white/[0.02]">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-4 h-4 rounded bg-emerald-600 text-white flex items-center justify-center shrink-0" aria-hidden="true">
+                      <svg class="w-2.5 h-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="1.5" width="9" height="9" rx="1"/><line x1="1.5" y1="4.8" x2="10.5" y2="4.8"/><line x1="5" y1="4.8" x2="5" y2="10.5"/></svg>
+                    </span>
+                    <span id="bot-rag-state" class="font-semibold text-zinc-900 dark:text-white truncate">FAQ_Clinique_Tarifs_2026.sheet</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0 ml-2">
+                    <span id="bot-rag-badge" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-300">Prêt</span>
+                    <span id="bot-crm-count" class="text-[9px] font-mono font-semibold text-emerald-700 dark:text-emerald-400">12 leads</span>
+                  </div>
+                </div>
+
+                <div id="sheet-view-faq" class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse text-[10px]">
+                    <thead>
+                      <tr class="bg-zinc-50 dark:bg-white/[0.03] text-zinc-500 dark:text-zinc-400 font-mono text-[9px] border-b border-zinc-200/80 dark:border-white/[0.06]">
+                        <th id="faq-col-0" class="py-1 px-2 font-medium border-r border-zinc-200/70 dark:border-white/[0.06]">Service</th>
+                        <th id="faq-col-1" class="py-1 px-2 font-medium border-r border-zinc-200/70 dark:border-white/[0.06]">Tarif</th>
+                        <th id="faq-col-2" class="py-1 px-2 font-medium">Détail</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sheet-faq-body" class="divide-y divide-zinc-100 dark:divide-white/[0.05] text-zinc-700 dark:text-zinc-300"></tbody>
+                  </table>
+                </div>
+
+                <div id="sheet-view-crm" class="hidden overflow-x-auto">
+                  <table class="w-full text-left border-collapse text-[10px]">
+                    <thead>
+                      <tr class="bg-zinc-50 dark:bg-white/[0.03] text-zinc-500 dark:text-zinc-400 font-mono text-[9px] border-b border-zinc-200/80 dark:border-white/[0.06]">
+                        <th id="crm-col-0" class="py-1 px-2 font-medium border-r border-zinc-200/70 dark:border-white/[0.06]">Heure</th>
+                        <th id="crm-col-1" class="py-1 px-2 font-medium border-r border-zinc-200/70 dark:border-white/[0.06]">Client</th>
+                        <th id="crm-col-2" class="py-1 px-2 font-medium border-r border-zinc-200/70 dark:border-white/[0.06]">Créneau</th>
+                        <th id="crm-col-3" class="py-1 px-2 font-medium">Statut</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sheet-crm-body" class="divide-y divide-zinc-100 dark:divide-white/[0.05] text-zinc-700 dark:text-zinc-300"></tbody>
+                  </table>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 border-t border-zinc-200/80 dark:border-white/[0.06] bg-zinc-50/90 dark:bg-white/[0.02]">
+                  <div class="flex items-center gap-1 font-mono text-[9px]">
+                    <button type="button" id="sheet-tab-faq" class="px-2 py-0.5 rounded font-semibold bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition-colors">FAQ_Tarifs</button>
+                    <button type="button" id="sheet-tab-crm" class="px-2 py-0.5 rounded font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white border border-transparent transition-colors">CRM_Leads</button>
+                  </div>
+                  <span id="bot-fup-state" class="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 truncate">En attente de réservation…</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Priced Options (Synced with Demo Mode) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button type="button" data-pack="bridge" class="pack-card text-left rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-surface p-5 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300" data-i18n="p1_name">Essentiel</span>
+            <span class="font-display font-bold text-xl text-zinc-950 dark:text-white tabular-nums">790 $</span>
+          </div>
+          <p class="mt-1.5 text-sm font-semibold text-zinc-900 dark:text-white" data-i18n="p1_sub">Pont WhatsApp FR ↔ TR</p>
+          <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="p1_desc">Réponse 24/7, anti-doublon et fiche résumée en turc sur Telegram.</p>
+          <p class="mt-3 text-[11px] font-mono text-zinc-500 dark:text-zinc-400" data-i18n="pack_once">Forfait unique · 5–7 j</p>
+        </button>
+
+        <button type="button" data-pack="omni" class="pack-card text-left rounded-2xl border-2 border-emerald-600 dark:border-emerald-500 bg-emerald-50/50 dark:bg-emerald-500/10 p-5 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400" data-i18n="p2_name">Complet · RAG + RDV</span>
+            <span class="font-display font-bold text-xl text-zinc-950 dark:text-white tabular-nums">1 490 $</span>
+          </div>
+          <p class="mt-1.5 text-sm font-semibold text-zinc-900 dark:text-white" data-i18n="p2_sub">WhatsApp + Instagram + Agenda</p>
+          <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="p2_desc">Base FAQ sur Google Sheets, réservation Google Calendar et relance J-1.</p>
+          <p class="mt-3 text-[11px] font-mono text-zinc-500 dark:text-zinc-400" data-i18n="pack_once">Forfait unique · 5–7 j</p>
+        </button>
+      </div>
+
+      <!-- Collapsed-by-default Details & Conditions Accordion -->
+      <details class="solvik-accordion rounded-2xl border border-zinc-200/90 dark:border-white/10 bg-white dark:bg-surface overflow-hidden">
+        <summary class="flex items-center justify-between gap-4 px-5 py-4 select-none hover:bg-zinc-50/80 dark:hover:bg-white/[0.02] transition-colors">
+          <div>
+            <p class="font-display font-semibold text-sm text-zinc-950 dark:text-white" data-i18n="accordion_title">Détails &amp; conditions</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5" data-i18n="accordion_sub">Frais directs, autonomie, maintenance optionnelle et garanties</p>
+          </div>
+          <span class="accordion-chevron text-zinc-500 dark:text-zinc-400 text-xs font-mono shrink-0" aria-hidden="true">▾</span>
+        </summary>
+        <div class="px-5 pb-5 pt-1 border-t border-zinc-100 dark:border-white/[0.06] grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+          <div class="pt-3 space-y-1">
+            <p class="font-semibold text-zinc-900 dark:text-white" data-i18n="s1_acc_1_t">Coûts directs &amp; API (0 $ / mois Solvik obligatoire)</p>
+            <p class="text-zinc-600 dark:text-zinc-400" data-i18n="s1_acc_1_d">Hébergement dédié à prix coûtant (~10 à 30 $/mois selon volume) + API officielle Meta : 1 000 réponses/mois gratuites, puis 0,0009 $/réponse. Maintenance clinique optionnelle sans engagement : 149 $ / mois.</p>
+          </div>
+          <div class="pt-3 space-y-1">
+            <p class="font-semibold text-zinc-900 dark:text-white" data-i18n="s1_acc_2_t">Autonomie &amp; garde-fous</p>
+            <p class="text-zinc-600 dark:text-zinc-400" data-i18n="s1_acc_2_d">Vos tarifs, horaires et réponses se modifient en 1 minute depuis un simple Google Sheet. L’assistant reste strictement verrouillé sur vos données et passe la main à votre équipe dès qu’une question demande une validation humaine.</p>
+          </div>
+          <div class="pt-3 space-y-1">
+            <p class="font-semibold text-zinc-900 dark:text-white" data-i18n="s1_acc_3_t">Numéro WhatsApp &amp; déploiement</p>
+            <p class="text-zinc-600 dark:text-zinc-400" data-i18n="s1_acc_3_d">Connexion via l’API officielle Meta (boîte dédiée pour votre équipe, ou numéro dédié si vous souhaitez garder votre app mobile actuelle intacte). Paiement 50 % / 50 %, test gratuit, remboursement complet si non satisfait et 30 jours de garantie corrective.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Final Contact CTA -->
+    <section id="contact" class="max-w-5xl mx-auto px-4 sm:px-6 pb-14 sm:pb-20">
+      <div class="glass-card rounded-3xl border border-zinc-800 dark:border-white/10 bg-[#111215] dark:bg-surface text-white p-7 sm:p-11 flex flex-col md:flex-row md:items-center md:justify-between gap-7 relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/20 dark:bg-emerald-500/15 blur-3xl"></div>
+        <div class="relative max-w-xl">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <div class="relative shrink-0">
+              <img src="images/founder.jpg" alt="Abdoul Karim Faskoye — Fondateur de Solvik" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-white/15 shadow-sm" />
+              <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-[#111215]"></span>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-white leading-tight">Abdoul Karim Faskoye</p>
+              <p class="text-[11px] font-mono text-emerald-400 mt-0.5" data-i18n="cta_kicker">Aperçu gratuit livré sous 24 h · Sans engagement</p>
+            </div>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white" data-i18n="cta_title">
+            Recevez un aperçu gratuit sur votre vrai fichier sous 24 h.
+          </h2>
+          <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed" data-i18n="cta_sub">
+            Envoyez 1 page de catalogue PDF, 1 facture exemple ou 3 questions clients : vous recevez un aperçu fonctionnel et un devis fixe sous 24 h.
+          </p>
+        </div>
+
+        <div class="relative flex flex-wrap items-center gap-3 shrink-0">
+          <a data-wa-link href="https://wa.me/905340774648" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 px-5 py-3 text-sm font-semibold transition-all shadow-lg shadow-emerald-500/20">
+            <span data-i18n="cta_wa_btn">Envoyer mon exemple sur WhatsApp</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="mailto:contact@solvik.studio" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white px-4 py-3 text-sm font-medium transition-colors">
+            <span>contact@solvik.studio</span>
+            <span class="text-xs font-mono text-zinc-400" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="border-t border-slate-900/[0.07] dark:border-white/[0.07] bg-white dark:bg-transparent">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-3 text-xs text-zinc-500 dark:text-zinc-400">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <span class="font-display font-bold text-zinc-950 dark:text-white">Solvik</span>
+          <span>·</span>
+          <span data-i18n="footer_credit">Studio indépendant fondé par Abdoul Karim Faskoye · Basé en Turquie (clients Europe &amp; Turquie)</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 sm:gap-5 text-xs shrink-0">
+          <button type="button" id="open-legal-btn" class="hover:text-zinc-950 dark:hover:text-white transition-colors underline underline-offset-4 decoration-zinc-300 dark:decoration-zinc-700" data-i18n="footer_legal_btn">Mentions légales &amp; Confidentialité</button>
+          <a href="https://github.com/fass067" target="_blank" rel="noopener noreferrer" class="font-mono hover:text-zinc-950 dark:hover:text-white transition-colors">GitHub ↗</a>
+          <a href="https://solvik.studio/catalogue_whatsapp.html" target="_blank" rel="noopener noreferrer" class="font-mono hover:text-zinc-950 dark:hover:text-white transition-colors" data-i18n="footer_demo">Démo live ↗</a>
+        </div>
+      </div>
+      <div class="pt-3 border-t border-zinc-100 dark:border-white/[0.05] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-500">
+        <p data-i18n="footer_legal">Cadrage écrit validé avant tout acompte · Règlement USD / EUR / TRY (virement IBAN / Wise)</p>
+        <p class="font-mono">WhatsApp +90 534 077 46 48 · <a href="mailto:contact@solvik.studio" class="hover:text-zinc-900 dark:hover:text-zinc-300">contact@solvik.studio</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal Modal -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="relative w-full max-w-lg rounded-2xl border border-zinc-200 dark:border-white/15 bg-white dark:bg-zinc-950 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-zinc-200 dark:border-white/10">
+        <p id="legal-modal-title" class="font-display font-bold text-sm text-zinc-950 dark:text-white" data-i18n="legal_modal_title">Mentions légales &amp; Confidentialité (RGPD)</p>
+        <button type="button" id="close-legal-btn" class="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-white/15 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/10 transition-colors">
+          <span data-i18n="modal_video_close">Fermer</span>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        <div>
+          <p class="font-semibold text-zinc-900 dark:text-white mb-1" data-i18n="legal_ed_t">Éditeur</p>
+          <p data-i18n="legal_ed_d">Solvik — Studio indépendant d’automatisation dirigé par Abdoul Karim Faskoye, basé en Turquie (prestations à distance Europe &amp; Turquie). Contact : contact@solvik.studio · WhatsApp : +90 534 077 46 48.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-zinc-900 dark:text-white mb-1" data-i18n="legal_gdpr_t">Données personnelles &amp; fichiers de test (RGPD)</p>
+          <p data-i18n="legal_gdpr_d">Ce site ne dépose aucun cookie publicitaire ni traceur tiers. Les exemples de PDF, catalogues ou messages transmis volontairement par WhatsApp ou email servent uniquement à préparer votre aperçu gratuit sous 24 h et votre devis, ne sont jamais partagés ni réutilisés, et sont supprimés sur simple demande.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-zinc-900 dark:text-white mb-1" data-i18n="legal_own_t">Déploiement &amp; règlement</p>
+          <p data-i18n="legal_own_d">Tous les systèmes sont installés directement sur les comptes du client (Google Workspace, Meta, GitHub, serveur dédié UE). Aucun acompte n’est demandé avant validation d’un cadrage écrit. Règlement par virement bancaire USD / EUR / TRY (IBAN / Wise).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="relative w-full max-w-4xl rounded-2xl border border-white/15 bg-zinc-950 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10 bg-zinc-900/90">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <p id="video-modal-title" class="text-xs sm:text-sm font-mono text-zinc-200 truncate" data-i18n="modal_video_title">Démo réelle · WhatsApp + Google Calendar + CRM (17 s)</p>
+        </div>
+        <button type="button" id="close-video-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-zinc-200 px-2.5 py-1 text-xs font-medium transition-colors shrink-0">
+          <span data-i18n="modal_video_close">Fermer</span>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <div class="relative aspect-video bg-black">
+        <video id="demo-video-player" class="w-full h-full object-contain bg-black" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/solvik.js"></script>
+</body>
+</html>
