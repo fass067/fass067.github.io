@@ -1257,10 +1257,10 @@ Total estimé : 190 € (10 pcs)</div>
             <span data-i18n="cta_wa_btn">Envoyer mon exemple sur WhatsApp</span>
             <span aria-hidden="true">↗</span>
           </a>
-          <button type="button" id="copy-email-btn" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white px-4 py-3 text-sm font-medium transition-colors">
+          <a href="mailto:contact@solvik.studio" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white px-4 py-3 text-sm font-medium transition-colors">
             <span>contact@solvik.studio</span>
-            <span class="text-xs font-mono text-zinc-400" data-i18n="cta_copy">Copier</span>
-          </button>
+            <span class="text-xs font-mono text-zinc-400" aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>
@@ -3155,7 +3155,7 @@ Estimated total: €${total} (${totalPcs} ${meta.pcs})`
     });
 
     // Copy email with fallback
-    document.getElementById('copy-email-btn').addEventListener('click', () => {
+    document.getElementById('copy-email-btn')?.addEventListener('click', () => {
       const email = 'contact@solvik.studio';
       const done = () => showToast(I18N[currentLang].toast_email);
       if (navigator.clipboard && navigator.clipboard.writeText) {
