@@ -1,4 +1,4 @@
-/* Solvik Studio — Shared Stylesheet (Warm Editorial Light Default + Carbon Dark Mode) */
+/* Solvik Studio — Shared Stylesheet (7-Rule Editorial Discipline: Inter Only, Single Accent, Hairline Borders, Instant Tap Feedback) */
 html {
   color-scheme: light;
   overflow-x: clip;
@@ -15,82 +15,148 @@ html:not(.dark) body {
   background-color: #F9F9F7;
   color: #111827;
 }
-h1, h2, h3, .font-display {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+h1, h2, h3, .font-display, .font-mono {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+.font-mono, .tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Editorial Architectural Grid in Light Mode · Subtle Dot Matrix in Dark */
-.dot-matrix {
+/* Rule 6: Instant Tactile Tap / Click Feedback Across Every Interactive Element */
+a, button, summary {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+summary,
+a[class*="rounded-"],
+.btn-tactile-dark,
+.btn-tactile-emerald,
+.btn-tactile-light {
+  transition: transform 90ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 90ms ease;
+}
+button:active,
+summary:active,
+a[class*="rounded-"]:active {
+  transform: scale(0.975);
+  opacity: 0.92;
+}
+
+/* Subtle Architectural Grid (Monochrome, Zero Distracting Glow) */
+.dot-matrix,
+.hero-da-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 78% 68% at 50% 10%, #000 32%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 10%, #000 32%, transparent 95%);
 }
-.dark .dot-matrix {
-  background-image: radial-gradient(rgba(161, 161, 170, 0.16) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-/* Warm Editorial Light Aura (Subpages) */
-.spotlight {
-  background:
-    radial-gradient(58% 46% at 50% -8%, rgba(5, 150, 105, 0.075) 0%, rgba(5, 150, 105, 0.015) 48%, rgba(249, 249, 247, 0) 100%),
-    linear-gradient(180deg, #FFFFFF 0%, #F9F9F7 56%, #F9F9F7 100%);
-}
-.dark .spotlight {
-  background:
-    radial-gradient(55% 40% at 50% -5%, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0) 70%),
-    radial-gradient(35% 30% at 80% 10%, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 70%);
+.dark .dot-matrix,
+.dark .hero-da-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Pure White Editorial Card Elevation in Light · Carbon Depth in Dark */
-.glass-card {
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 24px -12px rgba(15, 23, 42, 0.07);
+/* Neutral Warm Editorial Surface (Rule 3: Accent reserved strictly for clickable elements) */
+.spotlight,
+.hero-da-spotlight {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9F9F7 68%, #F9F9F7 100%);
 }
-.dark .glass-card {
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
-    0 20px 50px -24px rgba(0, 0, 0, 0.72);
+.dark .spotlight,
+.dark .hero-da-spotlight {
+  background: linear-gradient(180deg, #101013 0%, #09090B 68%, #09090B 100%);
 }
 
-/* Tactile Buttons (Editorial Ink & Sober Forest Green in Light Mode) */
+/* Rule 5: Flat Editorial Surfaces with Crisp 1px Hairlines (No Heavy Shadows) */
+.glass-card,
+.panel-da {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+.dark .glass-card,
+.dark .panel-da {
+  box-shadow: none;
+}
+
+.panel-da {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+}
+.dark .panel-da {
+  background: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Clickable Service Card (Accent strictly on hover/click + 1px hairline border) */
+.service-card-da {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: transform 120ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms ease, background-color 150ms ease;
+}
+.service-card-da:hover {
+  transform: translateY(-1px);
+  border-color: #059669;
+}
+.service-card-da:active {
+  transform: scale(0.985);
+}
+
+.dark .service-card-da {
+  background: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: none;
+}
+.dark .service-card-da:hover {
+  border-color: #10B981;
+}
+
+/* Tactile Flat Buttons (Crisp Border, Zero Heavy Drop Shadows) */
 html:not(.dark) .btn-tactile-dark {
-  background: linear-gradient(180deg, #1F2937 0%, #111827 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 1px 2px rgba(15, 23, 42, 0.16),
-    0 8px 18px -8px rgba(15, 23, 42, 0.25);
+  background: #111827;
+  box-shadow: none;
 }
 html:not(.dark) .btn-tactile-dark:hover {
-  background: linear-gradient(180deg, #273244 0%, #161E2E 100%);
-  transform: translateY(-0.5px);
+  background: #1F2937;
 }
 html:not(.dark) .btn-tactile-emerald {
-  background: linear-gradient(180deg, #059669 0%, #047857 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 1px 2px rgba(4, 120, 87, 0.2),
-    0 8px 18px -8px rgba(4, 120, 87, 0.3);
+  background: #059669;
+  box-shadow: none;
 }
 html:not(.dark) .btn-tactile-emerald:hover {
-  background: linear-gradient(180deg, #047857 0%, #065F46 100%);
-  transform: translateY(-0.5px);
+  background: #047857;
 }
 html:not(.dark) .btn-tactile-light {
   background: #FFFFFF;
-  border-color: rgba(15, 23, 42, 0.12);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: none;
 }
 html:not(.dark) .btn-tactile-light:hover {
-  background: #FAF9F6;
-  border-color: rgba(15, 23, 42, 0.22);
+  background: #F4F4F0;
+  border-color: rgba(15, 23, 42, 0.24);
 }
 
-/* Beam pipeline connector */
+/* Uniform Preview Frame for Videos & Catalogue Mini-Visual */
+.mini-stage-da {
+  background: #F4F4F0;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+.dark .mini-stage-da {
+  background: #0B0B0E;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Modal Subtle Elevation Only */
+.modal-surface {
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.18);
+}
+.dark .modal-surface {
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.65);
+}
+
+/* Beam pipeline connector (Neutral Monochrome) */
 .beam-line {
   position: relative;
   overflow: hidden;
@@ -101,11 +167,11 @@ html:not(.dark) .btn-tactile-light:hover {
   inset: 0;
   width: 45%;
   left: -45%;
-  background: linear-gradient(90deg, transparent, #059669, transparent);
+  background: linear-gradient(90deg, transparent, rgba(17, 24, 39, 0.45), transparent);
   animation: beamSlide 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 .dark .beam-line::after {
-  background: linear-gradient(90deg, transparent, #10B981, transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
 }
 @keyframes beamSlide {
   0% { left: -45%; }
@@ -113,10 +179,10 @@ html:not(.dark) .btn-tactile-light:hover {
 }
 
 .fade-up {
-  animation: fadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -132,122 +198,10 @@ details.solvik-accordion[open] .accordion-chevron {
   transform: rotate(180deg);
 }
 .accordion-chevron {
-  transition: transform 0.2s ease;
+  transition: transform 0.18s ease;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* =========================================================================
-   Homepage Art Direction (Editorial Light Default + Carbon Dark Mode)
-   ========================================================================= */
-.hero-da-spotlight {
-  background:
-    radial-gradient(56% 50% at 50% -6%, rgba(5, 150, 105, 0.085) 0%, rgba(5, 150, 105, 0.02) 45%, rgba(249, 249, 247, 0) 78%),
-    linear-gradient(180deg, #FFFFFF 0%, #F9F9F7 64%, #F9F9F7 100%);
-}
-.dark .hero-da-spotlight {
-  background:
-    radial-gradient(56% 48% at 50% -8%, rgba(16, 185, 129, 0.17) 0%, rgba(16, 185, 129, 0.04) 44%, rgba(9, 9, 11, 0) 76%),
-    radial-gradient(38% 30% at 84% 6%, rgba(52, 211, 153, 0.05) 0%, rgba(9, 9, 11, 0) 70%);
-}
-
-.hero-da-grid {
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.038) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.038) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 78% 68% at 50% 10%, #000 32%, transparent 95%);
-  -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 10%, #000 32%, transparent 95%);
-}
-.dark .hero-da-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Pure White Editorial Service Cards in Light · Layered Carbon in Dark */
-.service-card-da {
-  position: relative;
-  background: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.035),
-    0 10px 26px -14px rgba(15, 23, 42, 0.075);
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
-}
-.service-card-da::before {
-  content: "";
-  position: absolute;
-  inset: 0 18px auto 18px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(5, 150, 105, 0.28), transparent);
-  opacity: 0.45;
-  pointer-events: none;
-  transition: opacity 0.22s ease;
-}
-.service-card-da:hover {
-  transform: translateY(-2px);
-  border-color: rgba(5, 150, 105, 0.38);
-  box-shadow:
-    0 3px 10px rgba(15, 23, 42, 0.05),
-    0 18px 34px -16px rgba(4, 120, 87, 0.14);
-}
-.service-card-da:hover::before {
-  opacity: 1;
-}
-
-.dark .service-card-da {
-  background: linear-gradient(180deg, rgba(28, 28, 33, 0.78) 0%, rgba(14, 14, 17, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.085);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 20px 46px -22px rgba(0, 0, 0, 0.85);
-}
-.dark .service-card-da::before {
-  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.45), rgba(255, 255, 255, 0.28), transparent);
-  opacity: 0.6;
-}
-.dark .service-card-da:hover {
-  border-color: rgba(16, 185, 129, 0.45);
-  box-shadow:
-    inset 0 1px 0 rgba(52, 211, 153, 0.26),
-    0 24px 54px -20px rgba(0, 0, 0, 0.92),
-    0 0 0 1px rgba(16, 185, 129, 0.14);
-}
-
-/* Secondary Panels */
-.panel-da {
-  background: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.03),
-    0 8px 22px -14px rgba(15, 23, 42, 0.065);
-}
-.dark .panel-da {
-  background: linear-gradient(180deg, rgba(24, 24, 28, 0.85) 0%, rgba(14, 14, 17, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 16px 38px -22px rgba(0, 0, 0, 0.8);
-}
-
-/* Uniform Preview Frame for Videos & Catalogue Mini-Visual */
-.mini-stage-da {
-  background: #F4F4F0;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-}
-.dark .mini-stage-da {
-  background:
-    radial-gradient(85% 70% at 50% 0%, rgba(16, 185, 129, 0.08) 0%, rgba(9, 9, 11, 0) 70%),
-    linear-gradient(180deg, rgba(11, 11, 14, 0.96) 0%, rgba(9, 9, 11, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.075);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
-/* Subtle CSS Micro-Animation for Catalogue Card (3 real color variants + active swatch ring) */
+/* Subtle CSS Micro-Animation for Catalogue Card (3 real color variants + neutral active ring) */
 @keyframes catPhotoCycle {
   0%, 28% { opacity: 1; }
   33.33%, 95% { opacity: 0; }
@@ -255,11 +209,11 @@ details.solvik-accordion[open] .accordion-chevron {
 }
 @keyframes catSwatchPulse {
   0%, 28% {
-    box-shadow: 0 0 0 2px #059669;
-    transform: scale(1.12);
+    box-shadow: 0 0 0 2px #111827;
+    transform: scale(1.1);
   }
   33.33%, 100% {
-    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0);
+    box-shadow: 0 0 0 0 rgba(17, 24, 39, 0);
     transform: scale(1);
   }
 }
@@ -268,11 +222,11 @@ details.solvik-accordion[open] .accordion-chevron {
 }
 @keyframes catSwatchPulseDark {
   0%, 28% {
-    box-shadow: 0 0 0 2px #10B981;
-    transform: scale(1.12);
+    box-shadow: 0 0 0 2px #F4F4F5;
+    transform: scale(1.1);
   }
   33.33%, 100% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 0 rgba(244, 244, 245, 0);
     transform: scale(1);
   }
 }
@@ -306,5 +260,5 @@ details.solvik-accordion[open] .accordion-chevron {
   .cat-photo-1 { opacity: 1; }
   .cat-photo-2,
   .cat-photo-3 { opacity: 0; }
-  .cat-swatch-1 { box-shadow: 0 0 0 2px #059669; }
+  .cat-swatch-1 { box-shadow: 0 0 0 2px #111827; }
 }

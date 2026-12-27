@@ -1,10 +1,16 @@
-/* Solvik Studio — Shared Multi-Page Runtime (FR / TR / EN + Dark / Light + Interactive Demos) */
+/* Solvik Studio — Shared Multi-Page Runtime (FR / TR / EN + Light Default / Dark + Interactive Demos) */
 (function () {
   'use strict';
 
   const STORAGE_LANG_KEY = 'solvik_lang';
   const STORAGE_THEME_KEY = 'solvik_theme';
   const WA_BASE = 'https://wa.me/905340774648';
+
+  // Unified SVG Icon Set (stroke-width="1.75", stroke-linecap="round", stroke-linejoin="round")
+  const ICONS = {
+    sun: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>',
+    moon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+  };
 
   const I18N = {
     fr: {
@@ -17,8 +23,8 @@
       sys_tab_02: '02 · Catalogue',
       sys_tab_03: '03 · Back-Office',
       sys_tab_packs: 'Packs (−150 $)',
-      back_home: '← Accueil',
-      btn_reset: '↺ Réinitialiser',
+      back_home: 'Accueil',
+      btn_reset: 'Réinitialiser',
       accordion_title: 'Détails & conditions',
       accordion_sub: 'Frais directs, autonomie, maintenance optionnelle et garanties',
 
@@ -29,7 +35,7 @@
       home_cta_systems: 'Découvrir nos systèmes',
       home_cta_wa: 'WhatsApp',
 
-      // Homepage Proof Strip (3 key proofs, no portrait)
+      // Homepage Proof Strip (3 key proofs)
       proof_1_val: '3–5 jours',
       proof_1_lbl: 'Mise en ligne',
       proof_2_val: '0 $/mois',
@@ -41,13 +47,13 @@
       mv1_fr_msg: 'Tarif 50 robes livrées à Lyon ?',
       mv1_tr_tag: 'Fiche TR',
       mv1_tr_msg: 'Lyon 50 adet · Kalifiye',
-      mv2_cta: 'WhatsApp ↗',
+      mv2_cta: 'WhatsApp',
       mv3_badge: 'OK',
 
       // Homepage Services Cards
       home_sys_kicker: '3 systèmes prêts à déployer',
       home_sys_title: 'Choisissez le système à tester.',
-      card_cta: 'En savoir plus & tester →',
+      card_cta: 'En savoir plus & tester',
       card1_num: 'Système 01',
       card1_price: 'Dès 790 $',
       card1_title: 'Assistant IA WhatsApp & Instagram 24/7',
@@ -65,7 +71,7 @@
       home_bundle_kicker: 'Offre Pack · −150 $ de remise immédiate',
       home_bundle_title: 'Combiner deux offres (−150 $)',
       home_bundle_desc: 'Associez deux systèmes sur mesure (ex. Catalogue + Back-Office ou Assistant + Factures) et bénéficiez de 150 $ de réduction directe sur le pack.',
-      home_bundle_cta: 'Voir les packs & la réduction →',
+      home_bundle_cta: 'Voir les packs & la réduction',
 
       // Homepage Method (3 short steps)
       method_kicker: 'Méthode',
@@ -87,7 +93,7 @@
       footer_credit: 'Studio indépendant fondé par Abdoul Karim Faskoye · Basé en Turquie (clients Europe & Turquie)',
       footer_legal: 'Cadrage écrit validé avant tout acompte · Règlement USD / EUR / TRY (virement IBAN / Wise)',
       footer_legal_btn: 'Mentions légales & Confidentialité',
-      footer_demo: 'Démo live ↗',
+      footer_demo: 'Démo live',
       legal_modal_title: 'Mentions légales & Confidentialité (RGPD)',
       legal_ed_t: 'Éditeur',
       legal_ed_d: 'Solvik — Studio indépendant d’automatisation dirigé par Abdoul Karim Faskoye, basé en Turquie (prestations à distance Europe & Turquie). Contact : contact@solvik.studio · WhatsApp : +90 534 077 46 48.',
@@ -118,11 +124,11 @@
       status_wait: 'En attente',
       tg_team: 'Équipe Istanbul',
       tg_sub: 'Alerte Telegram (TR)',
-      dup_title: '🛡 Doublon bloqué',
+      dup_title: 'Doublon bloqué',
       dup_badge: 'DOUBLON IGNORÉ',
       dup_desc: 'Message déjà traité il y a 12 s. Aucun double envoi au client, aucune alerte inutile sur Telegram.',
       sim_preview_tag: 'Aperçu simulé · 3 scénarios',
-      real_n8n_btn: '▶ Voir la démo vidéo (17 s)',
+      real_n8n_btn: 'Voir la démo vidéo (17 s)',
       sec_clinic: 'Clinique',
       sec_wholesale: 'Grossiste',
       sec_agency: 'Cabinet',
@@ -140,10 +146,10 @@
       s2_lead: 'Remplacez vos PDF lourds par un catalogue mobile ultra-rapide (FR / TR / EN) avec vraies photos par coloris et commande pré-remplie en 1 clic vers WhatsApp.',
       s2_tab_pdf: 'PDF classique (42 Mo)',
       s2_unit_price: '19 € / pc',
-      s2_phone_cta: 'Ouvrir la démo live ↗',
-      s2_pdf_warn: '⚠ Zoom obligatoire, chargement lent en 4G, références recopiées à la main.',
+      s2_phone_cta: 'Ouvrir la démo live',
+      s2_pdf_warn: 'Zoom obligatoire, chargement lent en 4G, références recopiées à la main.',
       s2_see_solvik: 'Voir la version Solvik',
-      s2_wa_gen: '● Message WhatsApp généré',
+      s2_wa_gen: 'Message WhatsApp généré',
       s2_wa_hint: 'Testez les pastilles couleur, la quantité ou la langue (FR / TR / EN) pour voir le message se mettre à jour.',
       s2_open_btn: 'Ouvrir la démo plein écran',
       s2_price_lbl: 'Forfait unique · Livré en 3–5 j',
@@ -161,7 +167,7 @@
       s3_lead: 'Déposez vos PDF dans Drive ou Gmail : Gemini extrait montants, TVA et échéances dans Google Sheets, bloque les doublons et isole les scans flous.',
       s3_price_lbl: 'Forfait unique · Livré en 5–7 j',
       s3_click_hint: 'Cliquez sur une facture pour tester',
-      real_s3_btn: '▶ Voir la vraie capture',
+      real_s3_btn: 'Voir la vraie capture',
       s3_drop_lbl: 'Déposer un PDF dans Inbox_Factures_PDF',
       s3_sim_tag: 'Aperçu simulé',
       s3_pdf_rev: '+2 400 € · Recette',
@@ -188,7 +194,7 @@
       packs_sub: 'Associez deux systèmes Solvik dans un même déploiement et bénéficiez de 150 $ de remise immédiate. Même livraison rapide, 100 % sur vos comptes.',
       packs_save_badge: '−150 $ inclus',
       packs_instead: 'au lieu de',
-      packs_wa_btn: 'Demander ce pack sur WhatsApp ↗',
+      packs_wa_btn: 'Demander ce pack sur WhatsApp',
       pk1_tag: 'Pack 01 · Export / Grossiste',
       pk1_title: 'Catalogue Mobile + Back-Office Factures',
       pk1_items: 'Catalogue PDF → Mini-App (650 $) + Back-Office Factures & Devis (890 $)',
@@ -232,8 +238,8 @@
       sys_tab_02: '02 · Katalog',
       sys_tab_03: '03 · Ön Muhasebe',
       sys_tab_packs: 'Paketler (−150 $)',
-      back_home: '← Ana Sayfa',
-      btn_reset: '↺ Sıfırla',
+      back_home: 'Ana Sayfa',
+      btn_reset: 'Sıfırla',
       accordion_title: 'Detaylar ve koşullar',
       accordion_sub: 'Doğrudan API maliyetleri, tam kontrol, isteğe bağlı bakım ve garanti',
 
@@ -244,7 +250,7 @@
       home_cta_systems: 'Sistemleri incele',
       home_cta_wa: 'WhatsApp',
 
-      // Homepage Proof Strip (3 key proofs, no portrait)
+      // Homepage Proof Strip (3 key proofs)
       proof_1_val: '3–5 gün',
       proof_1_lbl: 'Canlı kurulum',
       proof_2_val: '0 $/ay',
@@ -256,13 +262,13 @@
       mv1_fr_msg: 'Lyon’a 50 elbise fiyatı nedir?',
       mv1_tr_tag: 'TR Özet',
       mv1_tr_msg: 'Lyon 50 adet · Kalifiye',
-      mv2_cta: 'WhatsApp ↗',
+      mv2_cta: 'WhatsApp',
       mv3_badge: 'OK',
 
       // Homepage Services Cards
       home_sys_kicker: 'Kuruluma hazır 3 sistem',
       home_sys_title: 'Test etmek istediğiniz sistemi seçin.',
-      card_cta: 'Detaylar & canlı test →',
+      card_cta: 'Detaylar & canlı test',
       card1_num: 'Sistem 01',
       card1_price: '790 $’dan başlayan',
       card1_title: '7/24 WhatsApp & Instagram AI Asistanı',
@@ -280,7 +286,7 @@
       home_bundle_kicker: 'Paket Avantajı · Anında −150 $ indirim',
       home_bundle_title: 'İki sistemi birleştirin (−150 $)',
       home_bundle_desc: 'İşinize uygun iki sistemi birlikte kurdurun (örn. Mobil Katalog + Fatura Sistemi veya Asistan + Fatura) ve pakette 150 $ indirim kazanın.',
-      home_bundle_cta: 'Paketleri ve indirimi gör →',
+      home_bundle_cta: 'Paketleri ve indirimi gör',
 
       // Homepage Method
       method_kicker: 'Çalışma Şekli',
@@ -302,7 +308,7 @@
       footer_credit: 'Abdoul Karim Faskoye tarafından kurulan bağımsız stüdyo · Türkiye merkezli (Avrupa & Türkiye)',
       footer_legal: 'Ön ödeme öncesi yazılı kapsam onayı · USD / EUR / TRY ödeme (IBAN / Wise)',
       footer_legal_btn: 'Yasal Bilgiler & Gizlilik',
-      footer_demo: 'Canlı demo ↗',
+      footer_demo: 'Canlı demo',
       legal_modal_title: 'Yasal Bilgiler & Gizlilik (KVKK / GDPR)',
       legal_ed_t: 'Yayıncı',
       legal_ed_d: 'Solvik — Türkiye merkezli, Abdoul Karim Faskoye yönetiminde bağımsız otomasyon stüdyosu (Avrupa ve Türkiye uzaktan hizmet). İletişim: contact@solvik.studio · WhatsApp: +90 534 077 46 48.',
@@ -333,11 +339,11 @@
       status_wait: 'Bekliyor',
       tg_team: 'İstanbul Ekibi',
       tg_sub: 'Telegram Uyarısı (TR)',
-      dup_title: '🛡 Çift mesaj engellendi',
+      dup_title: 'Çift mesaj engellendi',
       dup_badge: 'ATLANDI',
       dup_desc: 'Mesaj 12 sn önce işlendi. Müşteriye çift yanıt gitmedi, Telegram’a gereksiz bildirim düşmedi.',
       sim_preview_tag: 'Simülasyon · 3 gerçek senaryo',
-      real_n8n_btn: '▶ Gerçek videoyu izle (17 sn)',
+      real_n8n_btn: 'Gerçek videoyu izle (17 sn)',
       sec_clinic: 'Klinik',
       sec_wholesale: 'Toptancı',
       sec_agency: 'Ofis',
@@ -355,10 +361,10 @@
       s2_lead: 'Ağır PDF’leri 3 dilli (FR / TR / EN) hızlı mobil kataloğa dönüştürün: gerçek renk fotoğrafları ve tek tıkla hazır WhatsApp siparişi.',
       s2_tab_pdf: 'Klasik PDF (42 MB)',
       s2_unit_price: '19 € / adet',
-      s2_phone_cta: 'Canlı demoyu aç ↗',
-      s2_pdf_warn: '⚠ Sürekli yakınlaştırma, 4G’de yavaş yükleme, elle yazılan kodlar.',
+      s2_phone_cta: 'Canlı demoyu aç',
+      s2_pdf_warn: 'Sürekli yakınlaştırma, 4G’de yavaş yükleme, elle yazılan kodlar.',
       s2_see_solvik: 'Solvik sürümünü gör',
-      s2_wa_gen: '● Oluşturulan WhatsApp mesajı',
+      s2_wa_gen: 'Oluşturulan WhatsApp mesajı',
       s2_wa_hint: 'Mesajın anlık güncellenmesini görmek için renkleri, seri adedini veya dili (FR / TR / EN) değiştirin.',
       s2_open_btn: 'Tam ekran canlı demoyu aç',
       s2_price_lbl: 'Tek seferlik · 3–5 günde teslim',
@@ -376,7 +382,7 @@
       s3_lead: 'PDF’leri Drive veya Gmail’e bırakın: Gemini tutar, KDV ve vadeyi Google Sheets’e işler, çift faturaları engeller ve bulanık taramaları ayırır.',
       s3_price_lbl: 'Tek seferlik · 5–7 günde teslim',
       s3_click_hint: 'Test etmek için bir faturaya tıklayın',
-      real_s3_btn: '▶ Gerçek kaydı izle',
+      real_s3_btn: 'Gerçek kaydı izle',
       s3_drop_lbl: 'Inbox_Factures_PDF klasörüne PDF bırakın',
       s3_sim_tag: 'Simülasyon',
       s3_pdf_rev: '+2 400 € · Gelir',
@@ -403,7 +409,7 @@
       packs_sub: 'İki Solvik sistemini tek kurulumda birleştirin ve anında 150 $ indirim kazanın. Aynı hızlı teslimat, %100 kendi hesaplarınızda.',
       packs_save_badge: '−150 $ indirimli',
       packs_instead: 'normalde',
-      packs_wa_btn: 'Bu paketi WhatsApp’tan iste ↗',
+      packs_wa_btn: 'Bu paketi WhatsApp’tan iste',
       pk1_tag: 'Paket 01 · İhracat / Toptancı',
       pk1_title: 'Mobil Katalog + Fatura Sistemi',
       pk1_items: 'Mobil Katalog (650 $) + Google Workspace Fatura Sistemi (890 $)',
@@ -447,8 +453,8 @@
       sys_tab_02: '02 · Catalogue',
       sys_tab_03: '03 · Back-Office',
       sys_tab_packs: 'Bundles (−$150)',
-      back_home: '← Home',
-      btn_reset: '↺ Reset',
+      back_home: 'Home',
+      btn_reset: 'Reset',
       accordion_title: 'Details & terms',
       accordion_sub: 'Direct API costs, ownership, optional maintenance & guarantees',
 
@@ -459,7 +465,7 @@
       home_cta_systems: 'Explore our systems',
       home_cta_wa: 'WhatsApp',
 
-      // Homepage Proof Strip (3 key proofs, no portrait)
+      // Homepage Proof Strip (3 key proofs)
       proof_1_val: '3–5 days',
       proof_1_lbl: 'Live delivery',
       proof_2_val: '$0/mo',
@@ -471,13 +477,13 @@
       mv1_fr_msg: 'Price for 50 dresses to Lyon?',
       mv1_tr_tag: 'TR Card',
       mv1_tr_msg: 'Lyon 50 pcs · Qualified',
-      mv2_cta: 'WhatsApp ↗',
+      mv2_cta: 'WhatsApp',
       mv3_badge: 'OK',
 
       // Homepage Services Cards
       home_sys_kicker: '3 turnkey systems',
       home_sys_title: 'Pick a system to explore and test.',
-      card_cta: 'Learn more & test →',
+      card_cta: 'Learn more & test',
       card1_num: 'System 01',
       card1_price: 'From $790',
       card1_title: '24/7 WhatsApp & Instagram AI Assistant',
@@ -495,7 +501,7 @@
       home_bundle_kicker: 'Bundle Offer · −$150 off immediately',
       home_bundle_title: 'Combine two systems (−$150)',
       home_bundle_desc: 'Pair two tailored systems in one deployment (e.g. Mobile Catalogue + Invoices or Assistant + Invoices) and save $150 straight away.',
-      home_bundle_cta: 'View bundles & discount →',
+      home_bundle_cta: 'View bundles & discount',
 
       // Homepage Method
       method_kicker: 'How it works',
@@ -517,7 +523,7 @@
       footer_credit: 'Independent studio founded by Abdoul Karim Faskoye · Based in Turkey (Europe & Turkey clients)',
       footer_legal: 'Written scope approved before any deposit · USD / EUR / TRY billing (IBAN / Wise)',
       footer_legal_btn: 'Legal Notice & Privacy',
-      footer_demo: 'Live demo ↗',
+      footer_demo: 'Live demo',
       legal_modal_title: 'Legal Notice & Privacy (GDPR)',
       legal_ed_t: 'Publisher',
       legal_ed_d: 'Solvik — Independent automation studio led by Abdoul Karim Faskoye, based in Turkey (remote services across Europe & Turkey). Contact: contact@solvik.studio · WhatsApp: +90 534 077 46 48.',
@@ -548,11 +554,11 @@
       status_wait: 'Waiting',
       tg_team: 'Istanbul Team',
       tg_sub: 'Telegram Alert (TR)',
-      dup_title: '🛡 Duplicate blocked',
+      dup_title: 'Duplicate blocked',
       dup_badge: 'SKIPPED',
       dup_desc: 'Message already processed 12s ago. No duplicate reply sent to the customer and no extra Telegram ping.',
       sim_preview_tag: 'Simulated preview · 3 scenarios',
-      real_n8n_btn: '▶ Watch real demo (17s)',
+      real_n8n_btn: 'Watch real demo (17s)',
       sec_clinic: 'Clinic',
       sec_wholesale: 'Wholesale',
       sec_agency: 'Firm',
@@ -570,10 +576,10 @@
       s2_lead: 'Replace bulky PDFs with a fast trilingual mobile catalogue (FR / TR / EN) featuring real color photos and a 1-click pre-filled WhatsApp order.',
       s2_tab_pdf: 'Classic PDF (42 MB)',
       s2_unit_price: '€19 / pc',
-      s2_phone_cta: 'Open live demo ↗',
-      s2_pdf_warn: '⚠ Endless pinching, slow 4G loading, SKU codes typed by hand.',
+      s2_phone_cta: 'Open live demo',
+      s2_pdf_warn: 'Endless pinching, slow 4G loading, SKU codes typed by hand.',
       s2_see_solvik: 'View Solvik version',
-      s2_wa_gen: '● Generated WhatsApp order',
+      s2_wa_gen: 'Generated WhatsApp order',
       s2_wa_hint: 'Switch color swatches, set quantity or language (FR / TR / EN) to watch the WhatsApp order update live.',
       s2_open_btn: 'Open full-screen live demo',
       s2_price_lbl: 'One-time fee · Delivered in 3–5d',
@@ -591,7 +597,7 @@
       s3_lead: 'Drop PDFs into Drive or Gmail: Gemini extracts amounts, VAT and due dates into Google Sheets, blocks duplicates and quarantines blurry scans.',
       s3_price_lbl: 'One-time fee · Delivered in 5–7d',
       s3_click_hint: 'Click an invoice to test',
-      real_s3_btn: '▶ Watch real capture',
+      real_s3_btn: 'Watch real capture',
       s3_drop_lbl: 'Drop a PDF into Inbox_Factures_PDF',
       s3_sim_tag: 'Simulated preview',
       s3_pdf_rev: '+€2,400 · Revenue',
@@ -618,7 +624,7 @@
       packs_sub: 'Pair two Solvik systems in one rollout and get $150 off immediately. Same fast turnaround, 100% deployed on your own accounts.',
       packs_save_badge: '−$150 applied',
       packs_instead: 'instead of',
-      packs_wa_btn: 'Request this bundle on WhatsApp ↗',
+      packs_wa_btn: 'Request this bundle on WhatsApp',
       pk1_tag: 'Bundle 01 · Export / Wholesale',
       pk1_title: 'Mobile Catalogue + Invoice Back-Office',
       pk1_items: 'Mobile Catalogue ($650) + Invoice Back-Office ($890)',
@@ -653,7 +659,6 @@
     }
   };
 
-  // State persisted in localStorage
   function readStorage(key, fallback) {
     try {
       const val = window.localStorage.getItem(key);
@@ -671,13 +676,12 @@
   let currentLang = readStorage(STORAGE_LANG_KEY, 'fr');
   if (!I18N[currentLang]) currentLang = 'fr';
 
-  // Theme management
   function applyTheme(mode) {
     const isDark = mode === 'dark';
     document.documentElement.classList.toggle('dark', isDark);
     writeStorage(STORAGE_THEME_KEY, isDark ? 'dark' : 'light');
     const icon = document.getElementById('theme-icon');
-    if (icon) icon.textContent = isDark ? '☀' : '☾';
+    if (icon) icon.innerHTML = isDark ? ICONS.sun : ICONS.moon;
   }
 
   function initTheme() {
@@ -692,7 +696,6 @@
     }
   }
 
-  // WhatsApp prefill links
   function updateWaLinks(lang) {
     const dict = I18N[lang] || I18N.fr;
     const page = document.body.dataset.page || 'home';
@@ -717,7 +720,6 @@
     });
   }
 
-  // Hooks populated only by active demo widgets on current page
   const langSyncHooks = [];
 
   function applyLang(lang) {
@@ -737,8 +739,8 @@
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       const active = btn.getAttribute('data-lang') === lang;
       btn.className = active
-        ? 'lang-btn px-1.5 sm:px-2 py-1 rounded-md font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 transition-colors'
-        : 'lang-btn px-1.5 sm:px-2 py-1 rounded-md font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors';
+        ? 'lang-btn px-2 py-1 rounded-md font-semibold bg-[#111827] text-white dark:bg-white dark:text-zinc-950'
+        : 'lang-btn px-2 py-1 rounded-md font-medium text-slate-600 dark:text-zinc-400 hover:text-[#111827] dark:hover:text-white';
     });
 
     updateWaLinks(lang);
@@ -827,23 +829,16 @@
 
       document.querySelectorAll('.pack-card').forEach((card) => {
         const active = card.getAttribute('data-pack') === mode;
-        card.classList.toggle('border-2', active);
-        card.classList.toggle('border-emerald-600', active);
-        card.classList.toggle('dark:border-emerald-500', active);
-        card.classList.toggle('bg-emerald-50/50', active);
-        card.classList.toggle('dark:bg-emerald-500/10', active);
-        card.classList.toggle('border', !active);
-        card.classList.toggle('border-zinc-200', !active);
-        card.classList.toggle('dark:border-white/10', !active);
-        card.classList.toggle('bg-white', !active);
-        card.classList.toggle('dark:bg-surface', !active);
+        card.className = active
+          ? 'pack-card text-left rounded-2xl border-2 border-[#059669] dark:border-emerald-500 bg-white dark:bg-surface p-6'
+          : 'pack-card text-left rounded-2xl border border-slate-900/10 dark:border-white/10 bg-white dark:bg-surface hover:border-[#059669] dark:hover:border-emerald-500 p-6';
       });
 
       document.querySelectorAll('.mode-tab').forEach((tab) => {
         const active = tab.getAttribute('data-pack') === mode;
         tab.className = active
-          ? 'mode-tab px-2.5 py-1 rounded-md font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 transition-colors'
-          : 'mode-tab px-2.5 py-1 rounded-md font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors';
+          ? 'mode-tab px-3 py-1.5 rounded-md font-semibold bg-[#059669] text-white dark:bg-emerald-500 dark:text-zinc-950'
+          : 'mode-tab px-3 py-1.5 rounded-md font-medium text-slate-600 dark:text-zinc-400 hover:text-[#111827] dark:hover:text-white';
       });
     }
 
@@ -851,18 +846,18 @@
       el.addEventListener('click', () => selectPack(el.getAttribute('data-pack')));
     });
 
-    // --- Mode 1: Bridge FR -> TR ---
+    // --- Mode 1: Bridge FR -> TR (Human labels, zero emojis or raw snake_case) ---
     let activeBridgeKey = 'grossiste';
     const BRIDGE_I18N = {
       fr: {
-        btns: { grossiste: '📦 50 pièces livrées à Lyon', clinique: '🏥 Greffe février + hôtel', doublon: '🛡 Tester un doublon' },
+        btns: { grossiste: '50 pièces livrées à Lyon', clinique: 'Greffe février + hôtel', doublon: 'Tester un doublon' },
         waitTg: 'Cliquez un scénario ci-dessus pour déclencher l’alerte TR…',
         scenarios: {
           grossiste: {
             avatar: 'NS', name: 'Nadia Slimani', meta: 'WhatsApp · +33 6 74…',
             userMsg: 'Bonjour, vous faites quel tarif pour 50 robes satinées livrées à Lyon sous 7 jours ?',
             reply: 'Bonjour Nadia ! Pour 50 pièces, le tarif grossiste démarre à 32 € / pièce avec livraison express Lyon en 5 jours. Je transmets votre demande à notre équipe à Istanbul pour le devis exact.',
-            intent: 'wholesale_quote',
+            intent: 'Devis grossiste',
             summary: 'Lyon’a 7 gün içinde teslim edilmek üzere 50 adet saten elbise toptan fiyatı istiyor.',
             latency: '1.8 s'
           },
@@ -870,7 +865,7 @@
             avatar: 'JM', name: 'Julien Moreau', meta: 'WhatsApp · +33 6 12…',
             userMsg: 'Bonjour, je cherche une clinique à Istanbul pour une greffe en février. Quel est le tarif tout compris avec hôtel ?',
             reply: 'Bonjour Julien ! Nos forfaits tout compris avec hôtel 4★ et transferts sont disponibles en février. Je transmets votre dossier à notre équipe médicale pour un devis personnalisé rapide.',
-            intent: 'pricing_package',
+            intent: 'Forfait clinique',
             summary: 'Şubat ayında saç ekimi ve otel dahil her şey dahil fiyat bilgisi istiyor.',
             latency: '2.1 s'
           },
@@ -882,14 +877,14 @@
         }
       },
       tr: {
-        btns: { grossiste: '📦 Lyon 50 adet toptan', clinique: '🏥 Şubat saç ekimi + otel', doublon: '🛡 Çift mesaj testi' },
+        btns: { grossiste: 'Lyon 50 adet toptan', clinique: 'Şubat saç ekimi + otel', doublon: 'Çift mesaj testi' },
         waitTg: 'TR Telegram özetini görmek için yukarıdan bir senaryo seçin…',
         scenarios: {
           grossiste: {
             avatar: 'NS', name: 'Nadia Slimani', meta: 'WhatsApp · +33 6 74…',
             userMsg: 'Bonjour, vous faites quel tarif pour 50 robes satinées livrées à Lyon sous 7 jours ?',
             reply: 'Bonjour Nadia ! Pour 50 pièces, le tarif grossiste démarre à 32 € / pièce avec livraison express Lyon en 5 jours. Je transmets votre demande à notre équipe à Istanbul.',
-            intent: 'wholesale_quote',
+            intent: 'Toptan teklif',
             summary: 'Lyon’a 7 gün içinde teslim edilmek üzere 50 adet saten elbise toptan fiyatı istiyor.',
             latency: '1.8 s'
           },
@@ -897,7 +892,7 @@
             avatar: 'JM', name: 'Julien Moreau', meta: 'WhatsApp · +33 6 12…',
             userMsg: 'Bonjour, je cherche une clinique à Istanbul pour une greffe en février. Quel est le tarif tout compris avec hôtel ?',
             reply: 'Bonjour Julien ! Nos forfaits tout compris avec hôtel 4★ et transferts sont disponibles en février. Je transmets votre dossier à notre équipe médicale.',
-            intent: 'pricing_package',
+            intent: 'Klinik paketi',
             summary: 'Şubat ayında saç ekimi ve otel dahil her şey dahil fiyat bilgisi istiyor.',
             latency: '2.1 s'
           },
@@ -909,14 +904,14 @@
         }
       },
       en: {
-        btns: { grossiste: '📦 50 dresses to Lyon', clinique: '🏥 Feb transplant + hotel', doublon: '🛡 Test duplicate block' },
+        btns: { grossiste: '50 dresses to Lyon', clinique: 'Feb transplant + hotel', doublon: 'Test duplicate block' },
         waitTg: 'Click a scenario above to trigger the TR team alert…',
         scenarios: {
           grossiste: {
             avatar: 'NS', name: 'Nadia Slimani', meta: 'WhatsApp · +33 6 74…',
             userMsg: 'Hi, what is your wholesale price for 50 satin dresses delivered to Lyon within 7 days?',
             reply: 'Hi Nadia! For 50 pieces, wholesale pricing starts at €32/unit with 5-day express shipping to Lyon. I am forwarding your request to our Istanbul team for an exact quote.',
-            intent: 'wholesale_quote',
+            intent: 'Wholesale quote',
             summary: 'Lyon’a 7 gün içinde teslim edilmek üzere 50 adet saten elbise toptan fiyatı istiyor.',
             latency: '1.8 s'
           },
@@ -924,7 +919,7 @@
             avatar: 'JM', name: 'Julien Moreau', meta: 'WhatsApp · +33 6 12…',
             userMsg: 'Hello, I am looking for a clinic in Istanbul for a hair transplant in February. What is the all-inclusive price with hotel?',
             reply: 'Hello Julien! Our all-inclusive packages with a 4★ hotel and transfers are available in February. I am forwarding your file to our medical team for a quick quote.',
-            intent: 'pricing_package',
+            intent: 'Clinic package',
             summary: 'Şubat ayında saç ekimi ve otel dahil her şey dahil fiyat bilgisi istiyor.',
             latency: '2.1 s'
           },
@@ -940,17 +935,17 @@
     const BRIDGE_RUNTIME = {
       fr: {
         receiving: 'Réception…', processing: 'Traitement…', ignored: 'Ignoré',
-        blocked: 'Bloqué', dupBlocked: 'Doublon bloqué', received: 'Reçu ✓',
+        blocked: 'Bloqué', dupBlocked: 'Doublon bloqué', received: 'Reçu',
         repliedIn: (l) => `Répondu en ${l}`
       },
       tr: {
         receiving: 'Alınıyor…', processing: 'İşleniyor…', ignored: 'Atlandı',
-        blocked: 'Engellendi', dupBlocked: 'Çift mesaj engellendi', received: 'İletildi ✓',
+        blocked: 'Engellendi', dupBlocked: 'Çift mesaj engellendi', received: 'İletildi',
         repliedIn: (l) => `${l} içinde yanıtlandı`
       },
       en: {
         receiving: 'Receiving…', processing: 'Processing…', ignored: 'Skipped',
-        blocked: 'Blocked', dupBlocked: 'Duplicate blocked', received: 'Delivered ✓',
+        blocked: 'Blocked', dupBlocked: 'Duplicate blocked', received: 'Delivered',
         repliedIn: (l) => `Replied in ${l}`
       }
     };
@@ -961,15 +956,13 @@
       bridgeTimers = [];
       ['pipe-1', 'pipe-2', 'pipe-3', 'pipe-4'].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.className = 'pipe-node px-2 py-0.5 rounded border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon text-zinc-700 dark:text-zinc-300 transition-all';
+        if (el) el.className = 'pipe-node px-2.5 py-1 rounded-md border border-slate-900/10 dark:border-white/10 bg-white dark:bg-carbon text-slate-600 dark:text-zinc-400';
       });
     }
-    function activatePipe(id, mode) {
+    function activatePipe(id) {
       const el = document.getElementById(id);
       if (!el) return;
-      el.className = mode === 'warn'
-        ? 'pipe-node px-2 py-0.5 rounded border border-amber-400 bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 font-semibold transition-all'
-        : 'pipe-node px-2 py-0.5 rounded border border-emerald-400 dark:border-emerald-500/50 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-semibold transition-all';
+      el.className = 'pipe-node px-2.5 py-1 rounded-md border border-[#111827] dark:border-white bg-[#111827] dark:bg-white text-white dark:text-zinc-950 font-semibold';
     }
 
     function syncBridgeLang() {
@@ -988,6 +981,7 @@
       setTxt('bridge-user-msg', sc.userMsg);
       setTxt('bridge-reply-text', sc.reply);
       setTxt('tg-summary', sc.summary);
+      setTxt('tg-intent', sc.intent);
     }
 
     function runBridgeScenario(sc) {
@@ -1014,11 +1008,11 @@
       tgStatus.textContent = '…';
       latencyEl.textContent = rt.processing;
 
-      activatePipe('pipe-1', 'ok');
+      activatePipe('pipe-1');
 
       if (sc.duplicate) {
         bridgeTimers.push(setTimeout(() => {
-          activatePipe('pipe-2', 'warn');
+          activatePipe('pipe-2');
           waStatus.textContent = rt.ignored;
           tgStatus.textContent = rt.blocked;
           tgEmpty.classList.add('hidden');
@@ -1028,11 +1022,11 @@
         return;
       }
 
-      bridgeTimers.push(setTimeout(() => { activatePipe('pipe-2', 'ok'); waStatus.textContent = 'Gemini…'; }, 180));
-      bridgeTimers.push(setTimeout(() => { activatePipe('pipe-3', 'ok'); }, 380));
+      bridgeTimers.push(setTimeout(() => { activatePipe('pipe-2'); waStatus.textContent = 'Gemini…'; }, 180));
+      bridgeTimers.push(setTimeout(() => { activatePipe('pipe-3'); }, 380));
       bridgeTimers.push(setTimeout(() => {
-        activatePipe('pipe-4', 'ok');
-        waStatus.textContent = sc.latency + ' ✓';
+        activatePipe('pipe-4');
+        waStatus.textContent = sc.latency;
         tgStatus.textContent = rt.received;
         latencyEl.textContent = rt.repliedIn(sc.latency);
         document.getElementById('bridge-reply-badge').textContent = 'Solvik AI · ' + sc.latency;
@@ -1051,8 +1045,8 @@
         document.querySelectorAll('.bridge-sc-btn').forEach((b) => {
           const active = b === btn;
           b.className = active
-            ? 'bridge-sc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-emerald-600/40 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 transition-colors'
-            : 'bridge-sc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-zinc-200 dark:border-white/10 bg-white dark:bg-carbon text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-white/25 transition-colors';
+            ? 'bridge-sc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#059669] dark:border-emerald-500 bg-[#059669] dark:bg-emerald-500 text-white dark:text-zinc-950'
+            : 'bridge-sc-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-900/12 dark:border-white/12 bg-white dark:bg-carbon text-[#111827] dark:text-zinc-200 hover:border-[#059669] dark:hover:border-emerald-500';
         });
         activeBridgeKey = btn.dataset.bridgeSc;
         const pack = BRIDGE_I18N[currentLang] || BRIDGE_I18N.fr;
@@ -1067,22 +1061,22 @@
         days: ['Mer 23', 'Jeu 24', 'Ven 25'],
         slots: ['jeudi 15h00', 'vendredi 10h30'],
         slotShort: ['Jeu 15h', 'Ven 10h30'],
-        free: '+ Libre',
+        free: 'Libre',
         bookedPrefix: 'RDV · ',
         slots2: '2 créneaux',
         slotsSync: 'Synchro…',
-        bookedBadge: '1 RDV ajouté ✓',
+        bookedBadge: '1 RDV ajouté',
         leads: 'leads',
         waitFup: 'En attente de réservation…',
-        fupBooked: (s) => `RDV ${s} · Rappel J-1 programmé ✓`,
+        fupBooked: (s) => `RDV ${s} · Rappel J-1 programmé`,
         calConfirm: (s) => `C’est noté, votre rendez-vous de ${s} est confirmé. Un rappel vous sera envoyé la veille.`,
         calAlready: (s, alt) => `Votre rendez-vous de ${s} est déjà confirmé. Vous pouvez choisir ${alt} si vous souhaitez le déplacer.`,
         ragReady: 'Prêt',
         ragSearch: 'Lecture…',
-        ragFound: 'Ligne lue ✓',
-        ragCrmAdded: '+1 ligne CRM ✓',
-        readTag: 'Lu ✓',
-        confirmedStatus: 'Confirmé ✓',
+        ragFound: 'Ligne lue',
+        ragCrmAdded: '+1 ligne CRM',
+        readTag: 'Lu',
+        confirmedStatus: 'Confirmé',
         faqCols: ['Service', 'Tarif', 'Détail'],
         crmCols: ['Heure', 'Client', 'Créneau', 'Statut'],
         sectors: {
@@ -1106,7 +1100,7 @@
               ['Consultation visio (15 min)', 'Offert', 'FR / TR / EN']
             ],
             crmSeed: [
-              ['11:20', 'Nadia B.', 'Mer 14h00', 'Confirmé ✓'],
+              ['11:20', 'Nadia B.', 'Mer 14h00', 'Confirmé'],
               ['09:45', 'Karim L.', 'Ven 16h00', 'Qualifié']
             ]
           },
@@ -1130,7 +1124,7 @@
               ['Visio sélection showroom', 'Gratuit', '15 min en direct']
             ],
             crmSeed: [
-              ['12:05', 'Boutique Aura', 'Mer 11h00', 'Confirmé ✓'],
+              ['12:05', 'Boutique Aura', 'Mer 11h00', 'Confirmé'],
               ['10:15', 'Maison Nora', 'Ven 14h30', 'Qualifié']
             ]
           },
@@ -1154,7 +1148,7 @@
               ['Dossier express urgent', 'Sur devis', 'Réponse < 4 h']
             ],
             crmSeed: [
-              ['11:50', 'Studio K.', 'Mer 16h00', 'Confirmé ✓'],
+              ['11:50', 'Studio K.', 'Mer 16h00', 'Confirmé'],
               ['09:30', 'Cabinet R.', 'Ven 11h30', 'Qualifié']
             ]
           }
@@ -1165,22 +1159,22 @@
         days: ['Çar 23', 'Per 24', 'Cum 25'],
         slots: ['Perşembe 15:00', 'Cuma 10:30'],
         slotShort: ['Per 15:00', 'Cum 10:30'],
-        free: '+ Müsait',
+        free: 'Müsait',
         bookedPrefix: 'RDV · ',
         slots2: '2 slot',
         slotsSync: 'Senkron…',
-        bookedBadge: '1 randevu eklendi ✓',
+        bookedBadge: '1 randevu eklendi',
         leads: 'lead',
         waitFup: 'Randevu bekleniyor…',
-        fupBooked: (s) => `Randevu ${s} · 24s hatırlatma aktif ✓`,
+        fupBooked: (s) => `Randevu ${s} · 24s hatırlatma aktif`,
         calConfirm: (s) => `Not edildi, ${s} randevunuz onaylandı. Bir gün öncesinde size hatırlatma mesajı gönderilecektir.`,
         calAlready: (s, alt) => `${s} randevunuz zaten onaylı. Değiştirmek isterseniz ${alt} saatini seçebilirsiniz.`,
         ragReady: 'Hazır',
         ragSearch: 'Okunuyor…',
-        ragFound: 'Satır okundu ✓',
-        ragCrmAdded: '+1 CRM satırı ✓',
-        readTag: 'Okundu ✓',
-        confirmedStatus: 'Onaylı ✓',
+        ragFound: 'Satır okundu',
+        ragCrmAdded: '+1 CRM satırı',
+        readTag: 'Okundu',
+        confirmedStatus: 'Onaylı',
         faqCols: ['Hizmet', 'Fiyat', 'Detay'],
         crmCols: ['Saat', 'Müşteri', 'Slot', 'Durum'],
         sectors: {
@@ -1204,7 +1198,7 @@
               ['Online ön görüşme (15 dk)', 'Ücretsiz', 'TR / FR / EN']
             ],
             crmSeed: [
-              ['11:20', 'Merve A.', 'Çar 14:00', 'Onaylı ✓'],
+              ['11:20', 'Merve A.', 'Çar 14:00', 'Onaylı'],
               ['09:45', 'Emre K.', 'Cum 16:00', 'Nitelikli']
             ]
           },
@@ -1228,7 +1222,7 @@
               ['Showroom canlı seçki', 'Ücretsiz', '15 dk video']
             ],
             crmSeed: [
-              ['12:05', 'Aura Butik', 'Çar 11:00', 'Onaylı ✓'],
+              ['12:05', 'Aura Butik', 'Çar 11:00', 'Onaylı'],
               ['10:15', 'Nora Moda', 'Cum 14:30', 'Nitelikli']
             ]
           },
@@ -1252,7 +1246,7 @@
               ['Acil dosya inceleme', 'Teklif ile', '< 4 saat dönüş']
             ],
             crmSeed: [
-              ['11:50', 'K. Stüdyo', 'Çar 16:00', 'Onaylı ✓'],
+              ['11:50', 'K. Stüdyo', 'Çar 16:00', 'Onaylı'],
               ['09:30', 'R. Danışmanlık', 'Cum 11:30', 'Nitelikli']
             ]
           }
@@ -1263,22 +1257,22 @@
         days: ['Wed 23', 'Thu 24', 'Fri 25'],
         slots: ['Thursday at 15:00', 'Friday at 10:30'],
         slotShort: ['Thu 15:00', 'Fri 10:30'],
-        free: '+ Open',
+        free: 'Open',
         bookedPrefix: 'Booked · ',
         slots2: '2 open slots',
         slotsSync: 'Syncing…',
-        bookedBadge: '1 event added ✓',
+        bookedBadge: '1 event added',
         leads: 'leads',
         waitFup: 'Waiting for booking…',
-        fupBooked: (s) => `Booked ${s} · 24h reminder set ✓`,
+        fupBooked: (s) => `Booked ${s} · 24h reminder set`,
         calConfirm: (s) => `All set — your appointment for ${s} is confirmed. We will send you a reminder the day before.`,
         calAlready: (s, alt) => `Your appointment for ${s} is already confirmed. You can pick ${alt} if you would like to reschedule.`,
         ragReady: 'Ready',
         ragSearch: 'Reading…',
-        ragFound: 'Row verified ✓',
-        ragCrmAdded: '+1 CRM row ✓',
-        readTag: 'Read ✓',
-        confirmedStatus: 'Confirmed ✓',
+        ragFound: 'Row verified',
+        ragCrmAdded: '+1 CRM row',
+        readTag: 'Read',
+        confirmedStatus: 'Confirmed',
         faqCols: ['Service', 'Rate', 'Details'],
         crmCols: ['Time', 'Client', 'Slot', 'Status'],
         sectors: {
@@ -1302,7 +1296,7 @@
               ['Video intro call (15 min)', 'Free', 'EN / FR / TR']
             ],
             crmSeed: [
-              ['11:20', 'Nadia B.', 'Wed 14:00', 'Confirmed ✓'],
+              ['11:20', 'Nadia B.', 'Wed 14:00', 'Confirmed'],
               ['09:45', 'Karim L.', 'Fri 16:00', 'Qualified']
             ]
           },
@@ -1326,7 +1320,7 @@
               ['Live showroom selection', 'Free', '15-min video call']
             ],
             crmSeed: [
-              ['12:05', 'Aura Store', 'Wed 11:00', 'Confirmed ✓'],
+              ['12:05', 'Aura Store', 'Wed 11:00', 'Confirmed'],
               ['10:15', 'Nora House', 'Fri 14:30', 'Qualified']
             ]
           },
@@ -1350,7 +1344,7 @@
               ['Priority urgent review', 'Custom', 'Reply < 4h']
             ],
             crmSeed: [
-              ['11:50', 'Studio K.', 'Wed 16:00', 'Confirmed ✓'],
+              ['11:50', 'Studio K.', 'Wed 16:00', 'Confirmed'],
               ['09:30', 'R. Partners', 'Fri 11:30', 'Qualified']
             ]
           }
@@ -1385,19 +1379,18 @@
 
     function getOmniLang() { return OMNI_DATA[currentLang] || OMNI_DATA.fr; }
 
-    function flashCard(el, color) {
+    function flashCard(el) {
       if (!el) return;
-      const cls = color === 'blue' ? ['ring-2', 'ring-blue-500/50'] : ['ring-2', 'ring-emerald-500/50'];
-      el.classList.add(...cls);
-      setTimeout(() => el.classList.remove(...cls), 900);
+      el.classList.add('border-[#111827]', 'dark:border-white/40');
+      setTimeout(() => el.classList.remove('border-[#111827]', 'dark:border-white/40'), 750);
     }
 
     function setOmniSheetTab(tab) {
       const isFaq = tab === 'faq';
       sheetViewFaq.classList.toggle('hidden', !isFaq);
       sheetViewCrm.classList.toggle('hidden', isFaq);
-      const activeCls = 'px-2 py-0.5 rounded font-semibold bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition-colors';
-      const idleCls = 'px-2 py-0.5 rounded font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white border border-transparent transition-colors';
+      const activeCls = 'px-2.5 py-1 rounded-md font-semibold bg-[#059669] text-white dark:bg-emerald-500 dark:text-zinc-950';
+      const idleCls = 'px-2.5 py-1 rounded-md font-medium text-slate-600 dark:text-zinc-400 hover:text-[#111827] dark:hover:text-white';
       sheetTabFaq.className = isFaq ? activeCls : idleCls;
       sheetTabCrm.className = isFaq ? idleCls : activeCls;
     }
@@ -1414,17 +1407,17 @@
         const tr = document.createElement('tr');
         const hi = omniFaqHighlighted && idx === 0;
         tr.className = hi
-          ? 'bg-emerald-50/90 dark:bg-emerald-500/15 text-emerald-950 dark:text-emerald-100 transition-colors duration-300'
-          : 'transition-colors duration-300';
+          ? 'bg-slate-100/90 dark:bg-white/[0.06] text-[#111827] dark:text-white transition-colors'
+          : 'transition-colors';
         row.forEach((cell, cIdx) => {
           const td = document.createElement('td');
-          td.className = 'py-1.5 px-2' + (cIdx < 2 ? ' border-r border-zinc-100 dark:border-white/[0.05]' : '');
+          td.className = 'py-2 px-2.5' + (cIdx < 2 ? ' border-r border-slate-900/[0.06] dark:border-white/[0.06]' : '');
           if (hi && cIdx === 0) {
             td.innerHTML = `<span class="font-semibold">${cell}</span>`;
           } else if (hi && cIdx === 2) {
-            td.innerHTML = `<span>${cell}</span> <span class="ml-1 inline-block font-mono text-[8px] px-1 rounded bg-emerald-600 text-white">${L.readTag}</span>`;
+            td.innerHTML = `<span>${cell}</span> <span class="ml-1 inline-block text-xs px-1.5 py-0.5 rounded bg-[#111827] dark:bg-white text-white dark:text-zinc-950 font-semibold">${L.readTag}</span>`;
           } else if (cIdx === 1) {
-            td.className += ' font-mono font-semibold text-zinc-900 dark:text-white whitespace-nowrap';
+            td.className += ' tabular-nums font-semibold text-[#111827] dark:text-white whitespace-nowrap';
             td.textContent = cell;
           } else {
             td.textContent = cell;
@@ -1454,17 +1447,14 @@
       rows.forEach((row) => {
         const tr = document.createElement('tr');
         tr.className = row.isNew
-          ? 'fade-up bg-emerald-50/90 dark:bg-emerald-500/15 text-emerald-950 dark:text-emerald-100 font-medium'
-          : 'text-zinc-600 dark:text-zinc-400';
+          ? 'fade-up bg-slate-100/90 dark:bg-white/[0.06] text-[#111827] dark:text-white font-medium'
+          : 'text-slate-600 dark:text-zinc-400';
         row.cells.forEach((cell, cIdx) => {
           const td = document.createElement('td');
-          td.className = 'py-1.5 px-2 whitespace-nowrap' + (cIdx < 3 ? ' border-r border-zinc-100 dark:border-white/[0.05]' : '');
-          if (cIdx === 0) td.className += ' font-mono text-[9px]';
+          td.className = 'py-2 px-2.5 whitespace-nowrap' + (cIdx < 3 ? ' border-r border-slate-900/[0.06] dark:border-white/[0.06]' : '');
+          if (cIdx === 0) td.className += ' tabular-nums';
           if (cIdx === 3 && row.isNew) {
-            td.innerHTML = `<span class="inline-block font-mono text-[9px] px-1.5 py-0.5 rounded bg-emerald-600 text-white">${cell}</span>`;
-          } else if (cIdx === 3) {
-            td.className += ' font-mono text-[9px]';
-            td.textContent = cell;
+            td.innerHTML = `<span class="inline-block text-xs px-1.5 py-0.5 rounded bg-[#111827] dark:bg-white text-white dark:text-zinc-950 font-semibold">${cell}</span>`;
           } else {
             td.textContent = cell;
           }
@@ -1491,16 +1481,16 @@
         const idx = Number(btn.dataset.slotIdx);
         const label = btn.querySelector('.slot-label');
         if (omniBookedSlot === idx) {
-          btn.className = 'cal-slot-btn fade-up rounded-md border border-blue-600 bg-blue-600 text-white px-1.5 py-1 text-left shadow-sm transition-all';
-          label.className = 'slot-label block text-[9px] font-semibold text-white truncate';
+          btn.className = 'cal-slot-btn fade-up rounded-md border border-[#059669] dark:border-emerald-500 bg-[#059669] dark:bg-emerald-500 text-white dark:text-zinc-950 px-2 py-1.5 text-left';
+          label.className = 'slot-label block text-xs font-semibold text-white dark:text-zinc-950 truncate';
           label.textContent = `${L.bookedPrefix}${s.clientName}`;
         } else if (omniCalHighlighted) {
-          btn.className = 'cal-slot-btn rounded-md border border-emerald-500 bg-emerald-100/90 dark:bg-emerald-500/25 ring-2 ring-emerald-500/50 px-1.5 py-1 text-left transition-all';
-          label.className = 'slot-label block text-[9px] font-semibold text-emerald-800 dark:text-emerald-200 truncate';
+          btn.className = 'cal-slot-btn rounded-md border-2 border-[#059669] dark:border-emerald-500 bg-white dark:bg-surface px-2 py-1.5 text-left';
+          label.className = 'slot-label block text-xs font-semibold text-[#059669] dark:text-emerald-400 truncate';
           label.textContent = L.free;
         } else {
-          btn.className = 'cal-slot-btn rounded-md border border-dashed border-emerald-500/60 bg-emerald-50/70 dark:bg-emerald-500/10 px-1.5 py-1 text-left transition-all hover:border-emerald-500 hover:bg-emerald-100/80 dark:hover:bg-emerald-500/20';
-          label.className = 'slot-label block text-[9px] font-semibold text-emerald-700 dark:text-emerald-300 truncate';
+          btn.className = 'cal-slot-btn rounded-md border border-dashed border-[#059669]/70 dark:border-emerald-500/70 bg-white dark:bg-surface px-2 py-1.5 text-left hover:border-[#059669] dark:hover:border-emerald-400';
+          label.className = 'slot-label block text-xs font-semibold text-[#059669] dark:text-emerald-400 truncate';
           label.textContent = L.free;
         }
       });
@@ -1511,8 +1501,8 @@
       wrap.className = role === 'user' ? 'flex justify-end fade-up' : 'flex justify-start fade-up';
       const bubble = document.createElement('div');
       bubble.className = role === 'user'
-        ? 'rounded-2xl rounded-tr-sm bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 px-3 py-2 max-w-[88%] leading-relaxed font-medium'
-        : 'rounded-2xl rounded-tl-sm bg-zinc-100 dark:bg-elevated border border-zinc-200/80 dark:border-white/[0.06] px-3 py-2 max-w-[92%] text-zinc-700 dark:text-zinc-200 leading-relaxed';
+        ? 'rounded-2xl rounded-tr-sm bg-[#111827] text-white dark:bg-white dark:text-zinc-950 px-3.5 py-2.5 max-w-[88%] text-xs leading-relaxed font-medium'
+        : 'rounded-2xl rounded-tl-sm bg-[#F9F9F7] dark:bg-elevated border border-slate-900/[0.08] dark:border-white/[0.08] px-3.5 py-2.5 max-w-[92%] text-xs text-slate-700 dark:text-zinc-200 leading-relaxed';
       bubble.textContent = text;
       wrap.appendChild(bubble);
       omniLog.appendChild(wrap);
@@ -1531,12 +1521,12 @@
       botChanLabel.textContent = omniChannel === 'ig' ? s.igHandle : s.waHandle;
       botRagState.textContent = s.ragFile;
       botRagBadge.textContent = L.ragReady;
-      botRagBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-300';
+      botRagBadge.className = 'text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-zinc-300';
       botCalBadge.textContent = L.slots2;
-      botCalBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-300 shrink-0';
+      botCalBadge.className = 'text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-zinc-300 shrink-0';
       botCrmCount.textContent = `${omniLeads} ${L.leads}`;
       botFupState.textContent = L.waitFup;
-      botFupState.className = 'text-[10px] font-medium text-zinc-500 dark:text-zinc-400 truncate';
+      botFupState.className = 'text-xs font-medium text-slate-500 dark:text-zinc-400 truncate';
 
       setOmniSheetTab('faq');
       renderCalGrid();
@@ -1550,7 +1540,7 @@
       s.chips.forEach((c) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'px-2.5 py-1 rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-elevated text-[11px] font-medium text-zinc-700 dark:text-zinc-200 hover:border-emerald-500 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors';
+        b.className = 'px-3 py-1.5 rounded-full border border-[#059669]/40 dark:border-emerald-500/40 bg-white dark:bg-surface text-xs font-medium text-[#047857] dark:text-emerald-400 hover:border-[#059669] hover:bg-[#059669] hover:text-white dark:hover:bg-emerald-500 dark:hover:text-zinc-950';
         b.textContent = c.label;
         b.addEventListener('click', () => handleOmniChip(c));
         omniChips.appendChild(b);
@@ -1569,31 +1559,29 @@
 
       if (chip.type === 'price') {
         botRagBadge.textContent = L.ragSearch;
-        botRagBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300';
         setOmniSheetTab('faq');
-        flashCard(miniGsheetCard, 'emerald');
+        flashCard(miniGsheetCard);
       } else {
         botCalBadge.textContent = L.slotsSync;
-        botCalBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-700 dark:text-blue-300 shrink-0';
-        flashCard(miniGcalCard, 'blue');
+        flashCard(miniGcalCard);
       }
 
       omniTimer = setTimeout(() => {
         if (chip.type === 'price') {
           omniFaqHighlighted = true;
           botRagBadge.textContent = L.ragFound;
-          botRagBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+          botRagBadge.className = 'text-xs px-2 py-0.5 rounded bg-[#111827] dark:bg-white text-white dark:text-zinc-950 font-semibold';
           setOmniSheetTab('faq');
           renderFaqSheet();
           appendOmniMsg('bot', s.priceAns);
         } else {
           omniCalHighlighted = true;
-          botCalBadge.textContent = omniBookedSlot !== null ? L.bookedBadge : `${L.slots2} ✓`;
-          botCalBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shrink-0';
+          botCalBadge.textContent = omniBookedSlot !== null ? L.bookedBadge : L.slots2;
+          botCalBadge.className = 'text-xs px-2 py-0.5 rounded bg-[#111827] dark:bg-white text-white dark:text-zinc-950 font-semibold shrink-0';
           renderCalGrid();
           appendOmniMsg('bot', s.availAns);
         }
-      }, 360);
+      }, 320);
     }
 
     function bookCalendarSlot(slotIdx, fromChip) {
@@ -1613,22 +1601,22 @@
 
       if (wasUnbooked) omniLeads += 1;
       botCalBadge.textContent = L.bookedBadge;
-      botCalBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shrink-0';
+      botCalBadge.className = 'text-xs px-2 py-0.5 rounded bg-[#111827] dark:bg-white text-white dark:text-zinc-950 font-semibold shrink-0';
       botRagBadge.textContent = L.ragCrmAdded;
-      botRagBadge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+      botRagBadge.className = 'text-xs px-2 py-0.5 rounded bg-[#111827] dark:bg-white text-white dark:text-zinc-950 font-semibold';
       botCrmCount.textContent = `${omniLeads} ${L.leads}`;
       botFupState.textContent = L.fupBooked(L.slotShort[slotIdx]);
-      botFupState.className = 'text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 truncate';
+      botFupState.className = 'text-xs font-semibold text-[#111827] dark:text-white truncate';
 
       renderCalGrid();
       setOmniSheetTab('crm');
       renderCrmSheet();
-      flashCard(miniGcalCard, 'blue');
-      flashCard(miniGsheetCard, 'emerald');
+      flashCard(miniGcalCard);
+      flashCard(miniGsheetCard);
 
       omniTimer = setTimeout(() => {
         appendOmniMsg('bot', L.calConfirm(slotLabel));
-      }, 280);
+      }, 260);
     }
 
     document.querySelectorAll('.cal-slot-btn').forEach((btn) => {
@@ -1643,8 +1631,8 @@
         document.querySelectorAll('.chan-btn').forEach((b) => {
           const active = b === btn;
           b.className = active
-            ? 'chan-btn px-2 py-0.5 rounded font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
-            : 'chan-btn px-2 py-0.5 rounded font-medium text-zinc-500 dark:text-zinc-400';
+            ? 'chan-btn px-2.5 py-1 rounded font-semibold bg-[#111827] text-white dark:bg-white dark:text-zinc-950'
+            : 'chan-btn px-2.5 py-1 rounded font-medium text-slate-600 dark:text-zinc-400';
         });
         renderOmniState();
       });
@@ -1656,8 +1644,8 @@
         document.querySelectorAll('.sector-btn').forEach((b) => {
           const active = b === btn;
           b.className = active
-            ? 'sector-btn px-2 py-0.5 rounded font-semibold bg-emerald-600 text-white dark:bg-emerald-500 dark:text-zinc-950'
-            : 'sector-btn px-2 py-0.5 rounded font-medium text-zinc-500 dark:text-zinc-400';
+            ? 'sector-btn px-2.5 py-1 rounded font-semibold bg-[#059669] text-white dark:bg-emerald-500 dark:text-zinc-950'
+            : 'sector-btn px-2.5 py-1 rounded font-medium text-slate-600 dark:text-zinc-400';
         });
         renderOmniState();
       });
@@ -1726,8 +1714,8 @@
       document.querySelectorAll('.s2-lang-btn').forEach((b) => {
         const active = b.dataset.waLang === s2WaLang;
         b.className = active
-          ? 's2-lang-btn px-1.5 py-0.5 rounded font-semibold bg-emerald-600 text-white dark:bg-emerald-500 dark:text-zinc-950'
-          : 's2-lang-btn px-1.5 py-0.5 rounded font-medium text-zinc-500 dark:text-zinc-400';
+          ? 's2-lang-btn px-2 py-1 rounded font-semibold bg-[#059669] text-white dark:bg-emerald-500 dark:text-zinc-950'
+          : 's2-lang-btn px-2 py-1 rounded font-medium text-slate-600 dark:text-zinc-400';
       });
     }
 
@@ -1769,8 +1757,8 @@
           if (b.parentElement && b.parentElement.classList.contains('inline-flex')) {
             const active = b.dataset.s2View === view;
             b.className = active
-              ? 's2-view-btn px-2.5 py-1 rounded-md font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
-              : 's2-view-btn px-2.5 py-1 rounded-md font-medium text-zinc-500 dark:text-zinc-400';
+              ? 's2-view-btn px-3 py-1 rounded-md font-semibold bg-[#111827] text-white dark:bg-white dark:text-zinc-950'
+              : 's2-view-btn px-3 py-1 rounded-md font-medium text-slate-600 dark:text-zinc-400';
           }
         });
       });
@@ -1784,7 +1772,7 @@
   }
 
   // =========================================================================
-  // SYSTEM 03: Back-Office PDF -> Google Sheets Sandbox
+  // SYSTEM 03: Back-Office PDF -> Google Sheets Sandbox (Monochrome Statuses)
   // =========================================================================
   function initSystem03() {
     const rowsList = document.getElementById('s3-rows-list');
@@ -1795,37 +1783,37 @@
 
     const S3_I18N = {
       fr: {
-        extracting: 'Gemini analyse le PDF (texte, TVA, échéance)…',
-        dupMsg: '🛡 Doublon détecté (FAC-2026-099 déjà présente) — aucune ligne ajoutée.',
-        blurBanner: '⚠ Scan flou / TVA multiple détecté → déplacé en file « À vérifier » (totaux intacts).',
+        extracting: 'Analyse du document en cours (montants, TVA, échéance)…',
+        dupMsg: 'Doublon détecté : FAC-2026-099 est déjà enregistrée, aucune ligne ajoutée.',
+        blurBanner: 'Scan flou ou TVA multiple détecté : classé en file « À vérifier », vos totaux restent intacts.',
         blurBadge: 'À vérifier',
         blurNote: 'Totaux non modifiés',
         blurVendor: 'Fournisseur Multi-TVA (3 p.)',
-        extracted: (ref) => `✓ Extrait par Gemini (1.9 s) → Ligne ajoutée dans Google Sheets (${ref})`,
+        extracted: (ref) => `Extrait en 1.9 s et ajouté dans Google Sheets (${ref}).`,
         paid: 'Payée',
         due7: '< 7j',
         ttc: 'TTC'
       },
       tr: {
-        extracting: 'Gemini PDF alanlarını analiz ediyor (tutar, KDV, vade)…',
-        dupMsg: '🛡 Çift fatura tespit edildi (FAC-2026-099 zaten kayıtlı) — satır eklenmedi.',
-        blurBanner: '⚠ Bulanık tarama / çoklu KDV tespit edildi → « Kontrol Edilecek » sekmesine alındı (toplamlar bozulmadı).',
+        extracting: 'Belge okunuyor (tutar, KDV, vade)…',
+        dupMsg: 'Çift fatura tespit edildi: FAC-2026-099 zaten kayıtlı, yeni satır eklenmedi.',
+        blurBanner: 'Bulanık tarama veya çoklu KDV tespit edildi: « Kontrol Edilecek » sekmesine alındı, toplamlar değişmedi.',
         blurBadge: 'Kontrol',
         blurNote: 'Toplamlar değişmedi',
         blurVendor: 'Çoklu KDV Fatura (3 syf.)',
-        extracted: (ref) => `✓ Gemini ile okundu (1.9 sn) → Google Sheets satırı eklendi (${ref})`,
+        extracted: (ref) => `1.9 sn içinde okundu ve Google Sheets’e eklendi (${ref}).`,
         paid: 'Ödendi',
         due7: '< 7g',
         ttc: 'KDV dahil'
       },
       en: {
-        extracting: 'Gemini is reading PDF fields (amount, VAT, due date)…',
-        dupMsg: '🛡 Duplicate detected (FAC-2026-099 already logged) — no row added.',
-        blurBanner: '⚠ Blurry scan / multi-VAT detected → routed to “To Review” queue (totals untouched).',
+        extracting: 'Reading document fields (amount, VAT, due date)…',
+        dupMsg: 'Duplicate detected: FAC-2026-099 is already logged, so no extra row was added.',
+        blurBanner: 'Blurry scan or multi-VAT detected: routed to the “To Review” queue with totals untouched.',
         blurBadge: 'To Review',
         blurNote: 'Totals untouched',
         blurVendor: 'Multi-VAT Invoice (3 pp.)',
-        extracted: (ref) => `✓ Extracted by Gemini (1.9s) → Row added to Google Sheets (${ref})`,
+        extracted: (ref) => `Extracted in 1.9s and logged into Google Sheets (${ref}).`,
         paid: 'Paid',
         due7: '< 7d',
         ttc: 'incl. VAT'
@@ -1859,7 +1847,7 @@
       renderS3Kpis();
       rowsList.innerHTML = '';
       const banner = document.getElementById('s3-status-banner');
-      banner.className = 'rounded-xl border border-dashed border-zinc-300 dark:border-white/15 bg-white/70 dark:bg-transparent px-3.5 py-2.5 text-xs font-mono text-zinc-500 text-center';
+      banner.className = 'rounded-xl border border-dashed border-slate-900/15 dark:border-white/15 bg-white dark:bg-transparent px-4 py-3 text-xs text-slate-600 dark:text-zinc-400 text-center';
       banner.textContent = dict.s3_wait_banner;
     }
 
@@ -1869,18 +1857,18 @@
         const t = S3_I18N[currentLang] || S3_I18N.fr;
         const banner = document.getElementById('s3-status-banner');
 
-        banner.className = 'rounded-xl border border-zinc-200 dark:border-white/15 bg-white dark:bg-carbon px-3.5 py-2.5 text-xs font-mono text-zinc-700 dark:text-zinc-300 text-center';
+        banner.className = 'rounded-xl border border-slate-900/15 dark:border-white/15 bg-white dark:bg-carbon px-4 py-3 text-xs text-slate-700 dark:text-zinc-300 text-center';
         banner.textContent = t.extracting;
 
         setTimeout(() => {
           if (id === 'dup' || (id !== 'blur' && s3State.added.has(id))) {
-            banner.className = 'rounded-xl border border-amber-300 dark:border-amber-500/35 bg-amber-50 dark:bg-amber-500/10 px-3.5 py-2.5 text-xs font-mono text-amber-900 dark:text-amber-300 text-center fade-up';
+            banner.className = 'rounded-xl border border-slate-900/20 dark:border-white/20 bg-slate-100 dark:bg-white/[0.06] px-4 py-3 text-xs font-medium text-[#111827] dark:text-zinc-100 text-center fade-up';
             banner.textContent = t.dupMsg;
             return;
           }
 
           if (id === 'blur') {
-            banner.className = 'rounded-xl border border-amber-300 dark:border-amber-500/35 bg-amber-50 dark:bg-amber-500/10 px-3.5 py-2 text-[11px] font-mono text-amber-900 dark:text-amber-300 text-center fade-up';
+            banner.className = 'rounded-xl border border-slate-900/20 dark:border-white/20 bg-slate-100 dark:bg-white/[0.06] px-4 py-3 text-xs font-medium text-[#111827] dark:text-zinc-100 text-center fade-up';
             banner.textContent = t.blurBanner;
             if (!s3State.added.has('blur')) {
               s3State.added.add('blur');
@@ -1888,15 +1876,15 @@
               renderS3Kpis();
               const item = S3_PDFS.blur;
               const row = document.createElement('div');
-              row.className = 'rounded-xl bg-amber-50/70 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2 fade-up shadow-sm dark:shadow-none';
+              row.className = 'rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-900/12 dark:border-white/12 px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2 fade-up';
               row.innerHTML = `
                 <div class="flex items-center gap-2">
-                  <span class="font-mono font-semibold text-amber-800 dark:text-amber-300">⚠ ${item.ref}</span>
-                  <span class="text-zinc-800 dark:text-zinc-200">${t.blurVendor}</span>
+                  <span class="tabular-nums font-semibold text-[#111827] dark:text-white">${item.ref}</span>
+                  <span class="text-slate-600 dark:text-zinc-300">${t.blurVendor}</span>
                 </div>
-                <div class="font-mono text-[11px]">
-                  <span class="text-amber-900 dark:text-amber-200">${t.blurNote}</span>
-                  <span class="ml-2 px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-950 dark:bg-amber-500/25 dark:text-amber-300 font-semibold">${t.blurBadge}</span>
+                <div class="tabular-nums text-xs flex items-center gap-2">
+                  <span class="text-slate-600 dark:text-zinc-400">${t.blurNote}</span>
+                  <span class="px-2 py-0.5 rounded bg-[#111827] text-white dark:bg-white dark:text-zinc-950 font-semibold">${t.blurBadge}</span>
                 </div>`;
               rowsList.prepend(row);
             }
@@ -1911,23 +1899,23 @@
           s3State.alerts += item.alertInc;
           renderS3Kpis();
 
-          banner.className = 'rounded-xl border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50/70 dark:bg-emerald-500/10 px-3.5 py-2 text-[11px] font-mono text-emerald-800 dark:text-emerald-300 text-center fade-up';
+          banner.className = 'rounded-xl border border-slate-900/15 dark:border-white/15 bg-white dark:bg-carbon px-4 py-3 text-xs font-medium text-[#111827] dark:text-zinc-100 text-center fade-up';
           banner.textContent = t.extracted(item.ref);
 
           const row = document.createElement('div');
           const isRev = item.type === 'rev';
-          row.className = 'rounded-xl bg-white dark:bg-carbon border border-zinc-200/90 dark:border-white/[0.08] px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2 fade-up shadow-sm dark:shadow-none';
+          row.className = 'rounded-xl bg-white dark:bg-carbon border border-slate-900/10 dark:border-white/10 px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2 fade-up';
           row.innerHTML = `
             <div class="flex items-center gap-2">
-              <span class="font-mono font-semibold ${isRev ? 'text-emerald-700 dark:text-emerald-400' : 'text-zinc-600 dark:text-zinc-400'}">${isRev ? '+' : '−'} ${item.ref}</span>
-              <span class="text-zinc-800 dark:text-zinc-200">${item.vendor}</span>
+              <span class="tabular-nums font-semibold text-[#111827] dark:text-white">${isRev ? '+' : '−'} ${item.ref}</span>
+              <span class="text-slate-600 dark:text-zinc-300">${item.vendor}</span>
             </div>
-            <div class="font-mono text-[11px]">
-              <span class="font-semibold text-zinc-950 dark:text-white">${isRev ? '+' : '−'}${item.amount.toLocaleString('fr-FR')} € ${t.ttc}</span>
-              <span class="ml-2 px-1.5 py-0.5 rounded ${isRev ? 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400' : 'bg-zinc-100 text-zinc-700 dark:bg-white/10 dark:text-zinc-300'}">${t[item.badgeKey]}</span>
+            <div class="tabular-nums text-xs flex items-center gap-2">
+              <span class="font-semibold text-[#111827] dark:text-white">${isRev ? '+' : '−'}${item.amount.toLocaleString('fr-FR')} € ${t.ttc}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-zinc-200 font-medium">${t[item.badgeKey]}</span>
             </div>`;
           rowsList.prepend(row);
-        }, 320);
+        }, 300);
       });
     });
 
@@ -1944,7 +1932,6 @@
     });
   }
 
-  // Boot
   function init() {
     initTheme();
     initModals();
