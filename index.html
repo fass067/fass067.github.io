@@ -48,7 +48,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="assets/solvik.css" />
+  <link rel="stylesheet" href="assets/solvik.css?v=20261227v3" />
 </head>
 <body data-page="home" class="bg-[#F9F9F7] text-[#111827] dark:bg-carbon dark:text-zinc-100 antialiased selection:bg-[#1D4ED8] selection:text-white transition-colors duration-200">
 
@@ -182,14 +182,9 @@
                 disablepictureinpicture
                 preload="auto"
                 poster="videos/offre1_poster.jpg"
+                onloadeddata="this.muted=true;this.play().catch(function(){})"
                 aria-label="Aperçu animé — Assistant IA WhatsApp &amp; Instagram 24/7"
               ></video>
-              <img
-                src="videos/offre1_poster.jpg"
-                alt="Aperçu — Assistant IA WhatsApp &amp; Instagram 24/7"
-                class="card-preview-fallback absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-              />
               <span class="pointer-events-none absolute bottom-2 right-2 z-10 rounded-md bg-white/92 dark:bg-zinc-950/88 backdrop-blur-sm border border-[#E5E7EB] dark:border-white/15 px-2 py-0.5 text-[10px] font-semibold tracking-tight text-[#111827] dark:text-zinc-100">
                 FR · TR · EN
               </span>
@@ -280,14 +275,9 @@
                 disablepictureinpicture
                 preload="auto"
                 poster="videos/offre3_poster.jpg"
+                onloadeddata="this.muted=true;this.play().catch(function(){})"
                 aria-label="Aperçu animé — Back-Office Google Workspace Factures"
               ></video>
-              <img
-                src="videos/offre3_poster.jpg"
-                alt="Aperçu — Back-Office Google Workspace Factures"
-                class="card-preview-fallback absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-              />
               <span class="pointer-events-none absolute bottom-2 right-2 z-10 rounded-md bg-white/92 dark:bg-zinc-950/88 backdrop-blur-sm border border-[#E5E7EB] dark:border-white/15 px-2 py-0.5 text-[10px] font-semibold tracking-tight text-[#111827] dark:text-zinc-100">
                 PDF → Sheets
               </span>
@@ -451,6 +441,6 @@
     </div>
   </div>
 
-  <script src="assets/solvik.js"></script>
+  <script src="assets/solvik.js?v=20261227v3"></script>
 </body>
 </html>

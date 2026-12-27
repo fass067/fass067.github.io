@@ -267,8 +267,7 @@ details.solvik-accordion[open] .accordion-chevron {
   background: #141418;
 }
 
-.card-preview-video,
-.card-preview-fallback {
+.card-preview-video {
   display: block;
   pointer-events: none;
   transform: scale(1.06);
@@ -277,21 +276,10 @@ details.solvik-accordion[open] .accordion-chevron {
   transition: transform 320ms cubic-bezier(0.2, 0, 0, 1);
   will-change: transform;
 }
-.card-preview-fallback {
-  display: none;
-}
-.mini-stage-video.is-fallback .card-preview-video {
-  display: none;
-}
-.mini-stage-video.is-fallback .card-preview-fallback {
-  display: block;
-}
-.service-card-da:hover .card-preview-video,
-.service-card-da:hover .card-preview-fallback {
+.service-card-da:hover .card-preview-video {
   transform: scale(1.09);
 }
-.dark .card-preview-video,
-.dark .card-preview-fallback {
+.dark .card-preview-video {
   filter: saturate(0.9) brightness(0.86) contrast(1.06);
 }
 
@@ -304,7 +292,4 @@ details.solvik-accordion[open] .accordion-chevron {
   .cat-photo-2,
   .cat-photo-3 { opacity: 0; }
   .cat-swatch-1 { box-shadow: 0 0 0 2px #111827; }
-  .card-preview-video { display: none !important; }
-  .card-preview-fallback { display: block !important; }
-  .service-card-da:hover .card-preview-fallback { transform: scale(1.06); }
 }

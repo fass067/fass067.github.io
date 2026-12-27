@@ -1964,10 +1964,9 @@
   function initCardPreviewVideos() {
     const videos = Array.from(document.querySelectorAll('.card-preview-video'));
     if (!videos.length) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const tryPlay = (video) => {
-      if (!video || video.closest('.is-fallback')) return;
+      if (!video) return;
       video.muted = true;
       video.defaultMuted = true;
       video.playsInline = true;
@@ -1981,11 +1980,6 @@
       video.muted = true;
       video.defaultMuted = true;
       video.playsInline = true;
-
-      video.addEventListener('error', () => {
-        const stage = video.closest('.mini-stage-video');
-        if (stage) stage.classList.add('is-fallback');
-      });
 
       if (video.readyState >= 2) {
         tryPlay(video);
@@ -2026,9 +2020,11 @@
       playAllVisible();
       window.removeEventListener('touchstart', unlockOnGesture);
       window.removeEventListener('pointerdown', unlockOnGesture);
+      window.removeEventListener('scroll', unlockOnGesture);
     };
     window.addEventListener('touchstart', unlockOnGesture, { passive: true, once: true });
     window.addEventListener('pointerdown', unlockOnGesture, { passive: true, once: true });
+    window.addEventListener('scroll', unlockOnGesture, { passive: true, once: true });
   }
 
   function init() {
