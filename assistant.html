@@ -13,7 +13,7 @@
   <meta property="og:title" content="Système 01 — Assistant IA WhatsApp & Instagram 24/7 — Solvik" />
   <meta property="og:description" content="Réponses 24/7 en FR/TR/EN, anti-doublon et prise de RDV Google Calendar. Dès 790 $, sans abonnement Solvik." />
   <meta property="og:image" content="https://solvik.studio/images/og-solvik.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-weight='700' font-size='36'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-weight='700' font-size='36'%3ES%3C/text%3E%3C/svg%3E" />
   <script>
     try {
       if (localStorage.getItem('solvik_theme') === 'dark') {
@@ -46,12 +46,12 @@
   </script>
   <link rel="stylesheet" href="assets/solvik.css" />
 </head>
-<body data-page="assistant" class="bg-[#F9F9F7] text-[#111827] dark:bg-carbon dark:text-zinc-100 antialiased selection:bg-[#059669] selection:text-white transition-colors duration-200">
+<body data-page="assistant" class="bg-[#F9F9F7] text-[#111827] dark:bg-carbon dark:text-zinc-100 antialiased selection:bg-[#1D4ED8] selection:text-white transition-colors duration-200">
 
   <!-- Shared Header -->
-  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#F9F9F7]/90 dark:bg-carbon/90 border-b border-slate-900/[0.08] dark:border-white/[0.08]">
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#F9F9F7]/90 dark:bg-carbon/90 border-b border-[#E5E7EB] dark:border-white/[0.08]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <a href="/" class="flex items-center gap-2.5 shrink-0 group">
+      <a href="/" class="flex items-center gap-2.5 shrink-0">
         <span class="w-8 h-8 rounded-lg bg-[#111827] dark:bg-white flex items-center justify-center">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M16.5 6.5C15.4 5.4 13.7 4.75 11.75 4.75C8.5 4.75 6.5 6.4 6.5 8.6C6.5 10.95 8.55 11.8 11.95 12.45C15.55 13.15 17.5 14.05 17.5 16.55C17.5 18.95 15.25 20.5 11.85 20.5C9.5 20.5 7.4 19.7 6.1 18.25" class="stroke-white dark:stroke-zinc-950" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
@@ -61,54 +61,53 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-zinc-400">
-        <a href="/" class="hover:text-[#059669] dark:hover:text-emerald-400" data-i18n="nav_home">Accueil</a>
+        <a href="/" class="hover:text-[#1D4ED8] dark:hover:text-blue-400" data-i18n="nav_home">Accueil</a>
         <a href="index.html#systemes" class="text-[#111827] dark:text-white font-semibold" data-i18n="nav_systems">Systèmes</a>
-        <a href="packs.html" class="hover:text-[#059669] dark:hover:text-emerald-400" data-i18n="nav_packs">Packs</a>
+        <a href="packs.html" class="hover:text-[#1D4ED8] dark:hover:text-blue-400" data-i18n="nav_packs">Packs</a>
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <div class="inline-flex items-center rounded-lg border border-slate-900/10 dark:border-white/10 bg-white dark:bg-surface p-0.5 text-xs font-medium">
+        <div class="inline-flex items-center rounded-lg border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-surface p-0.5 text-xs font-medium">
           <button type="button" data-lang="fr" class="lang-btn px-2 py-1 rounded-md">FR</button>
           <button type="button" data-lang="tr" class="lang-btn px-2 py-1 rounded-md">TR</button>
           <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md">EN</button>
         </div>
 
-        <button type="button" id="theme-toggle" aria-label="Changer de thème" class="w-8 h-8 rounded-lg border border-slate-900/10 dark:border-white/10 bg-white dark:bg-surface flex items-center justify-center text-slate-700 dark:text-zinc-300 hover:border-slate-900/25 dark:hover:border-white/25 shrink-0">
+        <button type="button" id="theme-toggle" aria-label="Changer de thème" class="w-8 h-8 rounded-lg border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-surface flex items-center justify-center text-slate-700 dark:text-zinc-300 hover:border-slate-400 dark:hover:border-white/25 shrink-0">
           <span id="theme-icon" class="flex items-center justify-center">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </span>
         </button>
 
-        <a data-wa-link href="https://wa.me/905340774648" target="_blank" rel="noopener noreferrer" class="btn-tactile-emerald inline-flex items-center gap-1.5 rounded-lg bg-[#059669] hover:bg-[#047857] dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 px-3 sm:px-3.5 py-1.5 text-xs font-semibold shrink-0">
-          <span>WhatsApp</span>
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        <a href="#contact" class="btn-primary inline-flex items-center gap-1.5 rounded-lg px-3 sm:px-3.5 py-1.5 text-xs font-semibold shrink-0">
+          <span data-i18n="nav_contact">Nous contacter</span>
         </a>
       </div>
     </div>
 
     <!-- Mobile Sub-Nav -->
-    <nav class="md:hidden border-t border-slate-900/[0.07] dark:border-white/[0.07] bg-white/80 dark:bg-carbon/80">
+    <nav class="md:hidden border-t border-[#E5E7EB] dark:border-white/[0.07] bg-white/85 dark:bg-carbon/85">
       <div class="max-w-5xl mx-auto px-4 h-11 flex items-center justify-around text-xs font-medium text-slate-600 dark:text-zinc-400">
-        <a href="/" class="hover:text-[#059669] dark:hover:text-emerald-400" data-i18n="nav_home">Accueil</a>
+        <a href="/" class="hover:text-[#1D4ED8] dark:hover:text-blue-400" data-i18n="nav_home">Accueil</a>
         <a href="index.html#systemes" class="text-[#111827] dark:text-white font-semibold" data-i18n="nav_systems">Systèmes</a>
-        <a href="packs.html" class="text-[#059669] dark:text-emerald-400 font-semibold" data-i18n="nav_packs_badge">Packs (−150 $)</a>
+        <a href="packs.html" class="text-[#1D4ED8] dark:text-blue-400 font-semibold" data-i18n="nav_packs_badge">Packs (−150 $)</a>
       </div>
     </nav>
   </header>
 
   <main class="relative overflow-x-clip">
     <!-- Compact Hero + System Switcher -->
-    <section class="relative spotlight border-b border-slate-900/[0.08] dark:border-white/[0.08]">
+    <section class="relative spotlight border-b border-[#E5E7EB] dark:border-white/[0.08]">
       <div class="pointer-events-none absolute inset-0 dot-matrix"></div>
       <div class="relative max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-16 sm:pb-16">
         <div class="flex flex-wrap items-center gap-2 mb-8 text-xs">
-          <a href="assistant.html" class="px-3 py-1.5 rounded-lg border border-[#059669] dark:border-emerald-500 bg-[#059669] dark:bg-emerald-500 text-white dark:text-zinc-950 font-semibold" data-i18n="sys_tab_01">01 · Assistant IA</a>
-          <a href="catalogue.html" class="px-3 py-1.5 rounded-lg border border-slate-900/10 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-zinc-400 hover:border-[#059669] hover:text-[#059669] dark:hover:border-emerald-500 dark:hover:text-emerald-400" data-i18n="sys_tab_02">02 · Catalogue</a>
-          <a href="backoffice.html" class="px-3 py-1.5 rounded-lg border border-slate-900/10 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-zinc-400 hover:border-[#059669] hover:text-[#059669] dark:hover:border-emerald-500 dark:hover:text-emerald-400" data-i18n="sys_tab_03">03 · Back-Office</a>
-          <a href="packs.html" class="px-3 py-1.5 rounded-lg border border-slate-900/10 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-zinc-400 hover:border-[#059669] hover:text-[#059669] dark:hover:border-emerald-500 dark:hover:text-emerald-400" data-i18n="sys_tab_packs">Packs (−150 $)</a>
+          <a href="assistant.html" class="px-3 py-1.5 rounded-lg border border-[#1D4ED8] dark:border-blue-500 bg-[#1D4ED8] dark:bg-blue-500 text-white font-semibold" data-i18n="sys_tab_01">01 · Assistant IA</a>
+          <a href="catalogue.html" class="px-3 py-1.5 rounded-lg border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-zinc-400 hover:border-[#1D4ED8] hover:text-[#1D4ED8] dark:hover:border-blue-400 dark:hover:text-blue-400" data-i18n="sys_tab_02">02 · Catalogue</a>
+          <a href="backoffice.html" class="px-3 py-1.5 rounded-lg border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-zinc-400 hover:border-[#1D4ED8] hover:text-[#1D4ED8] dark:hover:border-blue-400 dark:hover:text-blue-400" data-i18n="sys_tab_03">03 · Back-Office</a>
+          <a href="packs.html" class="px-3 py-1.5 rounded-lg border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-zinc-400 hover:border-[#1D4ED8] hover:text-[#1D4ED8] dark:hover:border-blue-400 dark:hover:text-blue-400" data-i18n="sys_tab_packs">Packs (−150 $)</a>
         </div>
 
-        <p class="text-xs font-semibold uppercase tracking-wider text-[#047857] dark:text-emerald-400" data-i18n="s1_kicker">Système 01 · Cliniques · Export · Services</p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400" data-i18n="s1_kicker">Système 01 · Cliniques · Export · Services</p>
         <h1 class="mt-2.5 text-2xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111827] dark:text-white leading-tight" data-i18n="s1_title">
           Assistant IA WhatsApp &amp; Instagram 24/7
         </h1>
@@ -123,16 +122,16 @@
       <!-- Interactive Demo Stage -->
       <div class="panel-da rounded-2xl overflow-hidden">
         <!-- Window Header + Mode Tabs -->
-        <div class="px-5 py-3.5 border-b border-slate-900/[0.08] dark:border-white/[0.08] bg-[#F9F9F7] dark:bg-white/[0.02] flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+        <div class="px-5 py-3.5 border-b border-[#E5E7EB] dark:border-white/[0.08] bg-[#F9F9F7] dark:bg-white/[0.02] flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-zinc-700"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-zinc-700"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-zinc-700"></span>
             <span id="s1-win-title" class="ml-2 text-slate-600 dark:text-zinc-400 font-medium">solvik-assistant.live</span>
           </div>
-          <div class="inline-flex items-center gap-1 rounded-lg border border-slate-900/10 dark:border-white/10 bg-white dark:bg-carbon p-0.5 text-xs">
+          <div class="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-carbon p-0.5 text-xs">
             <button type="button" data-pack="bridge" class="mode-tab px-3 py-1.5 rounded-md font-medium text-slate-600 dark:text-zinc-400" data-i18n="tab_bridge">Essentiel · FR → TR</button>
-            <button type="button" data-pack="omni" class="mode-tab px-3 py-1.5 rounded-md font-semibold bg-[#059669] text-white dark:bg-emerald-500 dark:text-zinc-950" data-i18n="tab_omni">Complet · RAG + RDV</button>
+            <button type="button" data-pack="omni" class="mode-tab px-3 py-1.5 rounded-md font-semibold bg-[#1D4ED8] text-white dark:bg-blue-500" data-i18n="tab_omni">Complet · RAG + RDV</button>
           </div>
         </div>
 
@@ -140,36 +139,36 @@
         <div id="stage-bridge" class="hidden p-5 sm:p-6 space-y-5 bg-[#F9F9F7]/60 dark:bg-transparent">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400">
-              <span id="pipe-1" class="pipe-node px-2.5 py-1 rounded-md border border-slate-900/10 dark:border-white/10 bg-white dark:bg-carbon text-slate-600 dark:text-zinc-400">1. Webhook</span>
+              <span id="pipe-1" class="pipe-node px-2.5 py-1 rounded-md border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-carbon text-slate-600 dark:text-zinc-400">1. Webhook</span>
               <span class="text-slate-300 dark:text-zinc-700">→</span>
-              <span id="pipe-2" data-i18n="pipe_dedup" class="pipe-node px-2.5 py-1 rounded-md border border-slate-900/10 dark:border-white/10 bg-white dark:bg-carbon text-slate-600 dark:text-zinc-400">2. Anti-doublon</span>
+              <span id="pipe-2" data-i18n="pipe_dedup" class="pipe-node px-2.5 py-1 rounded-md border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-carbon text-slate-600 dark:text-zinc-400">2. Anti-doublon</span>
               <span class="text-slate-300 dark:text-zinc-700">→</span>
-              <span id="pipe-3" class="pipe-node px-2.5 py-1 rounded-md border border-slate-900/10 dark:border-white/10 bg-white dark:bg-carbon text-slate-600 dark:text-zinc-400">3. Gemini</span>
+              <span id="pipe-3" class="pipe-node px-2.5 py-1 rounded-md border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-carbon text-slate-600 dark:text-zinc-400">3. Gemini</span>
               <span class="text-slate-300 dark:text-zinc-700">→</span>
-              <span id="pipe-4" class="pipe-node px-2.5 py-1 rounded-md border border-slate-900/10 dark:border-white/10 bg-white dark:bg-carbon text-slate-600 dark:text-zinc-400">4. Telegram TR</span>
+              <span id="pipe-4" class="pipe-node px-2.5 py-1 rounded-md border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-carbon text-slate-600 dark:text-zinc-400">4. Telegram TR</span>
             </div>
-            <span id="bridge-latency" data-i18n="bridge_ready" class="text-xs font-medium text-slate-600 dark:text-zinc-400">Prêt · Aperçu simulé</span>
+            <span id="bridge-latency" data-i18n="bridge_ready" class="text-xs font-medium text-slate-600 dark:text-zinc-400">Prêt · Exemple client (€)</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" data-bridge-sc="grossiste" class="bridge-sc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#059669] dark:border-emerald-500 bg-[#059669] dark:bg-emerald-500 text-white dark:text-zinc-950">
+            <button type="button" data-bridge-sc="grossiste" class="bridge-sc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#1D4ED8] dark:border-blue-500 bg-[#1D4ED8] dark:bg-blue-500 text-white">
               50 pièces livrées à Lyon
             </button>
-            <button type="button" data-bridge-sc="clinique" class="bridge-sc-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-900/12 dark:border-white/12 bg-white dark:bg-carbon text-[#111827] dark:text-zinc-200 hover:border-[#059669] dark:hover:border-emerald-500">
+            <button type="button" data-bridge-sc="clinique" class="bridge-sc-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E5E7EB] dark:border-white/12 bg-white dark:bg-carbon text-[#111827] dark:text-zinc-200 hover:border-[#1D4ED8] dark:hover:border-blue-400">
               Greffe février + hôtel
             </button>
-            <button type="button" data-bridge-sc="doublon" class="bridge-sc-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-900/12 dark:border-white/12 bg-white dark:bg-carbon text-[#111827] dark:text-zinc-200 hover:border-[#059669] dark:hover:border-emerald-500">
+            <button type="button" data-bridge-sc="doublon" class="bridge-sc-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E5E7EB] dark:border-white/12 bg-white dark:bg-carbon text-[#111827] dark:text-zinc-200 hover:border-[#1D4ED8] dark:hover:border-blue-400">
               Tester un doublon
             </button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <!-- WhatsApp Client Pane -->
-            <div class="rounded-xl border border-slate-900/10 dark:border-white/10 bg-white dark:bg-carbon p-4 sm:p-5 flex flex-col justify-between min-h-[250px] min-w-0">
+            <div class="rounded-xl border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-carbon p-4 sm:p-5 flex flex-col justify-between min-h-[250px] min-w-0">
               <div>
-                <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-900/[0.07] dark:border-white/[0.07]">
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#E5E7EB] dark:border-white/[0.07]">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span id="bridge-avatar" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-zinc-800 border border-slate-900/10 dark:border-white/10 flex items-center justify-center text-xs font-semibold text-slate-700 dark:text-zinc-200 shrink-0">NS</span>
+                    <span id="bridge-avatar" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-zinc-800 border border-[#E5E7EB] dark:border-white/10 flex items-center justify-center text-xs font-semibold text-slate-700 dark:text-zinc-200 shrink-0">NS</span>
                     <div class="min-w-0">
                       <p id="bridge-client-name" class="text-xs font-semibold text-[#111827] dark:text-white leading-none truncate">Nadia Slimani</p>
                       <p id="bridge-client-meta" class="text-xs text-slate-500 dark:text-zinc-400 mt-1 truncate">WhatsApp · +33 6 74…</p>
@@ -178,21 +177,21 @@
                   <span id="sim-wa-status" data-i18n="status_ready" class="text-xs text-slate-500 dark:text-zinc-400 shrink-0">Prêt</span>
                 </div>
 
-                <div id="bridge-user-msg" class="rounded-xl rounded-tl-sm bg-[#F9F9F7] dark:bg-elevated border border-slate-900/[0.07] dark:border-white/[0.07] p-3 text-xs text-slate-700 dark:text-zinc-200 leading-relaxed">
+                <div id="bridge-user-msg" class="rounded-xl rounded-tl-sm bg-[#F9F9F7] dark:bg-elevated border border-[#E5E7EB] dark:border-white/[0.07] p-3 text-xs text-slate-700 dark:text-zinc-200 leading-relaxed">
                   Bonjour, vous faites quel tarif pour 50 robes satinées livrées à Lyon sous 7 jours ?
                 </div>
 
-                <div id="sim-wa-reply" class="hidden mt-3 rounded-xl rounded-tr-sm bg-emerald-50/90 dark:bg-emerald-500/12 border border-emerald-200/80 dark:border-emerald-500/25 text-[#111827] dark:text-emerald-50 p-3 text-xs leading-relaxed fade-up">
-                  <div class="flex items-center justify-between mb-1.5 text-[#047857] dark:text-emerald-400">
+                <div id="sim-wa-reply" class="hidden mt-3 rounded-xl rounded-tr-sm bg-[#111827] dark:bg-white text-white dark:text-zinc-950 p-3 text-xs leading-relaxed fade-up">
+                  <div class="flex items-center justify-between mb-1.5 text-slate-300 dark:text-zinc-600">
                     <span id="bridge-reply-badge" class="text-xs font-semibold">Solvik AI · 1.8 s</span>
                   </div>
                   <p id="bridge-reply-text">Bonjour Nadia ! Pour 50 pièces, le tarif grossiste démarre à 32 € / pièce avec livraison express Lyon en 5 jours. Je transmets votre demande à notre équipe à Istanbul pour le devis exact.</p>
                 </div>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-slate-900/[0.07] dark:border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-zinc-400">
-                <span data-i18n="sim_preview_tag">Aperçu simulé · 3 scénarios</span>
-                <button type="button" data-video-src="videos/demo_chatbot_rag.mp4" class="inline-flex items-center gap-1.5 text-[#059669] dark:text-emerald-400 hover:underline font-semibold">
+              <div class="mt-4 pt-3 border-t border-[#E5E7EB] dark:border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-zinc-400">
+                <span data-i18n="sim_preview_tag">Exemple client (€) · 3 scénarios</span>
+                <button type="button" data-video-src="videos/demo_chatbot_rag.mp4" class="inline-flex items-center gap-1.5 text-[#1D4ED8] dark:text-blue-400 hover:underline font-semibold">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                   <span data-i18n="real_n8n_btn">Voir la démo vidéo (17 s)</span>
                 </button>
@@ -200,10 +199,10 @@
             </div>
 
             <!-- Telegram Team Alert Pane (TR) -->
-            <div class="rounded-xl border border-slate-900/10 dark:border-white/10 bg-white dark:bg-carbon p-4 sm:p-5 min-h-[250px] min-w-0">
-              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-900/[0.07] dark:border-white/[0.07]">
+            <div class="rounded-xl border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-carbon p-4 sm:p-5 min-h-[250px] min-w-0">
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#E5E7EB] dark:border-white/[0.07]">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-7 h-7 rounded-full bg-slate-100 dark:bg-zinc-800 border border-slate-900/10 dark:border-white/10 text-slate-700 dark:text-zinc-200 flex items-center justify-center text-xs font-semibold shrink-0">TG</span>
+                  <span class="w-7 h-7 rounded-full bg-slate-100 dark:bg-zinc-800 border border-[#E5E7EB] dark:border-white/10 text-slate-700 dark:text-zinc-200 flex items-center justify-center text-xs font-semibold shrink-0">TG</span>
                   <div class="min-w-0">
                     <p class="text-xs font-semibold text-[#111827] dark:text-white leading-none truncate" data-i18n="tg_team">Équipe Istanbul</p>
                     <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1 truncate" data-i18n="tg_sub">Alerte Telegram (TR)</p>
@@ -216,7 +215,7 @@
                 Cliquez un scénario ci-dessus pour déclencher l’alerte TR…
               </div>
 
-              <div id="sim-tg-dup" class="hidden rounded-xl bg-[#F9F9F7] dark:bg-elevated border border-slate-900/12 dark:border-white/12 p-4 text-xs space-y-2 fade-up">
+              <div id="sim-tg-dup" class="hidden rounded-xl bg-[#F9F9F7] dark:bg-elevated border border-[#E5E7EB] dark:border-white/12 p-4 text-xs space-y-2 fade-up">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-semibold text-[#111827] dark:text-white" data-i18n="dup_title">Doublon bloqué</span>
                   <span class="text-xs px-2 py-0.5 rounded bg-[#111827] text-white dark:bg-white dark:text-zinc-950 font-semibold" data-i18n="dup_badge">DOUBLON IGNORÉ</span>
@@ -226,15 +225,15 @@
                 </p>
               </div>
 
-              <div id="sim-tg-card" class="hidden rounded-xl bg-[#F9F9F7] dark:bg-elevated border border-slate-900/10 dark:border-white/10 p-4 text-xs space-y-2.5 fade-up">
+              <div id="sim-tg-card" class="hidden rounded-xl bg-[#F9F9F7] dark:bg-elevated border border-[#E5E7EB] dark:border-white/10 p-4 text-xs space-y-2.5 fade-up">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-semibold text-[#111827] dark:text-white">Yeni Lead (FR → TR)</span>
-                  <span id="tg-tag" class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-50 text-[#047857] border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/25">KALİFİYE</span>
+                  <span id="tg-tag" class="text-xs font-semibold px-2 py-0.5 rounded bg-[#111827] text-white dark:bg-white dark:text-zinc-950">KALİFİYE</span>
                 </div>
                 <div class="text-slate-700 dark:text-zinc-300 space-y-1.5 text-xs">
                   <p><span class="text-slate-500 dark:text-zinc-400">Müşteri :</span> <span id="tg-name" class="font-medium text-[#111827] dark:text-white">Nadia Slimani</span></p>
                   <p><span class="text-slate-500 dark:text-zinc-400">Niyet :</span> <span id="tg-intent" class="font-medium text-[#111827] dark:text-white">Devis grossiste</span></p>
-                  <p class="pt-2 border-t border-slate-900/[0.08] dark:border-white/[0.08] leading-relaxed">
+                  <p class="pt-2 border-t border-[#E5E7EB] dark:border-white/[0.08] leading-relaxed">
                     <span class="text-slate-500 dark:text-zinc-400">Özet (TR) :</span> <span id="tg-summary">Lyon’a 7 gün içinde teslim edilmek üzere 50 adet saten elbise toptan fiyatı istiyor.</span>
                   </p>
                 </div>
@@ -247,18 +246,18 @@
         <div id="stage-omni" class="p-5 sm:p-6 space-y-5 bg-[#F9F9F7]/60 dark:bg-transparent">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
-              <div class="inline-flex items-center gap-0.5 rounded-lg border border-slate-900/10 dark:border-white/10 bg-white dark:bg-carbon p-0.5 text-xs">
+              <div class="inline-flex items-center gap-0.5 rounded-lg border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-carbon p-0.5 text-xs">
                 <button type="button" data-channel="ig" class="chan-btn px-2.5 py-1 rounded font-semibold bg-[#111827] text-white dark:bg-white dark:text-zinc-950">Instagram DM</button>
                 <button type="button" data-channel="wa" class="chan-btn px-2.5 py-1 rounded font-medium text-slate-600 dark:text-zinc-400">WhatsApp</button>
               </div>
-              <div class="inline-flex items-center gap-0.5 rounded-lg border border-slate-900/10 dark:border-white/10 bg-white dark:bg-carbon p-0.5 text-xs">
-                <button type="button" data-sector="clinique" data-i18n="sec_clinic" class="sector-btn px-2.5 py-1 rounded font-semibold bg-[#059669] text-white dark:bg-emerald-500 dark:text-zinc-950">Clinique</button>
+              <div class="inline-flex items-center gap-0.5 rounded-lg border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-carbon p-0.5 text-xs">
+                <button type="button" data-sector="clinique" data-i18n="sec_clinic" class="sector-btn px-2.5 py-1 rounded font-semibold bg-[#1D4ED8] text-white dark:bg-blue-500">Clinique</button>
                 <button type="button" data-sector="boutique" data-i18n="sec_wholesale" class="sector-btn px-2.5 py-1 rounded font-medium text-slate-600 dark:text-zinc-400">Grossiste</button>
                 <button type="button" data-sector="agence" data-i18n="sec_agency" class="sector-btn px-2.5 py-1 rounded font-medium text-slate-600 dark:text-zinc-400">Cabinet</button>
               </div>
             </div>
             <div class="flex items-center gap-4">
-              <button type="button" data-video-src="videos/demo_chatbot_rag.mp4" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#059669] dark:text-emerald-400 hover:underline">
+              <button type="button" data-video-src="videos/demo_chatbot_rag.mp4" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                 <span data-i18n="real_n8n_btn">Voir la démo vidéo (17 s)</span>
               </button>
@@ -271,19 +270,19 @@
 
           <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
             <!-- Client Chat -->
-            <div class="md:col-span-5 rounded-xl border border-slate-900/10 dark:border-white/10 bg-white dark:bg-carbon p-4 sm:p-5 flex flex-col justify-between min-h-[340px] min-w-0">
+            <div class="md:col-span-5 rounded-xl border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-carbon p-4 sm:p-5 flex flex-col justify-between min-h-[340px] min-w-0">
               <div>
-                <div class="flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400 pb-3 mb-3 border-b border-slate-900/[0.07] dark:border-white/[0.07]">
+                <div class="flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400 pb-3 mb-3 border-b border-[#E5E7EB] dark:border-white/[0.07]">
                   <span id="bot-chan-label" class="font-semibold text-[#111827] dark:text-white truncate">Instagram DM · @sarah.studio</span>
                   <span class="text-xs text-slate-500 dark:text-zinc-400 shrink-0 ml-2">24/7</span>
                 </div>
                 <div id="omni-chat-log" class="space-y-3 max-h-[220px] overflow-y-auto pr-1 text-xs"></div>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-slate-900/[0.07] dark:border-white/[0.07] space-y-2.5">
+              <div class="mt-4 pt-3 border-t border-[#E5E7EB] dark:border-white/[0.07] space-y-2.5">
                 <div id="omni-chips" class="flex flex-wrap gap-2"></div>
                 <p class="text-xs text-slate-500 dark:text-zinc-400" data-i18n="omni_sim_hint">
-                  Aperçu simulé : cliquez sur un sujet ci-dessus ou directement sur un créneau.
+                  Exemple client (€) : cliquez sur un sujet ci-dessus ou directement sur un créneau.
                 </p>
               </div>
             </div>
@@ -291,8 +290,8 @@
             <!-- Live Google Calendar + Google Sheets Proof Panels -->
             <div class="md:col-span-7 flex flex-col gap-4 text-xs min-w-0">
               <!-- Mini Google Calendar -->
-              <div id="mini-gcal-card" class="rounded-xl border border-slate-900/10 dark:border-white/10 bg-white dark:bg-carbon overflow-hidden transition-colors">
-                <div class="flex items-center justify-between px-4 py-2.5 border-b border-slate-900/[0.07] dark:border-white/[0.07] bg-[#F9F9F7] dark:bg-white/[0.02]">
+              <div id="mini-gcal-card" class="rounded-xl border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-carbon overflow-hidden transition-colors">
+                <div class="flex items-center justify-between px-4 py-2.5 border-b border-[#E5E7EB] dark:border-white/[0.07] bg-[#F9F9F7] dark:bg-white/[0.02]">
                   <div class="flex items-center gap-2 min-w-0">
                     <svg class="w-4 h-4 text-slate-600 dark:text-zinc-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
                     <span class="font-semibold text-[#111827] dark:text-white truncate">Google Calendar</span>
@@ -308,24 +307,24 @@
                     <div id="cal-day-2" class="text-center text-slate-500 dark:text-zinc-400 pb-1">Ven 25</div>
 
                     <div class="text-xs tabular-nums text-slate-500 dark:text-zinc-400 flex items-center">10:30</div>
-                    <div class="rounded-md bg-[#F9F9F7] dark:bg-white/[0.04] border border-slate-900/[0.07] dark:border-white/[0.07] px-2 py-1.5 text-xs text-slate-500 dark:text-zinc-400 truncate">
+                    <div class="rounded-md bg-[#F9F9F7] dark:bg-white/[0.04] border border-[#E5E7EB] dark:border-white/[0.07] px-2 py-1.5 text-xs text-slate-500 dark:text-zinc-400 truncate">
                       <span id="cal-busy-0">Dr. Kaya</span>
                     </div>
-                    <div class="rounded-md bg-[#F9F9F7] dark:bg-white/[0.04] border border-slate-900/[0.07] dark:border-white/[0.07] px-2 py-1.5 text-xs text-slate-500 dark:text-zinc-400 truncate">
+                    <div class="rounded-md bg-[#F9F9F7] dark:bg-white/[0.04] border border-[#E5E7EB] dark:border-white/[0.07] px-2 py-1.5 text-xs text-slate-500 dark:text-zinc-400 truncate">
                       <span id="cal-busy-1">Bilan VIP</span>
                     </div>
-                    <button type="button" data-slot-idx="1" class="cal-slot-btn rounded-md border border-dashed border-[#059669]/70 dark:border-emerald-500/70 bg-white dark:bg-surface px-2 py-1.5 text-left hover:border-[#059669]">
-                      <span class="slot-label block text-xs font-semibold text-[#059669] dark:text-emerald-400 truncate">Libre</span>
+                    <button type="button" data-slot-idx="1" class="cal-slot-btn rounded-md border border-dashed border-[#1D4ED8]/70 dark:border-blue-400/70 bg-white dark:bg-surface px-2 py-1.5 text-left hover:border-[#1D4ED8]">
+                      <span class="slot-label block text-xs font-semibold text-[#1D4ED8] dark:text-blue-400 truncate">Libre</span>
                     </button>
 
                     <div class="text-xs tabular-nums text-slate-500 dark:text-zinc-400 flex items-center">15:00</div>
-                    <div class="rounded-md bg-[#F9F9F7] dark:bg-white/[0.04] border border-slate-900/[0.07] dark:border-white/[0.07] px-2 py-1.5 text-xs text-slate-500 dark:text-zinc-400 truncate">
+                    <div class="rounded-md bg-[#F9F9F7] dark:bg-white/[0.04] border border-[#E5E7EB] dark:border-white/[0.07] px-2 py-1.5 text-xs text-slate-500 dark:text-zinc-400 truncate">
                       <span id="cal-busy-2">Suivi J+7</span>
                     </div>
-                    <button type="button" data-slot-idx="0" class="cal-slot-btn rounded-md border border-dashed border-[#059669]/70 dark:border-emerald-500/70 bg-white dark:bg-surface px-2 py-1.5 text-left hover:border-[#059669]">
-                      <span class="slot-label block text-xs font-semibold text-[#059669] dark:text-emerald-400 truncate">Libre</span>
+                    <button type="button" data-slot-idx="0" class="cal-slot-btn rounded-md border border-dashed border-[#1D4ED8]/70 dark:border-blue-400/70 bg-white dark:bg-surface px-2 py-1.5 text-left hover:border-[#1D4ED8]">
+                      <span class="slot-label block text-xs font-semibold text-[#1D4ED8] dark:text-blue-400 truncate">Libre</span>
                     </button>
-                    <div class="rounded-md bg-[#F9F9F7] dark:bg-white/[0.04] border border-slate-900/[0.07] dark:border-white/[0.07] px-2 py-1.5 text-xs text-slate-500 dark:text-zinc-400 truncate">
+                    <div class="rounded-md bg-[#F9F9F7] dark:bg-white/[0.04] border border-[#E5E7EB] dark:border-white/[0.07] px-2 py-1.5 text-xs text-slate-500 dark:text-zinc-400 truncate">
                       <span id="cal-busy-3">Contrôle</span>
                     </div>
                   </div>
@@ -333,8 +332,8 @@
               </div>
 
               <!-- Mini Google Sheets -->
-              <div id="mini-gsheet-card" class="rounded-xl border border-slate-900/10 dark:border-white/10 bg-white dark:bg-carbon overflow-hidden flex flex-col justify-between transition-colors">
-                <div class="flex items-center justify-between px-4 py-2.5 border-b border-slate-900/[0.07] dark:border-white/[0.07] bg-[#F9F9F7] dark:bg-white/[0.02]">
+              <div id="mini-gsheet-card" class="rounded-xl border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-carbon overflow-hidden flex flex-col justify-between transition-colors">
+                <div class="flex items-center justify-between px-4 py-2.5 border-b border-[#E5E7EB] dark:border-white/[0.07] bg-[#F9F9F7] dark:bg-white/[0.02]">
                   <div class="flex items-center gap-2 min-w-0">
                     <svg class="w-4 h-4 text-slate-600 dark:text-zinc-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
                     <span id="bot-rag-state" class="font-semibold text-[#111827] dark:text-white truncate">FAQ_Clinique_Tarifs_2026.sheet</span>
@@ -348,33 +347,33 @@
                 <div id="sheet-view-faq" class="overflow-x-auto">
                   <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr class="bg-[#F9F9F7] dark:bg-white/[0.03] text-slate-500 dark:text-zinc-400 border-b border-slate-900/[0.07] dark:border-white/[0.07]">
-                        <th id="faq-col-0" class="py-2 px-2.5 font-medium border-r border-slate-900/[0.06] dark:border-white/[0.06]">Service</th>
-                        <th id="faq-col-1" class="py-2 px-2.5 font-medium border-r border-slate-900/[0.06] dark:border-white/[0.06]">Tarif</th>
+                      <tr class="bg-[#F9F9F7] dark:bg-white/[0.03] text-slate-500 dark:text-zinc-400 border-b border-[#E5E7EB] dark:border-white/[0.07]">
+                        <th id="faq-col-0" class="py-2 px-2.5 font-medium border-r border-[#E5E7EB]/70 dark:border-white/[0.06]">Service</th>
+                        <th id="faq-col-1" class="py-2 px-2.5 font-medium border-r border-[#E5E7EB]/70 dark:border-white/[0.06]">Tarif</th>
                         <th id="faq-col-2" class="py-2 px-2.5 font-medium">Détail</th>
                       </tr>
                     </thead>
-                    <tbody id="sheet-faq-body" class="divide-y divide-slate-900/[0.06] dark:divide-white/[0.06] text-slate-700 dark:text-zinc-300"></tbody>
+                    <tbody id="sheet-faq-body" class="divide-y divide-[#E5E7EB]/70 dark:divide-white/[0.06] text-slate-700 dark:text-zinc-300"></tbody>
                   </table>
                 </div>
 
                 <div id="sheet-view-crm" class="hidden overflow-x-auto">
                   <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr class="bg-[#F9F9F7] dark:bg-white/[0.03] text-slate-500 dark:text-zinc-400 border-b border-slate-900/[0.07] dark:border-white/[0.07]">
-                        <th id="crm-col-0" class="py-2 px-2.5 font-medium border-r border-slate-900/[0.06] dark:border-white/[0.06]">Heure</th>
-                        <th id="crm-col-1" class="py-2 px-2.5 font-medium border-r border-slate-900/[0.06] dark:border-white/[0.06]">Client</th>
-                        <th id="crm-col-2" class="py-2 px-2.5 font-medium border-r border-slate-900/[0.06] dark:border-white/[0.06]">Créneau</th>
+                      <tr class="bg-[#F9F9F7] dark:bg-white/[0.03] text-slate-500 dark:text-zinc-400 border-b border-[#E5E7EB] dark:border-white/[0.07]">
+                        <th id="crm-col-0" class="py-2 px-2.5 font-medium border-r border-[#E5E7EB]/70 dark:border-white/[0.06]">Heure</th>
+                        <th id="crm-col-1" class="py-2 px-2.5 font-medium border-r border-[#E5E7EB]/70 dark:border-white/[0.06]">Client</th>
+                        <th id="crm-col-2" class="py-2 px-2.5 font-medium border-r border-[#E5E7EB]/70 dark:border-white/[0.06]">Créneau</th>
                         <th id="crm-col-3" class="py-2 px-2.5 font-medium">Statut</th>
                       </tr>
                     </thead>
-                    <tbody id="sheet-crm-body" class="divide-y divide-slate-900/[0.06] dark:divide-white/[0.06] text-slate-700 dark:text-zinc-300"></tbody>
+                    <tbody id="sheet-crm-body" class="divide-y divide-[#E5E7EB]/70 dark:divide-white/[0.06] text-slate-700 dark:text-zinc-300"></tbody>
                   </table>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-t border-slate-900/[0.07] dark:border-white/[0.07] bg-[#F9F9F7] dark:bg-white/[0.02]">
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-t border-[#E5E7EB] dark:border-white/[0.07] bg-[#F9F9F7] dark:bg-white/[0.02]">
                   <div class="flex items-center gap-1.5 text-xs">
-                    <button type="button" id="sheet-tab-faq" class="px-2.5 py-1 rounded-md font-semibold bg-[#059669] text-white dark:bg-emerald-500 dark:text-zinc-950">FAQ_Tarifs</button>
+                    <button type="button" id="sheet-tab-faq" class="px-2.5 py-1 rounded-md font-semibold bg-[#1D4ED8] text-white dark:bg-blue-500">FAQ_Tarifs</button>
                     <button type="button" id="sheet-tab-crm" class="px-2.5 py-1 rounded-md font-medium text-slate-600 dark:text-zinc-400 hover:text-[#111827] dark:hover:text-white">CRM_Leads</button>
                   </div>
                   <span id="bot-fup-state" class="text-xs font-medium text-slate-500 dark:text-zinc-400 truncate">En attente de réservation…</span>
@@ -387,24 +386,24 @@
 
       <!-- 2 Priced Options (Synced with Demo Mode) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <button type="button" data-pack="bridge" class="pack-card text-left rounded-2xl border border-slate-900/10 dark:border-white/10 bg-white dark:bg-surface hover:border-[#059669] dark:hover:border-emerald-500 p-6">
+        <button type="button" data-pack="bridge" class="pack-card text-left rounded-2xl border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-surface hover:border-[#1D4ED8] dark:hover:border-blue-400 p-6">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400" data-i18n="p1_name">Essentiel</span>
             <span class="font-bold text-xl text-[#111827] dark:text-white tabular-nums">790 $</span>
           </div>
           <p class="mt-2 text-base font-bold text-[#111827] dark:text-white" data-i18n="p1_sub">Pont WhatsApp FR ↔ TR</p>
           <p class="mt-1.5 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed" data-i18n="p1_desc">Réponse 24/7, anti-doublon et fiche résumée en turc sur Telegram.</p>
-          <p class="mt-4 text-xs text-slate-500 dark:text-zinc-400" data-i18n="pack_once">Forfait unique · 5–7 j</p>
+          <p class="mt-4 text-xs text-slate-500 dark:text-zinc-400" data-i18n="pack_once">Forfait unique · 5–7 jours</p>
         </button>
 
-        <button type="button" data-pack="omni" class="pack-card text-left rounded-2xl border-2 border-[#059669] dark:border-emerald-500 bg-white dark:bg-surface p-6">
+        <button type="button" data-pack="omni" class="pack-card text-left rounded-2xl border-2 border-[#1D4ED8] dark:border-blue-400 bg-white dark:bg-surface p-6">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold uppercase tracking-wider text-[#111827] dark:text-white" data-i18n="p2_name">Complet · RAG + RDV</span>
             <span class="font-bold text-xl text-[#111827] dark:text-white tabular-nums">1 490 $</span>
           </div>
           <p class="mt-2 text-base font-bold text-[#111827] dark:text-white" data-i18n="p2_sub">WhatsApp + Instagram + Agenda</p>
           <p class="mt-1.5 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed" data-i18n="p2_desc">Base FAQ sur Google Sheets, réservation Google Calendar et relance J-1.</p>
-          <p class="mt-4 text-xs text-slate-500 dark:text-zinc-400" data-i18n="pack_once">Forfait unique · 5–7 j</p>
+          <p class="mt-4 text-xs text-slate-500 dark:text-zinc-400" data-i18n="pack_once">Forfait unique · 5–7 jours</p>
         </button>
       </div>
 
@@ -417,7 +416,7 @@
           </div>
           <svg class="accordion-chevron w-4 h-4 text-slate-500 dark:text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
-        <div class="px-6 pb-6 pt-2 border-t border-slate-900/[0.07] dark:border-white/[0.07] grid grid-cols-1 md:grid-cols-3 gap-6 text-sm leading-relaxed">
+        <div class="px-6 pb-6 pt-2 border-t border-[#E5E7EB] dark:border-white/[0.07] grid grid-cols-1 md:grid-cols-3 gap-6 text-sm leading-relaxed">
           <div class="pt-3 space-y-1.5">
             <p class="font-semibold text-[#111827] dark:text-white" data-i18n="s1_acc_1_t">Coûts directs &amp; API (0 $ / mois Solvik obligatoire)</p>
             <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed" data-i18n="s1_acc_1_d">Hébergement dédié à prix coûtant (~10 à 30 $/mois selon volume) + API officielle Meta : 1 000 réponses/mois gratuites, puis 0,0009 $/réponse. Maintenance clinique optionnelle sans engagement : 149 $ / mois.</p>
@@ -436,36 +435,34 @@
 
     <!-- Final Contact CTA -->
     <section id="contact" class="max-w-5xl mx-auto px-4 sm:px-6 pb-20 sm:pb-28">
-      <div class="relative overflow-hidden rounded-3xl border border-slate-900/15 dark:border-white/10 bg-[#111827] dark:bg-surface text-white p-8 sm:p-12 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/20 blur-3xl"></div>
-        <div class="relative max-w-xl">
+      <div class="rounded-3xl border border-slate-900/15 dark:border-white/10 bg-[#111827] dark:bg-surface text-white p-8 sm:p-12 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <div class="max-w-xl">
           <div class="inline-flex items-center gap-3 mb-5">
-            <div class="relative shrink-0 w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center">
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-white/[0.08] border border-white/15 flex items-center justify-center">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M16.5 6.5C15.4 5.4 13.7 4.75 11.75 4.75C8.5 4.75 6.5 6.4 6.5 8.6C6.5 10.95 8.55 11.8 11.95 12.45C15.55 13.15 17.5 14.05 17.5 16.55C17.5 18.95 15.25 20.5 11.85 20.5C9.5 20.5 7.4 19.7 6.1 18.25" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#111827]"></span>
             </div>
             <div>
               <p class="text-sm font-semibold text-white leading-tight">Solvik Studio</p>
-              <p class="text-xs text-emerald-400 mt-0.5" data-i18n="cta_kicker">Aperçu gratuit livré sous 24 h · Sans engagement</p>
+              <p class="text-xs text-slate-300 dark:text-zinc-400 mt-0.5" data-i18n="cta_kicker">Aperçu gratuit livré sous&nbsp;24&nbsp;h · Sans engagement</p>
             </div>
           </div>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white" data-i18n="cta_title">
-            Recevez un aperçu gratuit sur votre vrai fichier sous 24 h.
+            Recevez un aperçu gratuit sur votre vrai fichier sous&nbsp;24&nbsp;h.
           </h2>
           <p class="mt-3 text-sm text-slate-300 dark:text-zinc-400 leading-relaxed" data-i18n="cta_sub">
-            Envoyez 1 page de catalogue PDF, 1 facture exemple ou 3 questions clients : vous recevez un aperçu fonctionnel et un devis fixe sous 24 h.
+            Envoyez 1 page de catalogue PDF, 1 facture exemple ou 3 questions clients : vous recevez un aperçu fonctionnel et un devis fixe sous&nbsp;24&nbsp;h.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <a data-wa-link href="https://wa.me/905340774648" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-[#059669] hover:bg-[#047857] dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 px-5 py-3 text-sm font-semibold">
-            <span data-i18n="cta_wa_btn">Envoyer mon exemple sur WhatsApp</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          <a href="mailto:contact@solvik.studio" class="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-zinc-200 text-[#111827] px-5 py-3 text-sm font-semibold">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span data-i18n="cta_email_btn">contact@solvik.studio</span>
           </a>
-          <a href="mailto:contact@solvik.studio" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white px-4 py-3 text-sm font-medium">
-            <span>contact@solvik.studio</span>
+          <a data-wa-link href="https://wa.me/905340774648" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white px-5 py-3 text-sm font-medium">
+            <span data-i18n="cta_wa_btn">Écrire sur WhatsApp</span>
             <svg class="w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
         </div>
@@ -474,39 +471,37 @@
   </main>
 
   <!-- Shared Footer -->
-  <footer class="border-t border-slate-900/[0.08] dark:border-white/[0.08] bg-white dark:bg-transparent">
+  <footer class="border-t border-[#E5E7EB] dark:border-white/[0.08] bg-white dark:bg-transparent">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-4 text-xs text-slate-500 dark:text-zinc-400">
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <span class="font-bold text-[#111827] dark:text-white">Solvik</span>
-          <span>·</span>
-          <span data-i18n="footer_credit">Studio indépendant fondé par Abdoul Karim Faskoye · Basé en Turquie (clients Europe &amp; Turquie)</span>
-        </div>
+        <p class="leading-relaxed">
+          <strong class="font-semibold text-[#111827] dark:text-white">Solvik</strong> — <span data-i18n="footer_credit">Studio indépendant fondé par Abdoul Karim Faskoye · Basé en Turquie (clients Europe &amp; Turquie)</span>
+        </p>
         <div class="flex flex-wrap items-center gap-5 text-xs shrink-0">
-          <button type="button" id="open-legal-btn" class="hover:text-[#059669] dark:hover:text-emerald-400 underline underline-offset-4 decoration-slate-300 dark:decoration-zinc-700" data-i18n="footer_legal_btn">Mentions légales &amp; Confidentialité</button>
-          <a href="https://github.com/fass067" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#059669] dark:hover:text-emerald-400">
+          <button type="button" id="open-legal-btn" class="hover:text-[#1D4ED8] dark:hover:text-blue-400 underline underline-offset-4 decoration-slate-300 dark:decoration-zinc-700" data-i18n="footer_legal_btn">Mentions légales &amp; Confidentialité</button>
+          <a href="https://github.com/fass067" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#1D4ED8] dark:hover:text-blue-400">
             <span>GitHub</span>
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
-          <a href="https://solvik.studio/catalogue_whatsapp.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#059669] dark:hover:text-emerald-400">
-            <span data-i18n="footer_demo">Démo live</span>
+          <a href="https://solvik.studio/catalogue_whatsapp.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#1D4ED8] dark:hover:text-blue-400">
+            <span data-i18n="footer_demo">Démo Catalogue B2B</span>
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
         </div>
       </div>
-      <div class="pt-4 border-t border-slate-900/[0.06] dark:border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500 dark:text-zinc-500">
-        <p data-i18n="footer_legal">Cadrage écrit validé avant tout acompte · Règlement USD / EUR / TRY (virement IBAN / Wise)</p>
-        <p class="tabular-nums">WhatsApp +90 534 077 46 48 · <a href="mailto:contact@solvik.studio" class="hover:text-[#059669] dark:hover:text-emerald-400">contact@solvik.studio</a></p>
+      <div class="pt-4 border-t border-[#E5E7EB]/80 dark:border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500 dark:text-zinc-500">
+        <p data-i18n="footer_legal">Cadrage écrit validé avant tout acompte · Facturation en USD · Règlement USD / EUR / TRY (virement IBAN / Wise)</p>
+        <p class="tabular-nums">WhatsApp +90 534 077 46 48 · <a href="mailto:contact@solvik.studio" class="hover:text-[#1D4ED8] dark:hover:text-blue-400">contact@solvik.studio</a></p>
       </div>
     </div>
   </footer>
 
   <!-- Legal Modal -->
   <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
-    <div class="modal-surface relative w-full max-w-lg rounded-2xl border border-slate-900/12 dark:border-white/15 bg-white dark:bg-zinc-950 overflow-hidden">
-      <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-slate-900/[0.08] dark:border-white/10">
+    <div class="modal-surface relative w-full max-w-lg rounded-2xl border border-[#E5E7EB] dark:border-white/15 bg-white dark:bg-zinc-950 overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-[#E5E7EB] dark:border-white/10">
         <p id="legal-modal-title" class="font-bold text-sm text-[#111827] dark:text-white" data-i18n="legal_modal_title">Mentions légales &amp; Confidentialité (RGPD)</p>
-        <button type="button" id="close-legal-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-900/12 dark:border-white/15 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-zinc-300 hover:border-slate-900/25 dark:hover:border-white/30">
+        <button type="button" id="close-legal-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-white/15 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-zinc-300 hover:border-slate-400 dark:hover:border-white/30">
           <span data-i18n="modal_video_close">Fermer</span>
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
@@ -518,7 +513,7 @@
         </div>
         <div>
           <p class="font-semibold text-[#111827] dark:text-white mb-1" data-i18n="legal_gdpr_t">Données personnelles &amp; fichiers de test (RGPD)</p>
-          <p data-i18n="legal_gdpr_d">Ce site ne dépose aucun cookie publicitaire ni traceur tiers. Les exemples de PDF, catalogues ou messages transmis volontairement par WhatsApp ou email servent uniquement à préparer votre aperçu gratuit sous 24 h et votre devis, ne sont jamais partagés ni réutilisés, et sont supprimés sur simple demande.</p>
+          <p data-i18n="legal_gdpr_d">Ce site ne dépose aucun cookie publicitaire ni traceur tiers. Les exemples de PDF, catalogues ou messages transmis volontairement par email ou WhatsApp servent uniquement à préparer votre aperçu gratuit sous 24 h et votre devis, ne sont jamais partagés ni réutilisés, et sont supprimés sur simple demande.</p>
         </div>
         <div>
           <p class="font-semibold text-[#111827] dark:text-white mb-1" data-i18n="legal_own_t">Déploiement &amp; règlement</p>

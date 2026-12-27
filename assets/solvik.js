@@ -1,12 +1,13 @@
-/* Solvik Studio — Shared Multi-Page Runtime (FR / TR / EN + Light Default / Dark + Interactive Demos) */
+/* Solvik Studio — Shared Multi-Page Runtime (B2B Editorial Palette, FR / TR / EN + Light Default / Dark) */
 (function () {
   'use strict';
 
   const STORAGE_LANG_KEY = 'solvik_lang';
   const STORAGE_THEME_KEY = 'solvik_theme';
   const WA_BASE = 'https://wa.me/905340774648';
+  const EMAIL_ADDR = 'contact@solvik.studio';
 
-  // Unified SVG Icon Set (stroke-width="1.75", stroke-linecap="round", stroke-linejoin="round")
+  // Unified Outline SVG Icon Set (stroke-width="1.75")
   const ICONS = {
     sun: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>',
     moon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
@@ -19,36 +20,39 @@
       nav_systems: 'Systèmes',
       nav_packs: 'Packs',
       nav_packs_badge: 'Packs (−150 $)',
+      nav_contact: 'Nous contacter',
       sys_tab_01: '01 · Assistant IA',
       sys_tab_02: '02 · Catalogue',
       sys_tab_03: '03 · Back-Office',
       sys_tab_packs: 'Packs (−150 $)',
-      back_home: 'Accueil',
       btn_reset: 'Réinitialiser',
       accordion_title: 'Détails & conditions',
       accordion_sub: 'Frais directs, autonomie, maintenance optionnelle et garanties',
+      client_example_tag: 'Exemple client',
 
-      // Homepage Hero
-      home_badge: 'Studio indépendant · FR / TR / EN · Livraison 3–5 j',
+      // Homepage Hero (Uniform 3–7 jours)
+      home_badge: 'Studio indépendant · FR / TR / EN · Livraison 3 à 7 jours',
       home_title: 'Un problème précis. Une solution sur mesure.',
-      home_sub: 'Des systèmes IA prêts à l’emploi, installés sur vos propres outils en 3 à 5 jours — sans abonnement logiciel imposé.',
+      home_sub: 'Des systèmes IA prêts à l’emploi, installés sur vos propres outils en 3 à 7 jours — sans abonnement logiciel imposé.',
       home_cta_systems: 'Découvrir nos systèmes',
+      home_cta_email: 'Email (contact@solvik.studio)',
       home_cta_wa: 'WhatsApp',
 
-      // Homepage Proof Strip (3 key proofs)
-      proof_1_val: '3–5 jours',
+      // Homepage Proof Strip (Uniform 3–7 jours)
+      proof_1_val: '3–7 jours',
       proof_1_lbl: 'Mise en ligne',
       proof_2_val: '0 $/mois',
       proof_2_lbl: 'Sans abonnement imposé',
       proof_3_val: 'FR · TR · EN',
       proof_3_lbl: 'Europe & Turquie',
 
-      // Homepage Mini-Visual Labels
-      mv1_fr_msg: 'Tarif 50 robes livrées à Lyon ?',
-      mv1_tr_tag: 'Fiche TR',
-      mv1_tr_msg: 'Lyon 50 adet · Kalifiye',
+      // Homepage Light Miniature Visual Labels
+      mv1_client_msg: 'Tarif diagnostic et dispos cette semaine ?',
+      mv1_ai_msg: 'Diagnostic 90 € · Jeu 15h00 disponible.',
+      mv1_slot_lbl: 'Jeu 15h00',
+      mv1_slot_status: 'Confirmé',
       mv2_cta: 'WhatsApp',
-      mv3_badge: 'OK',
+      mv3_row_status: 'Classée',
 
       // Homepage Services Cards
       home_sys_kicker: '3 systèmes prêts à déployer',
@@ -73,39 +77,40 @@
       home_bundle_desc: 'Associez deux systèmes sur mesure (ex. Catalogue + Back-Office ou Assistant + Factures) et bénéficiez de 150 $ de réduction directe sur le pack.',
       home_bundle_cta: 'Voir les packs & la réduction',
 
-      // Homepage Method (3 short steps)
+      // Homepage Method (Uniform 3–7 j)
       method_kicker: 'Méthode',
       method_title: 'Simple, concret, sans appel imposé.',
       m1_t: '1. Envoyez 1 fichier exemple',
-      m1_d: '1 page de catalogue PDF, 1 facture exemple ou 3 questions clients sur WhatsApp ou par email.',
-      m2_t: '2. Aperçu gratuit livré sous 24 h',
+      m1_d: '1 page de catalogue PDF, 1 facture exemple ou 3 questions clients par email ou sur WhatsApp.',
+      m2_t: '2. Aperçu gratuit livré sous&nbsp;24&nbsp;h',
       m2_d: 'Vous testez le résultat sur votre propre cas avec un devis fixe, sans engagement.',
-      m3_t: '3. Mise en production en 3–5 j',
+      m3_t: '3. Mise en ligne en 3–7 jours',
       m3_d: 'Installation complète sur vos comptes, passation claire et 30 jours de garantie corrective.',
 
-      // Final CTA (Unambiguous 24h)
-      cta_kicker: 'Aperçu gratuit livré sous 24 h · Sans engagement',
-      cta_title: 'Recevez un aperçu gratuit sur votre vrai fichier sous 24 h.',
-      cta_sub: 'Envoyez 1 page de catalogue PDF, 1 facture exemple ou 3 questions clients : vous recevez un aperçu fonctionnel et un devis fixe sous 24 h.',
-      cta_wa_btn: 'Envoyer mon exemple sur WhatsApp',
+      // Final CTA (Non-breaking space "sous 24 h.")
+      cta_kicker: 'Aperçu gratuit livré sous&nbsp;24&nbsp;h · Sans engagement',
+      cta_title: 'Recevez un aperçu gratuit sur votre vrai fichier sous&nbsp;24&nbsp;h.',
+      cta_sub: 'Envoyez 1 page de catalogue PDF, 1 facture exemple ou 3 questions clients : vous recevez un aperçu fonctionnel et un devis fixe sous&nbsp;24&nbsp;h.',
+      cta_email_btn: 'contact@solvik.studio',
+      cta_wa_btn: 'Écrire sur WhatsApp',
 
       // Footer & Legal Modal
       footer_credit: 'Studio indépendant fondé par Abdoul Karim Faskoye · Basé en Turquie (clients Europe & Turquie)',
-      footer_legal: 'Cadrage écrit validé avant tout acompte · Règlement USD / EUR / TRY (virement IBAN / Wise)',
+      footer_legal: 'Cadrage écrit validé avant tout acompte · Facturation en USD · Règlement USD / EUR / TRY (virement IBAN / Wise)',
       footer_legal_btn: 'Mentions légales & Confidentialité',
-      footer_demo: 'Démo live',
+      footer_demo: 'Démo Catalogue B2B',
       legal_modal_title: 'Mentions légales & Confidentialité (RGPD)',
       legal_ed_t: 'Éditeur',
       legal_ed_d: 'Solvik — Studio indépendant d’automatisation dirigé par Abdoul Karim Faskoye, basé en Turquie (prestations à distance Europe & Turquie). Contact : contact@solvik.studio · WhatsApp : +90 534 077 46 48.',
       legal_gdpr_t: 'Données personnelles & fichiers de test (RGPD)',
-      legal_gdpr_d: 'Ce site ne dépose aucun cookie publicitaire ni traceur tiers. Les exemples de PDF, catalogues ou messages transmis volontairement par WhatsApp ou email servent uniquement à préparer votre aperçu gratuit sous 24 h et votre devis, ne sont jamais partagés ni réutilisés, et sont supprimés sur simple demande.',
+      legal_gdpr_d: 'Ce site ne dépose aucun cookie publicitaire ni traceur tiers. Les exemples de PDF, catalogues ou messages transmis volontairement par email ou WhatsApp servent uniquement à préparer votre aperçu gratuit sous 24 h et votre devis, ne sont jamais partagés ni réutilisés, et sont supprimés sur simple demande.',
       legal_own_t: 'Déploiement & règlement',
       legal_own_d: 'Tous les systèmes sont installés directement sur les comptes du client (Google Workspace, Meta, GitHub, serveur dédié UE). Aucun acompte n’est demandé avant validation d’un cadrage écrit. Règlement par virement bancaire USD / EUR / TRY (IBAN / Wise).',
       modal_video_close: 'Fermer',
       modal_video_title: 'Démo réelle · WhatsApp + Google Calendar + CRM (17 s)',
       modal_video_s3_title: 'Capture réelle · Google Drive → Gemini → Sheets (Back-Office IA)',
 
-      // System 01 — Assistant Page
+      // System 01 — Assistant Page (5–7 jours)
       s1_kicker: 'Système 01 · Cliniques · Export · Services',
       s1_title: 'Assistant IA WhatsApp & Instagram 24/7',
       s1_lead: 'Réponses instantanées en FR/TR/EN, qualification anti-doublon et prise de rendez-vous connectée à votre agenda — installé sur vos propres comptes.',
@@ -115,11 +120,11 @@
       p2_name: 'Complet · RAG + RDV',
       p2_sub: 'WhatsApp + Instagram + Agenda',
       p2_desc: 'Base FAQ sur Google Sheets, réservation Google Calendar et relance J-1.',
-      pack_once: 'Forfait unique · 5–7 j',
+      pack_once: 'Forfait unique · 5–7 jours',
       tab_bridge: 'Essentiel · FR → TR',
       tab_omni: 'Complet · RAG + RDV',
       pipe_dedup: '2. Anti-doublon',
-      bridge_ready: 'Prêt · Aperçu simulé',
+      bridge_ready: 'Prêt · Exemple client (€)',
       status_ready: 'Prêt',
       status_wait: 'En attente',
       tg_team: 'Équipe Istanbul',
@@ -127,12 +132,12 @@
       dup_title: 'Doublon bloqué',
       dup_badge: 'DOUBLON IGNORÉ',
       dup_desc: 'Message déjà traité il y a 12 s. Aucun double envoi au client, aucune alerte inutile sur Telegram.',
-      sim_preview_tag: 'Aperçu simulé · 3 scénarios',
+      sim_preview_tag: 'Exemple client (€) · 3 scénarios',
       real_n8n_btn: 'Voir la démo vidéo (17 s)',
       sec_clinic: 'Clinique',
       sec_wholesale: 'Grossiste',
       sec_agency: 'Cabinet',
-      omni_sim_hint: 'Aperçu simulé : cliquez sur un sujet ci-dessus ou directement sur un créneau.',
+      omni_sim_hint: 'Exemple client (€) : cliquez sur un sujet ci-dessus ou directement sur un créneau.',
       s1_acc_1_t: 'Coûts directs & API (0 $ / mois Solvik obligatoire)',
       s1_acc_1_d: 'Hébergement dédié à prix coûtant (~10 à 30 $/mois selon volume) + API officielle Meta : 1 000 réponses/mois gratuites, puis 0,0009 $/réponse. Maintenance clinique optionnelle sans engagement : 149 $ / mois.',
       s1_acc_2_t: 'Autonomie & garde-fous',
@@ -140,19 +145,19 @@
       s1_acc_3_t: 'Numéro WhatsApp & déploiement',
       s1_acc_3_d: 'Connexion via l’API officielle Meta (boîte dédiée pour votre équipe, ou numéro dédié si vous souhaitez garder votre app mobile actuelle intacte). Paiement 50 % / 50 %, test gratuit, remboursement complet si non satisfait et 30 jours de garantie corrective.',
 
-      // System 02 — Catalogue Page
+      // System 02 — Catalogue Page (3–5 jours, Tailles 1–5 = 5 pcs/série)
       s2_kicker: 'Système 02 · Grossistes textile · Showrooms · B2B',
       s2_title: 'Catalogue PDF → Mini-App WhatsApp',
       s2_lead: 'Remplacez vos PDF lourds par un catalogue mobile ultra-rapide (FR / TR / EN) avec vraies photos par coloris et commande pré-remplie en 1 clic vers WhatsApp.',
       s2_tab_pdf: 'PDF classique (42 Mo)',
       s2_unit_price: '19 € / pc',
-      s2_phone_cta: 'Ouvrir la démo live',
+      s2_phone_cta: 'Ouvrir la démo Catalogue B2B',
       s2_pdf_warn: 'Zoom obligatoire, chargement lent en 4G, références recopiées à la main.',
       s2_see_solvik: 'Voir la version Solvik',
-      s2_wa_gen: 'Message WhatsApp généré',
-      s2_wa_hint: 'Testez les pastilles couleur, la quantité ou la langue (FR / TR / EN) pour voir le message se mettre à jour.',
-      s2_open_btn: 'Ouvrir la démo plein écran',
-      s2_price_lbl: 'Forfait unique · Livré en 3–5 j',
+      s2_wa_gen: 'Message WhatsApp généré · Exemple client (€)',
+      s2_wa_hint: 'Testez les pastilles couleur, la quantité ou la langue (FR / TR / EN) pour voir le message se mettre à jour (1 série = 5 pcs, tailles 1–5).',
+      s2_open_btn: 'Ouvrir la démo Catalogue B2B',
+      s2_price_lbl: 'Forfait unique · Livré en 3–5 jours',
       s2_price_split: '325 $ au cadrage · 325 $ après validation',
       s2_acc_1_t: 'Hébergement & options de mise à jour',
       s2_acc_1_d: '0 $ / mois Solvik obligatoire et 0 $ / mois d’hébergement sur votre propre compte. Option maintenance sans engagement : 99 $ / mois (2 mises à jour/mois) ou 149 $ / mois (mises à jour hebdomadaires sous 24 h).',
@@ -161,15 +166,15 @@
       s2_acc_3_t: 'Garanties & règlement',
       s2_acc_3_d: 'Aperçu gratuit sur 1 page de votre vrai PDF sous 24 h, règlement 50 % / 50 % (325 $ / 325 $), remboursement complet si non satisfait et 30 jours de garantie corrective.',
 
-      // System 03 — Back-Office Page
+      // System 03 — Back-Office Page (5–7 jours)
       s3_kicker: 'Système 03 · PME · Cabinets · Export',
       s3_title: 'Back-Office Google Workspace Factures & Devis',
       s3_lead: 'Déposez vos PDF dans Drive ou Gmail : Gemini extrait montants, TVA et échéances dans Google Sheets, bloque les doublons et isole les scans flous.',
-      s3_price_lbl: 'Forfait unique · Livré en 5–7 j',
+      s3_price_lbl: 'Forfait unique · Livré en 5–7 jours',
       s3_click_hint: 'Cliquez sur une facture pour tester',
       real_s3_btn: 'Voir la vraie capture',
       s3_drop_lbl: 'Déposer un PDF dans Inbox_Factures_PDF',
-      s3_sim_tag: 'Aperçu simulé',
+      s3_sim_tag: 'Exemple client (€)',
       s3_pdf_rev: '+2 400 € · Recette',
       s3_pdf_exp: '−380 € · Dépense',
       s3_pdf_dup: 'Tester anti-doublon',
@@ -178,7 +183,7 @@
       kpi_rev: 'Recettes (EUR)',
       kpi_net: 'Solde Net',
       kpi_alerts: 'Alertes < 7j',
-      s3_chart_title: 'Trésorerie EUR (Recettes vs Dépenses)',
+      s3_chart_title: 'Trésorerie EUR — Exemple client (Recettes vs Dépenses)',
       s3_ratio_lbl: 'Recettes',
       s3_wait_banner: 'Cliquez sur une facture ci-dessus pour lancer l’extraction vers Google Sheets…',
       s3_acc_1_t: 'Coûts directs & Google Workspace',
@@ -194,7 +199,8 @@
       packs_sub: 'Associez deux systèmes Solvik dans un même déploiement et bénéficiez de 150 $ de remise immédiate. Même livraison rapide, 100 % sur vos comptes.',
       packs_save_badge: '−150 $ inclus',
       packs_instead: 'au lieu de',
-      packs_wa_btn: 'Demander ce pack sur WhatsApp',
+      packs_wa_btn: 'Demander via WhatsApp',
+      packs_email_btn: 'Par email',
       pk1_tag: 'Pack 01 · Export / Grossiste',
       pk1_title: 'Catalogue Mobile + Back-Office Factures',
       pk1_items: 'Catalogue PDF → Mini-App (650 $) + Back-Office Factures & Devis (890 $)',
@@ -213,14 +219,14 @@
       pk_s1_t: '1. Choisissez 2 systèmes',
       pk_s1_d: 'Sélectionnez l’un des 3 packs ci-dessus selon votre activité (ou précisez la version Essentiel / Complet).',
       pk_s2_t: '2. Envoyez 1 exemple de chaque besoin',
-      pk_s2_d: 'Transmettez 1 fichier par système sur WhatsApp ou par email à contact@solvik.studio.',
-      pk_s3_t: '3. Aperçu gratuit + devis pack sous 24 h',
+      pk_s2_d: 'Transmettez 1 fichier par système par email à contact@solvik.studio ou sur WhatsApp.',
+      pk_s3_t: '3. Aperçu gratuit + devis pack sous&nbsp;24&nbsp;h',
       pk_s3_d: 'Vous recevez votre aperçu fonctionnel et votre devis pack (−150 $ appliqués), règlement 50 % / 50 %.',
-      packs_cta_title: 'Prêt à combiner deux systèmes ?',
-      packs_cta_sub: 'Envoyez vos deux exemples par WhatsApp ou email : aperçu gratuit et devis avec la remise de −150 $ livrés sous 24 h.',
-      packs_cta_wa: 'Demander un pack (−150 $) sur WhatsApp',
+      packs_cta_title: 'Prêt à combiner deux systèmes sous&nbsp;24&nbsp;h&nbsp;?',
+      packs_cta_sub: 'Envoyez vos deux exemples par email ou WhatsApp : aperçu gratuit et devis avec la remise de −150 $ livrés sous&nbsp;24&nbsp;h.',
+      packs_cta_wa: 'Demander un pack sur WhatsApp',
 
-      // WhatsApp prefills
+      // Prefills
       wa_prefill_default: 'Bonjour Solvik, j’aimerais recevoir un aperçu gratuit sous 24 h sur mon fichier exemple.',
       wa_prefill_s1: 'Bonjour Solvik, je souhaite un aperçu gratuit pour le Système 01 (Assistant IA WhatsApp & Instagram 24/7).',
       wa_prefill_s2: 'Bonjour Solvik, je souhaite un aperçu gratuit pour le Système 02 (Catalogue PDF → Mini-App WhatsApp).',
@@ -234,36 +240,39 @@
       nav_systems: 'Sistemler',
       nav_packs: 'Paketler',
       nav_packs_badge: 'Paketler (−150 $)',
+      nav_contact: 'İletişime geç',
       sys_tab_01: '01 · AI Asistan',
       sys_tab_02: '02 · Katalog',
       sys_tab_03: '03 · Ön Muhasebe',
       sys_tab_packs: 'Paketler (−150 $)',
-      back_home: 'Ana Sayfa',
       btn_reset: 'Sıfırla',
       accordion_title: 'Detaylar ve koşullar',
       accordion_sub: 'Doğrudan API maliyetleri, tam kontrol, isteğe bağlı bakım ve garanti',
+      client_example_tag: 'Müşteri örneği',
 
-      // Homepage Hero
-      home_badge: 'Bağımsız stüdyo · FR / TR / EN · 3–5 gün teslim',
+      // Homepage Hero (Uniform 3–7 gün)
+      home_badge: 'Bağımsız stüdyo · FR / TR / EN · 3–7 gün teslim',
       home_title: 'Net bir sorun. Size özel bir çözüm.',
-      home_sub: 'Kendi hesaplarınıza 3–5 günde kurulan, zorunlu SaaS aboneliği olmayan kullanıma hazır yapay zekâ sistemleri.',
+      home_sub: 'Kendi hesaplarınıza 3–7 günde kurulan, zorunlu SaaS aboneliği olmayan kullanıma hazır yapay zekâ sistemleri.',
       home_cta_systems: 'Sistemleri incele',
+      home_cta_email: 'E-posta (contact@solvik.studio)',
       home_cta_wa: 'WhatsApp',
 
-      // Homepage Proof Strip (3 key proofs)
-      proof_1_val: '3–5 gün',
+      // Homepage Proof Strip (Uniform 3–7 gün)
+      proof_1_val: '3–7 gün',
       proof_1_lbl: 'Canlı kurulum',
       proof_2_val: '0 $/ay',
       proof_2_lbl: 'Zorunlu abonelik yok',
       proof_3_val: 'FR · TR · EN',
       proof_3_lbl: 'Avrupa & Türkiye',
 
-      // Homepage Mini-Visual Labels
-      mv1_fr_msg: 'Lyon’a 50 elbise fiyatı nedir?',
-      mv1_tr_tag: 'TR Özet',
-      mv1_tr_msg: 'Lyon 50 adet · Kalifiye',
+      // Homepage Light Miniature Visual Labels
+      mv1_client_msg: 'Ön görüşme ücreti ve bu hafta müsaitlik?',
+      mv1_ai_msg: 'Ön değerlendirme 90 € · Per 15:00 müsait.',
+      mv1_slot_lbl: 'Per 15:00',
+      mv1_slot_status: 'Onaylı',
       mv2_cta: 'WhatsApp',
-      mv3_badge: 'OK',
+      mv3_row_status: 'İşlendi',
 
       // Homepage Services Cards
       home_sys_kicker: 'Kuruluma hazır 3 sistem',
@@ -288,39 +297,40 @@
       home_bundle_desc: 'İşinize uygun iki sistemi birlikte kurdurun (örn. Mobil Katalog + Fatura Sistemi veya Asistan + Fatura) ve pakette 150 $ indirim kazanın.',
       home_bundle_cta: 'Paketleri ve indirimi gör',
 
-      // Homepage Method
+      // Homepage Method (Uniform 3–7 gün)
       method_kicker: 'Çalışma Şekli',
       method_title: 'Net, hızlı, zorunlu toplantısız.',
       m1_t: '1. 1 örnek dosya gönderin',
-      m1_d: '1 sayfa PDF katalog, 1 örnek fatura veya 3 müşteri sorusunu WhatsApp ya da e-posta ile paylaşın.',
-      m2_t: '2. 24 saatte ücretsiz önizleme',
+      m1_d: '1 sayfa PDF katalog, 1 örnek fatura veya 3 müşteri sorusunu e-posta ya da WhatsApp ile paylaşın.',
+      m2_t: '2. 24&nbsp;saatte ücretsiz önizleme',
       m2_d: 'Kendi dosyanız üzerinde çalışan önizlemeyi ve sabit fiyat teklifini taahhütsüz inceleyin.',
-      m3_t: '3. 3–5 günde canlı kurulum',
+      m3_t: '3. 3–7 günde canlı kurulum',
       m3_d: 'Kendi hesaplarınıza tam kurulum, açık teslim rehberi ve 30 gün düzeltme garantisi.',
 
-      // Final CTA (Unambiguous 24h)
-      cta_kicker: '24 saatte ücretsiz önizleme · Taahhütsüz',
-      cta_title: 'Kendi dosyanızla 24 saat içinde ücretsiz önizleme alın.',
-      cta_sub: '1 sayfa PDF katalog, 1 örnek fatura veya 3 müşteri sorusu gönderin: 24 saat içinde çalışan önizleme ve sabit teklif alın.',
-      cta_wa_btn: 'Örneğimi WhatsApp’tan Gönder',
+      // Final CTA
+      cta_kicker: '24&nbsp;saatte ücretsiz önizleme · Taahhütsüz',
+      cta_title: 'Kendi dosyanızla 24&nbsp;saat içinde ücretsiz önizleme alın.',
+      cta_sub: '1 sayfa PDF katalog, 1 örnek fatura veya 3 müşteri sorusu gönderin: 24&nbsp;saat içinde çalışan önizleme ve sabit teklif alın.',
+      cta_email_btn: 'contact@solvik.studio',
+      cta_wa_btn: 'WhatsApp’tan Yazın',
 
       // Footer & Legal Modal
       footer_credit: 'Abdoul Karim Faskoye tarafından kurulan bağımsız stüdyo · Türkiye merkezli (Avrupa & Türkiye)',
-      footer_legal: 'Ön ödeme öncesi yazılı kapsam onayı · USD / EUR / TRY ödeme (IBAN / Wise)',
+      footer_legal: 'Ön ödeme öncesi yazılı kapsam onayı · USD faturalandırma · USD / EUR / TRY ödeme (IBAN / Wise)',
       footer_legal_btn: 'Yasal Bilgiler & Gizlilik',
-      footer_demo: 'Canlı demo',
+      footer_demo: 'B2B Katalog Demosu',
       legal_modal_title: 'Yasal Bilgiler & Gizlilik (KVKK / GDPR)',
       legal_ed_t: 'Yayıncı',
       legal_ed_d: 'Solvik — Türkiye merkezli, Abdoul Karim Faskoye yönetiminde bağımsız otomasyon stüdyosu (Avrupa ve Türkiye uzaktan hizmet). İletişim: contact@solvik.studio · WhatsApp: +90 534 077 46 48.',
       legal_gdpr_t: 'Kişisel veriler ve test dosyaları',
-      legal_gdpr_d: 'Bu sitede reklam çerezi veya üçüncü taraf izleyici bulunmaz. WhatsApp veya e-posta ile paylaştığınız örnek PDF, katalog ya da mesajlar yalnızca 24 saatlik ücretsiz önizleme ve teklif hazırlığı için kullanılır, paylaşılmaz ve talep üzerine silinir.',
+      legal_gdpr_d: 'Bu sitede reklam çerezi veya üçüncü taraf izleyici bulunmaz. E-posta veya WhatsApp ile paylaştığınız örnek PDF, katalog ya da mesajlar yalnızca 24 saatlik ücretsiz önizleme ve teklif hazırlığı için kullanılır, paylaşılmaz ve talep üzerine silinir.',
       legal_own_t: 'Kurulum ve ödeme',
       legal_own_d: 'Tüm sistemler doğrudan müşterinin kendi hesaplarına kurulur (Google Workspace, Meta, GitHub, AB sunucusu). Yazılı kapsam onayı olmadan ön ödeme alınmaz. Ödeme USD / EUR / TRY banka havalesi (IBAN / Wise) ile yapılır.',
       modal_video_close: 'Kapat',
       modal_video_title: 'Gerçek demo · WhatsApp + Google Calendar + CRM (17 sn)',
       modal_video_s3_title: 'Gerçek ekran kaydı · Google Drive → Gemini → Sheets (Fatura AI)',
 
-      // System 01 — Assistant Page
+      // System 01 — Assistant Page (5–7 gün)
       s1_kicker: 'Sistem 01 · Klinikler · İhracat · Hizmet',
       s1_title: '7/24 WhatsApp & Instagram AI Asistanı',
       s1_lead: 'FR/TR/EN anlık yanıtlar, çift mesaj koruması ve takviminize bağlı otomatik randevu — doğrudan kendi hesaplarınızda.',
@@ -334,7 +344,7 @@
       tab_bridge: 'Temel · FR → TR',
       tab_omni: 'Tam · RAG + Randevu',
       pipe_dedup: '2. Çift kontrol',
-      bridge_ready: 'Hazır · Simülasyon',
+      bridge_ready: 'Hazır · Müşteri örneği (€)',
       status_ready: 'Hazır',
       status_wait: 'Bekliyor',
       tg_team: 'İstanbul Ekibi',
@@ -342,12 +352,12 @@
       dup_title: 'Çift mesaj engellendi',
       dup_badge: 'ATLANDI',
       dup_desc: 'Mesaj 12 sn önce işlendi. Müşteriye çift yanıt gitmedi, Telegram’a gereksiz bildirim düşmedi.',
-      sim_preview_tag: 'Simülasyon · 3 gerçek senaryo',
+      sim_preview_tag: 'Müşteri örneği (€) · 3 senaryo',
       real_n8n_btn: 'Gerçek videoyu izle (17 sn)',
       sec_clinic: 'Klinik',
       sec_wholesale: 'Toptancı',
       sec_agency: 'Ofis',
-      omni_sim_hint: 'Simülasyon önizlemesi: yukarıdan bir konuya veya doğrudan bir zaman aralığına tıklayın.',
+      omni_sim_hint: 'Müşteri örneği (€): yukarıdan bir konuya veya doğrudan bir zaman aralığına tıklayın.',
       s1_acc_1_t: 'Doğrudan API & barındırma giderleri (0 $ / ay zorunlu Solvik ücreti)',
       s1_acc_1_d: 'Kendi sunucunuzda maliyetine çalışır (hacme göre ~10–30 $/ay) + resmi Meta API: ayda 1.000 yanıt ücretsiz, sonrasında yanıt başına 0,0009 $. İsteğe bağlı klinik bakım: 149 $ / ay (taahhütsüz).',
       s1_acc_2_t: 'Tam kontrol ve güvenlik sınırları',
@@ -355,18 +365,18 @@
       s1_acc_3_t: 'WhatsApp numarası ve garanti',
       s1_acc_3_d: 'Resmi Meta API ile bağlanır (ekip için özel gelen kutusu veya mevcut telefon uygulamanızı korumak için ayrı hat). %50 / %50 ödeme, ücretsiz test, memnun kalmazsanız tam iade ve 30 gün düzeltme garantisi.',
 
-      // System 02 — Catalogue Page
+      // System 02 — Catalogue Page (3–5 gün, Beden 1–5)
       s2_kicker: 'Sistem 02 · Tekstil Toptancıları · Showroom · B2B',
       s2_title: 'PDF Katalog → WhatsApp Mini-App',
       s2_lead: 'Ağır PDF’leri 3 dilli (FR / TR / EN) hızlı mobil kataloğa dönüştürün: gerçek renk fotoğrafları ve tek tıkla hazır WhatsApp siparişi.',
       s2_tab_pdf: 'Klasik PDF (42 MB)',
       s2_unit_price: '19 € / adet',
-      s2_phone_cta: 'Canlı demoyu aç',
+      s2_phone_cta: 'B2B Katalog Demosunu Aç',
       s2_pdf_warn: 'Sürekli yakınlaştırma, 4G’de yavaş yükleme, elle yazılan kodlar.',
       s2_see_solvik: 'Solvik sürümünü gör',
-      s2_wa_gen: 'Oluşturulan WhatsApp mesajı',
-      s2_wa_hint: 'Mesajın anlık güncellenmesini görmek için renkleri, seri adedini veya dili (FR / TR / EN) değiştirin.',
-      s2_open_btn: 'Tam ekran canlı demoyu aç',
+      s2_wa_gen: 'Oluşturulan WhatsApp mesajı · Müşteri örneği (€)',
+      s2_wa_hint: 'Mesajın anlık güncellenmesini görmek için renkleri, seri adedini veya dili değiştirin (1 seri = 5 adet, beden 1–5).',
+      s2_open_btn: 'B2B Katalog Demosunu Aç',
       s2_price_lbl: 'Tek seferlik · 3–5 günde teslim',
       s2_price_split: '325 $ başlangıç · 325 $ onay sonrası',
       s2_acc_1_t: 'Barındırma ve güncelleme seçenekleri',
@@ -376,7 +386,7 @@
       s2_acc_3_t: 'Garanti ve ödeme',
       s2_acc_3_d: 'Gerçek PDF’inizden 1 sayfa ile 24 saatte ücretsiz önizleme, %50 / %50 ödeme (325 $ / 325 $), memnun kalmazsanız tam iade ve 30 gün düzeltme garantisi.',
 
-      // System 03 — Back-Office Page
+      // System 03 — Back-Office Page (5–7 gün)
       s3_kicker: 'Sistem 03 · KOBİ · Ofisler · İhracat',
       s3_title: 'Google Workspace Fatura & Teklif Sistemi',
       s3_lead: 'PDF’leri Drive veya Gmail’e bırakın: Gemini tutar, KDV ve vadeyi Google Sheets’e işler, çift faturaları engeller ve bulanık taramaları ayırır.',
@@ -384,7 +394,7 @@
       s3_click_hint: 'Test etmek için bir faturaya tıklayın',
       real_s3_btn: 'Gerçek kaydı izle',
       s3_drop_lbl: 'Inbox_Factures_PDF klasörüne PDF bırakın',
-      s3_sim_tag: 'Simülasyon',
+      s3_sim_tag: 'Müşteri örneği (€)',
       s3_pdf_rev: '+2 400 € · Gelir',
       s3_pdf_exp: '−380 € · Gider',
       s3_pdf_dup: 'Çift fatura testi',
@@ -393,7 +403,7 @@
       kpi_rev: 'Gelirler (EUR)',
       kpi_net: 'Net Bakiye',
       kpi_alerts: 'Uyarı < 7g',
-      s3_chart_title: 'EUR Nakit Akışı (Gelir vs Gider)',
+      s3_chart_title: 'EUR Nakit Akışı — Müşteri örneği (Gelir vs Gider)',
       s3_ratio_lbl: 'Gelir',
       s3_wait_banner: 'Google Sheets aktarımını başlatmak için yukarıdan bir faturaya tıklayın…',
       s3_acc_1_t: 'Doğrudan maliyetler ve Google Workspace',
@@ -409,7 +419,8 @@
       packs_sub: 'İki Solvik sistemini tek kurulumda birleştirin ve anında 150 $ indirim kazanın. Aynı hızlı teslimat, %100 kendi hesaplarınızda.',
       packs_save_badge: '−150 $ indirimli',
       packs_instead: 'normalde',
-      packs_wa_btn: 'Bu paketi WhatsApp’tan iste',
+      packs_wa_btn: 'WhatsApp ile iste',
+      packs_email_btn: 'E-posta ile',
       pk1_tag: 'Paket 01 · İhracat / Toptancı',
       pk1_title: 'Mobil Katalog + Fatura Sistemi',
       pk1_items: 'Mobil Katalog (650 $) + Google Workspace Fatura Sistemi (890 $)',
@@ -428,14 +439,14 @@
       pk_s1_t: '1. İki sistem seçin',
       pk_s1_d: 'Yukarıdaki 3 paketten işinize uygun olanı belirleyin (Temel veya Tam Asistan seçeneğini belirtin).',
       pk_s2_t: '2. Her ihtiyaç için 1 örnek gönderin',
-      pk_s2_d: 'WhatsApp veya contact@solvik.studio üzerinden her sistem için 1 örnek dosya paylaşın.',
-      pk_s3_t: '3. 24 saatte ücretsiz önizleme + paket teklifi',
-      pk_s3_d: 'Çalışan önizlemeniz ve −150 $ indirimli sabit teklifiniz 24 saatte iletilir; ödeme %50 / %50.',
+      pk_s2_d: 'contact@solvik.studio adresine e-posta veya WhatsApp üzerinden her sistem için 1 örnek dosya paylaşın.',
+      pk_s3_t: '3. 24&nbsp;saatte ücretsiz önizleme + paket teklifi',
+      pk_s3_d: 'Çalışan önizlemeniz ve −150 $ indirimli sabit teklifiniz 24&nbsp;saatte iletilir; ödeme %50 / %50.',
       packs_cta_title: 'İki sistemi birleştirmeye hazır mısınız?',
-      packs_cta_sub: 'İki örneğinizi WhatsApp veya e-posta ile gönderin: 24 saatte ücretsiz önizleme ve −150 $ indirimli teklif alın.',
-      packs_cta_wa: 'WhatsApp’tan paket (−150 $) iste',
+      packs_cta_sub: 'İki örneğinizi e-posta veya WhatsApp ile gönderin: 24&nbsp;saatte ücretsiz önizleme ve −150 $ indirimli teklif alın.',
+      packs_cta_wa: 'WhatsApp’tan paket iste',
 
-      // WhatsApp prefills
+      // Prefills
       wa_prefill_default: 'Merhaba Solvik, örnek dosyamla 24 saat içinde ücretsiz önizleme almak istiyorum.',
       wa_prefill_s1: 'Merhaba Solvik, Sistem 01 (7/24 WhatsApp & Instagram AI Asistanı) için ücretsiz önizleme istiyorum.',
       wa_prefill_s2: 'Merhaba Solvik, Sistem 02 (PDF Katalog → WhatsApp Mini-App) için ücretsiz önizleme istiyorum.',
@@ -449,36 +460,39 @@
       nav_systems: 'Systems',
       nav_packs: 'Bundles',
       nav_packs_badge: 'Bundles (−$150)',
+      nav_contact: 'Contact us',
       sys_tab_01: '01 · AI Assistant',
       sys_tab_02: '02 · Catalogue',
       sys_tab_03: '03 · Back-Office',
       sys_tab_packs: 'Bundles (−$150)',
-      back_home: 'Home',
       btn_reset: 'Reset',
       accordion_title: 'Details & terms',
       accordion_sub: 'Direct API costs, ownership, optional maintenance & guarantees',
+      client_example_tag: 'Client example',
 
-      // Homepage Hero
-      home_badge: 'Independent studio · FR / TR / EN · 3–5 day delivery',
+      // Homepage Hero (Uniform 3–7 days)
+      home_badge: 'Independent studio · FR / TR / EN · 3–7 day delivery',
       home_title: 'One clear problem. One tailored solution.',
-      home_sub: 'Ready-to-deploy AI systems installed directly on your own tools in 3 to 5 days — with no mandatory SaaS subscription.',
+      home_sub: 'Ready-to-deploy AI systems installed directly on your own tools in 3 to 7 days — with no mandatory SaaS subscription.',
       home_cta_systems: 'Explore our systems',
+      home_cta_email: 'Email (contact@solvik.studio)',
       home_cta_wa: 'WhatsApp',
 
-      // Homepage Proof Strip (3 key proofs)
-      proof_1_val: '3–5 days',
+      // Homepage Proof Strip (Uniform 3–7 days)
+      proof_1_val: '3–7 days',
       proof_1_lbl: 'Live delivery',
       proof_2_val: '$0/mo',
       proof_2_lbl: 'No forced SaaS fee',
       proof_3_val: 'FR · TR · EN',
       proof_3_lbl: 'Europe & Turkey',
 
-      // Homepage Mini-Visual Labels
-      mv1_fr_msg: 'Price for 50 dresses to Lyon?',
-      mv1_tr_tag: 'TR Card',
-      mv1_tr_msg: 'Lyon 50 pcs · Qualified',
+      // Homepage Light Miniature Visual Labels
+      mv1_client_msg: 'Consultation fee & slots this week?',
+      mv1_ai_msg: 'Consultation €90 · Thu 15:00 open.',
+      mv1_slot_lbl: 'Thu 15:00',
+      mv1_slot_status: 'Confirmed',
       mv2_cta: 'WhatsApp',
-      mv3_badge: 'OK',
+      mv3_row_status: 'Logged',
 
       // Homepage Services Cards
       home_sys_kicker: '3 turnkey systems',
@@ -503,39 +517,40 @@
       home_bundle_desc: 'Pair two tailored systems in one deployment (e.g. Mobile Catalogue + Invoices or Assistant + Invoices) and save $150 straight away.',
       home_bundle_cta: 'View bundles & discount',
 
-      // Homepage Method
+      // Homepage Method (Uniform 3–7 days)
       method_kicker: 'How it works',
       method_title: 'Direct, concrete, no sales calls required.',
       m1_t: '1. Send 1 sample file',
-      m1_d: '1 PDF catalogue page, 1 sample invoice or 3 client questions via WhatsApp or email.',
-      m2_t: '2. Free preview delivered in 24h',
+      m1_d: '1 PDF catalogue page, 1 sample invoice or 3 client questions by email or WhatsApp.',
+      m2_t: '2. Free preview delivered in&nbsp;24h',
       m2_d: 'Review a working preview on your real file alongside a fixed quote, with zero commitment.',
-      m3_t: '3. Live in production in 3–5 days',
+      m3_t: '3. Live delivery in 3–7 days',
       m3_d: 'Installed directly on your own accounts with clear handover and a 30-day bug-fix warranty.',
 
-      // Final CTA (Unambiguous 24h)
-      cta_kicker: 'Free preview delivered in 24h · No commitment',
-      cta_title: 'Get a free preview on your real file within 24 hours.',
-      cta_sub: 'Send 1 PDF catalogue page, 1 sample invoice or 3 customer questions: receive a working preview and a fixed quote within 24 hours.',
-      cta_wa_btn: 'Send my sample on WhatsApp',
+      // Final CTA
+      cta_kicker: 'Free preview delivered in&nbsp;24h · No commitment',
+      cta_title: 'Get a free preview on your real file within&nbsp;24&nbsp;hours.',
+      cta_sub: 'Send 1 PDF catalogue page, 1 sample invoice or 3 customer questions: receive a working preview and a fixed quote within&nbsp;24&nbsp;hours.',
+      cta_email_btn: 'contact@solvik.studio',
+      cta_wa_btn: 'Message on WhatsApp',
 
       // Footer & Legal Modal
       footer_credit: 'Independent studio founded by Abdoul Karim Faskoye · Based in Turkey (Europe & Turkey clients)',
-      footer_legal: 'Written scope approved before any deposit · USD / EUR / TRY billing (IBAN / Wise)',
+      footer_legal: 'Written scope approved before any deposit · USD billing · USD / EUR / TRY transfer (IBAN / Wise)',
       footer_legal_btn: 'Legal Notice & Privacy',
-      footer_demo: 'Live demo',
+      footer_demo: 'B2B Catalogue Demo',
       legal_modal_title: 'Legal Notice & Privacy (GDPR)',
       legal_ed_t: 'Publisher',
       legal_ed_d: 'Solvik — Independent automation studio led by Abdoul Karim Faskoye, based in Turkey (remote services across Europe & Turkey). Contact: contact@solvik.studio · WhatsApp: +90 534 077 46 48.',
       legal_gdpr_t: 'Personal data & test files (GDPR)',
-      legal_gdpr_d: 'This website sets no advertising cookies or third-party trackers. Sample PDFs, catalogues or messages shared via WhatsApp or email are used solely to build your 24h free preview and quote, are never shared or reused, and are deleted on request.',
+      legal_gdpr_d: 'This website sets no advertising cookies or third-party trackers. Sample PDFs, catalogues or messages shared via email or WhatsApp are used solely to build your 24h free preview and quote, are never shared or reused, and are deleted on request.',
       legal_own_t: 'Deployment & payment',
       legal_own_d: 'All systems are installed directly on client-owned accounts (Google Workspace, Meta, GitHub, EU server). No deposit is requested before a written scope is approved. Payment via USD / EUR / TRY bank transfer (IBAN / Wise).',
       modal_video_close: 'Close',
       modal_video_title: 'Real demo · WhatsApp + Google Calendar + CRM (17s)',
       modal_video_s3_title: 'Real capture · Google Drive → Gemini → Sheets (AI Back-Office)',
 
-      // System 01 — Assistant Page
+      // System 01 — Assistant Page (5–7 days)
       s1_kicker: 'System 01 · Clinics · Export · Services',
       s1_title: '24/7 WhatsApp & Instagram AI Assistant',
       s1_lead: 'Instant replies in FR/TR/EN, duplicate protection and live calendar booking — deployed directly on your own accounts.',
@@ -545,11 +560,11 @@
       p2_name: 'Full · RAG + Booking',
       p2_sub: 'WhatsApp + Instagram + Calendar',
       p2_desc: 'Google Sheets FAQ pricing, Google Calendar booking and 24h reminder.',
-      pack_once: 'One-time fee · 5–7d',
+      pack_once: 'One-time fee · 5–7 days',
       tab_bridge: 'Essential · FR → TR',
       tab_omni: 'Full · RAG + Booking',
       pipe_dedup: '2. Dedupe',
-      bridge_ready: 'Ready · Simulated preview',
+      bridge_ready: 'Ready · Client example (€)',
       status_ready: 'Ready',
       status_wait: 'Waiting',
       tg_team: 'Istanbul Team',
@@ -557,12 +572,12 @@
       dup_title: 'Duplicate blocked',
       dup_badge: 'SKIPPED',
       dup_desc: 'Message already processed 12s ago. No duplicate reply sent to the customer and no extra Telegram ping.',
-      sim_preview_tag: 'Simulated preview · 3 scenarios',
+      sim_preview_tag: 'Client example (€) · 3 scenarios',
       real_n8n_btn: 'Watch real demo (17s)',
       sec_clinic: 'Clinic',
       sec_wholesale: 'Wholesale',
       sec_agency: 'Firm',
-      omni_sim_hint: 'Simulated preview: click a topic above or directly select an open time slot.',
+      omni_sim_hint: 'Client example (€): click a topic above or directly select an open time slot.',
       s1_acc_1_t: 'Direct API & hosting costs ($0 / mo mandatory Solvik fee)',
       s1_acc_1_d: 'Runs at cost on your accounts (~$10–30/mo hosting depending on volume) + official Meta API: 1,000 free replies/month, then $0.0009/reply. Optional clinic maintenance (no lock-in): $149 / mo.',
       s1_acc_2_t: 'Full autonomy & guardrails',
@@ -570,19 +585,19 @@
       s1_acc_3_t: 'WhatsApp number & guarantee',
       s1_acc_3_d: 'Connects via official Meta API (dedicated team inbox, or separate number if you want to keep your mobile app untouched). 50% / 50% payment, free test, full refund if not satisfied and 30-day warranty.',
 
-      // System 02 — Catalogue Page
+      // System 02 — Catalogue Page (3–5 days, Sizes 1–5)
       s2_kicker: 'System 02 · Textile Wholesalers · Showrooms · B2B',
       s2_title: 'PDF Catalogue → WhatsApp Mini-App',
       s2_lead: 'Replace bulky PDFs with a fast trilingual mobile catalogue (FR / TR / EN) featuring real color photos and a 1-click pre-filled WhatsApp order.',
       s2_tab_pdf: 'Classic PDF (42 MB)',
       s2_unit_price: '€19 / pc',
-      s2_phone_cta: 'Open live demo',
+      s2_phone_cta: 'Open B2B Catalogue Demo',
       s2_pdf_warn: 'Endless pinching, slow 4G loading, SKU codes typed by hand.',
       s2_see_solvik: 'View Solvik version',
-      s2_wa_gen: 'Generated WhatsApp order',
-      s2_wa_hint: 'Switch color swatches, set quantity or language (FR / TR / EN) to watch the WhatsApp order update live.',
-      s2_open_btn: 'Open full-screen live demo',
-      s2_price_lbl: 'One-time fee · Delivered in 3–5d',
+      s2_wa_gen: 'Generated WhatsApp order · Client example (€)',
+      s2_wa_hint: 'Switch color swatches, quantity or language (FR / TR / EN) to watch the WhatsApp order update live (1 set = 5 pcs, sizes 1–5).',
+      s2_open_btn: 'Open B2B Catalogue Demo',
+      s2_price_lbl: 'One-time fee · Delivered in 3–5 days',
       s2_price_split: '$325 on scope · $325 on approval',
       s2_acc_1_t: 'Hosting & update options',
       s2_acc_1_d: '$0 / mo mandatory Solvik fee and $0 / mo hosting on your own account. Optional maintenance (no lock-in): $99 / mo (2 updates/month) or $149 / mo (weekly 24h turnaround).',
@@ -591,15 +606,15 @@
       s2_acc_3_t: 'Guarantee & payment',
       s2_acc_3_d: 'Free preview on 1 page of your real PDF in 24h, 50% / 50% payment ($325 / $325), full refund if not satisfied and 30-day bug-fix warranty.',
 
-      // System 03 — Back-Office Page
+      // System 03 — Back-Office Page (5–7 days)
       s3_kicker: 'System 03 · SMBs · Firms · Export',
       s3_title: 'Google Workspace Invoice Back-Office',
       s3_lead: 'Drop PDFs into Drive or Gmail: Gemini extracts amounts, VAT and due dates into Google Sheets, blocks duplicates and quarantines blurry scans.',
-      s3_price_lbl: 'One-time fee · Delivered in 5–7d',
+      s3_price_lbl: 'One-time fee · Delivered in 5–7 days',
       s3_click_hint: 'Click an invoice to test',
       real_s3_btn: 'Watch real capture',
       s3_drop_lbl: 'Drop a PDF into Inbox_Factures_PDF',
-      s3_sim_tag: 'Simulated preview',
+      s3_sim_tag: 'Client example (€)',
       s3_pdf_rev: '+€2,400 · Revenue',
       s3_pdf_exp: '−€380 · Expense',
       s3_pdf_dup: 'Test duplicate guard',
@@ -608,7 +623,7 @@
       kpi_rev: 'Revenue (EUR)',
       kpi_net: 'Net Balance',
       kpi_alerts: 'Alerts < 7d',
-      s3_chart_title: 'EUR Cashflow (Revenue vs Expenses)',
+      s3_chart_title: 'EUR Cashflow — Client example (Revenue vs Expenses)',
       s3_ratio_lbl: 'Revenue',
       s3_wait_banner: 'Click an invoice above to run Gemini extraction into Google Sheets…',
       s3_acc_1_t: 'Direct costs & Google Workspace',
@@ -624,7 +639,8 @@
       packs_sub: 'Pair two Solvik systems in one rollout and get $150 off immediately. Same fast turnaround, 100% deployed on your own accounts.',
       packs_save_badge: '−$150 applied',
       packs_instead: 'instead of',
-      packs_wa_btn: 'Request this bundle on WhatsApp',
+      packs_wa_btn: 'Request via WhatsApp',
+      packs_email_btn: 'By email',
       pk1_tag: 'Bundle 01 · Export / Wholesale',
       pk1_title: 'Mobile Catalogue + Invoice Back-Office',
       pk1_items: 'Mobile Catalogue ($650) + Invoice Back-Office ($890)',
@@ -643,14 +659,14 @@
       pk_s1_t: '1. Choose 2 systems',
       pk_s1_d: 'Pick one of the 3 bundles above based on your workflow (specify Essential or Full Assistant if needed).',
       pk_s2_t: '2. Send 1 sample file per need',
-      pk_s2_d: 'Share 1 sample per system via WhatsApp or email at contact@solvik.studio.',
-      pk_s3_t: '3. Free preview + bundle quote in 24h',
+      pk_s2_d: 'Share 1 sample per system by email at contact@solvik.studio or via WhatsApp.',
+      pk_s3_t: '3. Free preview + bundle quote in&nbsp;24h',
       pk_s3_d: 'Receive your working preview and fixed bundle quote (−$150 applied), paid 50% / 50%.',
       packs_cta_title: 'Ready to combine two systems?',
-      packs_cta_sub: 'Send both samples via WhatsApp or email: get your free preview and −$150 bundle quote within 24 hours.',
-      packs_cta_wa: 'Request a bundle (−$150) on WhatsApp',
+      packs_cta_sub: 'Send both samples by email or WhatsApp: get your free preview and −$150 bundle quote within&nbsp;24&nbsp;hours.',
+      packs_cta_wa: 'Request a bundle on WhatsApp',
 
-      // WhatsApp prefills
+      // Prefills
       wa_prefill_default: 'Hi Solvik, I would like a free 24h preview on my sample file.',
       wa_prefill_s1: 'Hi Solvik, I would like a free preview for System 01 (24/7 WhatsApp & Instagram AI Assistant).',
       wa_prefill_s2: 'Hi Solvik, I would like a free preview for System 02 (PDF Catalogue → WhatsApp Mini-App).',
@@ -696,7 +712,7 @@
     }
   }
 
-  function updateWaLinks(lang) {
+  function updateContactLinks(lang) {
     const dict = I18N[lang] || I18N.fr;
     const page = document.body.dataset.page || 'home';
     const prefillKey =
@@ -717,6 +733,19 @@
       } else {
         a.href = defaultHref;
       }
+    });
+
+    document.querySelectorAll('[data-email-pack]').forEach((a) => {
+      const packName = a.dataset.emailPack;
+      const subject =
+        lang === 'tr' ? `Solvik Paket Talebi — ${packName}` :
+        lang === 'en' ? `Solvik Bundle Inquiry — ${packName}` :
+        `Demande de devis — ${packName}`;
+      const body =
+        lang === 'tr' ? `Merhaba Solvik,\n\n${packName} (−150 $ indirimli) için 24 saatlik ücretsiz önizleme ve teklif almak istiyorum.\n\nÖrnek dosyalarım ektedir.` :
+        lang === 'en' ? `Hi Solvik,\n\nI would like a free 24h preview and quote for ${packName} (−$150 applied).\n\nPlease find my sample files attached.` :
+        `Bonjour Solvik,\n\nJe souhaite recevoir un aperçu gratuit sous 24 h et le devis pour ${packName} (−150 $ appliqués).\n\nVous trouverez mes exemples en pièce jointe.`;
+      a.href = `mailto:${EMAIL_ADDR}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   }
 
@@ -743,7 +772,7 @@
         : 'lang-btn px-2 py-1 rounded-md font-medium text-slate-600 dark:text-zinc-400 hover:text-[#111827] dark:hover:text-white';
     });
 
-    updateWaLinks(lang);
+    updateContactLinks(lang);
     langSyncHooks.forEach((fn) => fn(lang));
   }
 
@@ -830,14 +859,14 @@
       document.querySelectorAll('.pack-card').forEach((card) => {
         const active = card.getAttribute('data-pack') === mode;
         card.className = active
-          ? 'pack-card text-left rounded-2xl border-2 border-[#059669] dark:border-emerald-500 bg-white dark:bg-surface p-6'
-          : 'pack-card text-left rounded-2xl border border-slate-900/10 dark:border-white/10 bg-white dark:bg-surface hover:border-[#059669] dark:hover:border-emerald-500 p-6';
+          ? 'pack-card text-left rounded-2xl border-2 border-[#1D4ED8] dark:border-blue-400 bg-white dark:bg-surface p-6'
+          : 'pack-card text-left rounded-2xl border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-surface hover:border-[#1D4ED8] dark:hover:border-blue-400 p-6';
       });
 
       document.querySelectorAll('.mode-tab').forEach((tab) => {
         const active = tab.getAttribute('data-pack') === mode;
         tab.className = active
-          ? 'mode-tab px-3 py-1.5 rounded-md font-semibold bg-[#059669] text-white dark:bg-emerald-500 dark:text-zinc-950'
+          ? 'mode-tab px-3 py-1.5 rounded-md font-semibold bg-[#1D4ED8] text-white dark:bg-blue-500 dark:text-white'
           : 'mode-tab px-3 py-1.5 rounded-md font-medium text-slate-600 dark:text-zinc-400 hover:text-[#111827] dark:hover:text-white';
       });
     }
@@ -846,7 +875,7 @@
       el.addEventListener('click', () => selectPack(el.getAttribute('data-pack')));
     });
 
-    // --- Mode 1: Bridge FR -> TR (Human labels, zero emojis or raw snake_case) ---
+    // --- Mode 1: Bridge FR -> TR ---
     let activeBridgeKey = 'grossiste';
     const BRIDGE_I18N = {
       fr: {
@@ -956,13 +985,13 @@
       bridgeTimers = [];
       ['pipe-1', 'pipe-2', 'pipe-3', 'pipe-4'].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.className = 'pipe-node px-2.5 py-1 rounded-md border border-slate-900/10 dark:border-white/10 bg-white dark:bg-carbon text-slate-600 dark:text-zinc-400';
+        if (el) el.className = 'pipe-node px-2.5 py-1 rounded-md border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-carbon text-slate-600 dark:text-zinc-400';
       });
     }
     function activatePipe(id) {
       const el = document.getElementById(id);
       if (!el) return;
-      el.className = 'pipe-node px-2.5 py-1 rounded-md border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-300 font-semibold';
+      el.className = 'pipe-node px-2.5 py-1 rounded-md border border-[#111827] dark:border-white bg-[#111827] dark:bg-white text-white dark:text-zinc-950 font-semibold';
     }
 
     function syncBridgeLang() {
@@ -1045,8 +1074,8 @@
         document.querySelectorAll('.bridge-sc-btn').forEach((b) => {
           const active = b === btn;
           b.className = active
-            ? 'bridge-sc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#059669] dark:border-emerald-500 bg-[#059669] dark:bg-emerald-500 text-white dark:text-zinc-950'
-            : 'bridge-sc-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-900/12 dark:border-white/12 bg-white dark:bg-carbon text-[#111827] dark:text-zinc-200 hover:border-[#059669] dark:hover:border-emerald-500';
+            ? 'bridge-sc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#1D4ED8] dark:border-blue-500 bg-[#1D4ED8] dark:bg-blue-500 text-white'
+            : 'bridge-sc-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E5E7EB] dark:border-white/12 bg-white dark:bg-carbon text-[#111827] dark:text-zinc-200 hover:border-[#1D4ED8] dark:hover:border-blue-400';
         });
         activeBridgeKey = btn.dataset.bridgeSc;
         const pack = BRIDGE_I18N[currentLang] || BRIDGE_I18N.fr;
@@ -1054,7 +1083,7 @@
       });
     });
 
-    // --- Mode 2: Omnicanal RAG + Live Calendar & Sheets (100% Natural Client Replies) ---
+    // --- Mode 2: Omnicanal RAG + Live Calendar & Sheets ---
     const OMNI_DATA = {
       fr: {
         month: 'Déc. 2026',
@@ -1381,15 +1410,15 @@
 
     function flashCard(el) {
       if (!el) return;
-      el.classList.add('border-[#111827]', 'dark:border-white/40');
-      setTimeout(() => el.classList.remove('border-[#111827]', 'dark:border-white/40'), 750);
+      el.classList.add('border-[#1D4ED8]', 'dark:border-blue-400');
+      setTimeout(() => el.classList.remove('border-[#1D4ED8]', 'dark:border-blue-400'), 750);
     }
 
     function setOmniSheetTab(tab) {
       const isFaq = tab === 'faq';
       sheetViewFaq.classList.toggle('hidden', !isFaq);
       sheetViewCrm.classList.toggle('hidden', isFaq);
-      const activeCls = 'px-2.5 py-1 rounded-md font-semibold bg-[#059669] text-white dark:bg-emerald-500 dark:text-zinc-950';
+      const activeCls = 'px-2.5 py-1 rounded-md font-semibold bg-[#1D4ED8] text-white dark:bg-blue-500 dark:text-white';
       const idleCls = 'px-2.5 py-1 rounded-md font-medium text-slate-600 dark:text-zinc-400 hover:text-[#111827] dark:hover:text-white';
       sheetTabFaq.className = isFaq ? activeCls : idleCls;
       sheetTabCrm.className = isFaq ? idleCls : activeCls;
@@ -1407,15 +1436,15 @@
         const tr = document.createElement('tr');
         const hi = omniFaqHighlighted && idx === 0;
         tr.className = hi
-          ? 'bg-emerald-50/80 dark:bg-emerald-500/12 text-[#111827] dark:text-emerald-50 transition-colors'
+          ? 'bg-slate-100/90 dark:bg-white/[0.06] text-[#111827] dark:text-white transition-colors'
           : 'transition-colors';
         row.forEach((cell, cIdx) => {
           const td = document.createElement('td');
-          td.className = 'py-2 px-2.5' + (cIdx < 2 ? ' border-r border-slate-900/[0.06] dark:border-white/[0.06]' : '');
+          td.className = 'py-2 px-2.5' + (cIdx < 2 ? ' border-r border-[#E5E7EB]/70 dark:border-white/[0.06]' : '');
           if (hi && cIdx === 0) {
             td.innerHTML = `<span class="font-semibold">${cell}</span>`;
           } else if (hi && cIdx === 2) {
-            td.innerHTML = `<span>${cell}</span> <span class="ml-1 inline-block text-xs px-1.5 py-0.5 rounded bg-[#059669] dark:bg-emerald-500 text-white dark:text-zinc-950 font-semibold">${L.readTag}</span>`;
+            td.innerHTML = `<span>${cell}</span> <span class="ml-1 inline-block text-xs px-1.5 py-0.5 rounded bg-[#111827] dark:bg-white text-white dark:text-zinc-950 font-semibold">${L.readTag}</span>`;
           } else if (cIdx === 1) {
             td.className += ' tabular-nums font-semibold text-[#111827] dark:text-white whitespace-nowrap';
             td.textContent = cell;
@@ -1447,14 +1476,14 @@
       rows.forEach((row) => {
         const tr = document.createElement('tr');
         tr.className = row.isNew
-          ? 'fade-up bg-emerald-50/80 dark:bg-emerald-500/12 text-[#111827] dark:text-emerald-50 font-medium'
+          ? 'fade-up bg-slate-100/90 dark:bg-white/[0.06] text-[#111827] dark:text-white font-medium'
           : 'text-slate-600 dark:text-zinc-400';
         row.cells.forEach((cell, cIdx) => {
           const td = document.createElement('td');
-          td.className = 'py-2 px-2.5 whitespace-nowrap' + (cIdx < 3 ? ' border-r border-slate-900/[0.06] dark:border-white/[0.06]' : '');
+          td.className = 'py-2 px-2.5 whitespace-nowrap' + (cIdx < 3 ? ' border-r border-[#E5E7EB]/70 dark:border-white/[0.06]' : '');
           if (cIdx === 0) td.className += ' tabular-nums';
           if (cIdx === 3 && row.isNew) {
-            td.innerHTML = `<span class="inline-block text-xs px-1.5 py-0.5 rounded bg-[#059669] dark:bg-emerald-500 text-white dark:text-zinc-950 font-semibold">${cell}</span>`;
+            td.innerHTML = `<span class="inline-block text-xs px-1.5 py-0.5 rounded bg-[#111827] dark:bg-white text-white dark:text-zinc-950 font-semibold">${cell}</span>`;
           } else {
             td.textContent = cell;
           }
@@ -1481,16 +1510,16 @@
         const idx = Number(btn.dataset.slotIdx);
         const label = btn.querySelector('.slot-label');
         if (omniBookedSlot === idx) {
-          btn.className = 'cal-slot-btn fade-up rounded-md border border-[#059669] dark:border-emerald-500 bg-[#059669] dark:bg-emerald-500 text-white dark:text-zinc-950 px-2 py-1.5 text-left';
-          label.className = 'slot-label block text-xs font-semibold text-white dark:text-zinc-950 truncate';
+          btn.className = 'cal-slot-btn fade-up rounded-md border border-[#1D4ED8] dark:border-blue-500 bg-[#1D4ED8] dark:bg-blue-500 text-white px-2 py-1.5 text-left';
+          label.className = 'slot-label block text-xs font-semibold text-white truncate';
           label.textContent = `${L.bookedPrefix}${s.clientName}`;
         } else if (omniCalHighlighted) {
-          btn.className = 'cal-slot-btn rounded-md border-2 border-[#059669] dark:border-emerald-500 bg-white dark:bg-surface px-2 py-1.5 text-left';
-          label.className = 'slot-label block text-xs font-semibold text-[#059669] dark:text-emerald-400 truncate';
+          btn.className = 'cal-slot-btn rounded-md border-2 border-[#1D4ED8] dark:border-blue-400 bg-white dark:bg-surface px-2 py-1.5 text-left';
+          label.className = 'slot-label block text-xs font-semibold text-[#1D4ED8] dark:text-blue-400 truncate';
           label.textContent = L.free;
         } else {
-          btn.className = 'cal-slot-btn rounded-md border border-dashed border-[#059669]/70 dark:border-emerald-500/70 bg-white dark:bg-surface px-2 py-1.5 text-left hover:border-[#059669] dark:hover:border-emerald-400';
-          label.className = 'slot-label block text-xs font-semibold text-[#059669] dark:text-emerald-400 truncate';
+          btn.className = 'cal-slot-btn rounded-md border border-dashed border-[#1D4ED8]/70 dark:border-blue-400/70 bg-white dark:bg-surface px-2 py-1.5 text-left hover:border-[#1D4ED8] dark:hover:border-blue-400';
+          label.className = 'slot-label block text-xs font-semibold text-[#1D4ED8] dark:text-blue-400 truncate';
           label.textContent = L.free;
         }
       });
@@ -1502,7 +1531,7 @@
       const bubble = document.createElement('div');
       bubble.className = role === 'user'
         ? 'rounded-2xl rounded-tr-sm bg-[#111827] text-white dark:bg-white dark:text-zinc-950 px-3.5 py-2.5 max-w-[88%] text-xs leading-relaxed font-medium'
-        : 'rounded-2xl rounded-tl-sm bg-[#F9F9F7] dark:bg-elevated border border-slate-900/[0.08] dark:border-white/[0.08] px-3.5 py-2.5 max-w-[92%] text-xs text-slate-700 dark:text-zinc-200 leading-relaxed';
+        : 'rounded-2xl rounded-tl-sm bg-[#F9F9F7] dark:bg-elevated border border-[#E5E7EB] dark:border-white/[0.08] px-3.5 py-2.5 max-w-[92%] text-xs text-slate-700 dark:text-zinc-200 leading-relaxed';
       bubble.textContent = text;
       wrap.appendChild(bubble);
       omniLog.appendChild(wrap);
@@ -1540,7 +1569,7 @@
       s.chips.forEach((c) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'px-3 py-1.5 rounded-full border border-[#059669]/40 dark:border-emerald-500/40 bg-white dark:bg-surface text-xs font-medium text-[#047857] dark:text-emerald-400 hover:border-[#059669] hover:bg-[#059669] hover:text-white dark:hover:bg-emerald-500 dark:hover:text-zinc-950';
+        b.className = 'px-3 py-1.5 rounded-full border border-[#1D4ED8]/35 dark:border-blue-400/40 bg-white dark:bg-surface text-xs font-medium text-[#1D4ED8] dark:text-blue-400 hover:border-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white dark:hover:bg-blue-500 dark:hover:text-white';
         b.textContent = c.label;
         b.addEventListener('click', () => handleOmniChip(c));
         omniChips.appendChild(b);
@@ -1644,7 +1673,7 @@
         document.querySelectorAll('.sector-btn').forEach((b) => {
           const active = b === btn;
           b.className = active
-            ? 'sector-btn px-2.5 py-1 rounded font-semibold bg-[#059669] text-white dark:bg-emerald-500 dark:text-zinc-950'
+            ? 'sector-btn px-2.5 py-1 rounded font-semibold bg-[#1D4ED8] text-white dark:bg-blue-500 dark:text-white'
             : 'sector-btn px-2.5 py-1 rounded font-medium text-slate-600 dark:text-zinc-400';
         });
         renderOmniState();
@@ -1663,7 +1692,7 @@
   }
 
   // =========================================================================
-  // SYSTEM 02: Mobile Catalogue Mini-App + Live WhatsApp Order Preview
+  // SYSTEM 02: Mobile Catalogue Mini-App (Tailles 1–5 = 5 pcs/série, 2 séries = 10 pcs)
   // =========================================================================
   function initSystem02() {
     const phonePhoto = document.getElementById('phone-photo');
@@ -1681,9 +1710,9 @@
       noir: { img: 'images/robe_noir.jpg', fr: 'Noir', tr: 'Siyah', en: 'Black' }
     };
     const S2_META = {
-      fr: { name: 'Robe Plissée Ceinture', sizes: 'Tailles 0–5', pcs: 'pcs' },
-      tr: { name: 'Kemerli Pileli Elbise', sizes: 'Beden 0–5', pcs: 'adet' },
-      en: { name: 'Belted Pleated Dress', sizes: 'Sizes 0–5', pcs: 'pcs' }
+      fr: { name: 'Robe Plissée Ceinture', sizes: 'Tailles 1–5', pcs: 'pcs' },
+      tr: { name: 'Kemerli Pileli Elbise', sizes: 'Beden 1–5', pcs: 'adet' },
+      en: { name: 'Belted Pleated Dress', sizes: 'Sizes 1–5', pcs: 'pcs' }
     };
 
     Object.values(S2_COLORS).forEach((c) => { const im = new Image(); im.src = c.img; });
@@ -1703,9 +1732,9 @@
       if (swatchReadout) swatchReadout.textContent = `MM-201 · ${colorLabel}`;
       if (qtyValEl) qtyValEl.textContent = String(s2Qty);
       const templates = {
-        fr: `Bonjour, je souhaite commander :\n• ${s2Qty} ${s2Qty > 1 ? 'séries' : 'série'} × MM-201 ${meta.name} (${colorLabel}, tailles 0–5)\nTotal estimé : ${total} € (${totalPcs} ${meta.pcs})`,
-        tr: `Merhaba, sipariş vermek istiyorum:\n• ${s2Qty} seri × MM-201 ${meta.name} (${colorLabel}, beden 0–5)\nTahmini toplam: ${total} € (${totalPcs} ${meta.pcs})`,
-        en: `Hello, I would like to order:\n• ${s2Qty} ${s2Qty > 1 ? 'sets' : 'set'} × MM-201 ${meta.name} (${colorLabel}, sizes 0–5)\nEstimated total: €${total} (${totalPcs} ${meta.pcs})`
+        fr: `Bonjour, je souhaite commander :\n• ${s2Qty} ${s2Qty > 1 ? 'séries' : 'série'} × MM-201 ${meta.name} (${colorLabel}, tailles 1–5)\nTotal estimé : ${total} € (${totalPcs} ${meta.pcs})`,
+        tr: `Merhaba, sipariş vermek istiyorum:\n• ${s2Qty} seri × MM-201 ${meta.name} (${colorLabel}, beden 1–5)\nTahmini toplam: ${total} € (${totalPcs} ${meta.pcs})`,
+        en: `Hello, I would like to order:\n• ${s2Qty} ${s2Qty > 1 ? 'sets' : 'set'} × MM-201 ${meta.name} (${colorLabel}, sizes 1–5)\nEstimated total: €${total} (${totalPcs} ${meta.pcs})`
       };
       if (previewEl) previewEl.textContent = templates[s2WaLang] || templates.fr;
     }
@@ -1714,7 +1743,7 @@
       document.querySelectorAll('.s2-lang-btn').forEach((b) => {
         const active = b.dataset.waLang === s2WaLang;
         b.className = active
-          ? 's2-lang-btn px-2 py-1 rounded font-semibold bg-[#059669] text-white dark:bg-emerald-500 dark:text-zinc-950'
+          ? 's2-lang-btn px-2 py-1 rounded font-semibold bg-[#1D4ED8] text-white dark:bg-blue-500 dark:text-white'
           : 's2-lang-btn px-2 py-1 rounded font-medium text-slate-600 dark:text-zinc-400';
       });
     }
@@ -1772,7 +1801,7 @@
   }
 
   // =========================================================================
-  // SYSTEM 03: Back-Office PDF -> Google Sheets Sandbox (Monochrome Statuses)
+  // SYSTEM 03: Back-Office PDF -> Google Sheets Sandbox
   // =========================================================================
   function initSystem03() {
     const rowsList = document.getElementById('s3-rows-list');
@@ -1847,7 +1876,7 @@
       renderS3Kpis();
       rowsList.innerHTML = '';
       const banner = document.getElementById('s3-status-banner');
-      banner.className = 'rounded-xl border border-dashed border-slate-900/15 dark:border-white/15 bg-white dark:bg-transparent px-4 py-3 text-xs text-slate-600 dark:text-zinc-400 text-center';
+      banner.className = 'rounded-xl border border-dashed border-[#E5E7EB] dark:border-white/15 bg-white dark:bg-transparent px-4 py-3 text-xs text-slate-600 dark:text-zinc-400 text-center';
       banner.textContent = dict.s3_wait_banner;
     }
 
@@ -1857,18 +1886,18 @@
         const t = S3_I18N[currentLang] || S3_I18N.fr;
         const banner = document.getElementById('s3-status-banner');
 
-        banner.className = 'rounded-xl border border-slate-900/15 dark:border-white/15 bg-white dark:bg-carbon px-4 py-3 text-xs text-slate-700 dark:text-zinc-300 text-center';
+        banner.className = 'rounded-xl border border-[#E5E7EB] dark:border-white/15 bg-white dark:bg-carbon px-4 py-3 text-xs text-slate-700 dark:text-zinc-300 text-center';
         banner.textContent = t.extracting;
 
         setTimeout(() => {
           if (id === 'dup' || (id !== 'blur' && s3State.added.has(id))) {
-            banner.className = 'rounded-xl border border-amber-300/80 dark:border-amber-500/35 bg-amber-50/80 dark:bg-amber-500/10 px-4 py-3 text-xs font-medium text-amber-900 dark:text-amber-200 text-center fade-up';
+            banner.className = 'rounded-xl border border-slate-300 dark:border-white/20 bg-slate-100 dark:bg-white/[0.06] px-4 py-3 text-xs font-medium text-[#111827] dark:text-zinc-100 text-center fade-up';
             banner.textContent = t.dupMsg;
             return;
           }
 
           if (id === 'blur') {
-            banner.className = 'rounded-xl border border-amber-300/80 dark:border-amber-500/35 bg-amber-50/80 dark:bg-amber-500/10 px-4 py-3 text-xs font-medium text-amber-900 dark:text-amber-200 text-center fade-up';
+            banner.className = 'rounded-xl border border-slate-300 dark:border-white/20 bg-slate-100 dark:bg-white/[0.06] px-4 py-3 text-xs font-medium text-[#111827] dark:text-zinc-100 text-center fade-up';
             banner.textContent = t.blurBanner;
             if (!s3State.added.has('blur')) {
               s3State.added.add('blur');
@@ -1876,15 +1905,15 @@
               renderS3Kpis();
               const item = S3_PDFS.blur;
               const row = document.createElement('div');
-              row.className = 'rounded-xl bg-amber-50/60 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2 fade-up';
+              row.className = 'rounded-xl bg-[#F9F9F7] dark:bg-white/[0.04] border border-[#E5E7EB] dark:border-white/12 px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2 fade-up';
               row.innerHTML = `
                 <div class="flex items-center gap-2">
-                  <span class="tabular-nums font-semibold text-amber-900 dark:text-amber-300">${item.ref}</span>
-                  <span class="text-slate-700 dark:text-zinc-200">${t.blurVendor}</span>
+                  <span class="tabular-nums font-semibold text-[#111827] dark:text-white">${item.ref}</span>
+                  <span class="text-slate-600 dark:text-zinc-300">${t.blurVendor}</span>
                 </div>
                 <div class="tabular-nums text-xs flex items-center gap-2">
-                  <span class="text-amber-900/80 dark:text-amber-200">${t.blurNote}</span>
-                  <span class="px-2 py-0.5 rounded bg-amber-200/80 text-amber-950 dark:bg-amber-500/25 dark:text-amber-200 font-semibold">${t.blurBadge}</span>
+                  <span class="text-slate-600 dark:text-zinc-400">${t.blurNote}</span>
+                  <span class="px-2 py-0.5 rounded bg-[#111827] text-white dark:bg-white dark:text-zinc-950 font-semibold">${t.blurBadge}</span>
                 </div>`;
               rowsList.prepend(row);
             }
@@ -1899,20 +1928,20 @@
           s3State.alerts += item.alertInc;
           renderS3Kpis();
 
-          banner.className = 'rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/80 dark:bg-emerald-500/10 px-4 py-3 text-xs font-medium text-[#047857] dark:text-emerald-300 text-center fade-up';
+          banner.className = 'rounded-xl border border-[#E5E7EB] dark:border-white/15 bg-white dark:bg-carbon px-4 py-3 text-xs font-medium text-[#111827] dark:text-zinc-100 text-center fade-up';
           banner.textContent = t.extracted(item.ref);
 
           const row = document.createElement('div');
           const isRev = item.type === 'rev';
-          row.className = 'rounded-xl bg-white dark:bg-carbon border border-slate-900/10 dark:border-white/10 px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2 fade-up';
+          row.className = 'rounded-xl bg-white dark:bg-carbon border border-[#E5E7EB] dark:border-white/10 px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2 fade-up';
           row.innerHTML = `
             <div class="flex items-center gap-2">
-              <span class="tabular-nums font-semibold ${isRev ? 'text-[#047857] dark:text-emerald-400' : 'text-slate-600 dark:text-zinc-400'}">${isRev ? '+' : '−'} ${item.ref}</span>
-              <span class="text-slate-700 dark:text-zinc-200">${item.vendor}</span>
+              <span class="tabular-nums font-semibold text-[#111827] dark:text-white">${isRev ? '+' : '−'} ${item.ref}</span>
+              <span class="text-slate-600 dark:text-zinc-300">${item.vendor}</span>
             </div>
             <div class="tabular-nums text-xs flex items-center gap-2">
               <span class="font-semibold text-[#111827] dark:text-white">${isRev ? '+' : '−'}${item.amount.toLocaleString('fr-FR')} € ${t.ttc}</span>
-              <span class="px-2 py-0.5 rounded ${isRev ? 'bg-emerald-50 text-[#047857] dark:bg-emerald-500/15 dark:text-emerald-300' : 'bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-zinc-200'} font-medium">${t[item.badgeKey]}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-zinc-200 font-medium">${t[item.badgeKey]}</span>
             </div>`;
           rowsList.prepend(row);
         }, 300);

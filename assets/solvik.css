@@ -1,4 +1,4 @@
-/* Solvik Studio — Shared Stylesheet (7-Rule Editorial Discipline: Inter Only, Single Accent, Hairline Borders, Instant Tap Feedback) */
+/* Solvik Studio — B2B Editorial Stylesheet (#F9F9F7 Warm Off-White, #111827 Ink, #E5E7EB Hairlines, #1D4ED8 Clickable Accent) */
 html {
   color-scheme: light;
   overflow-x: clip;
@@ -22,34 +22,34 @@ h1, h2, h3, .font-display, .font-mono {
   font-variant-numeric: tabular-nums;
 }
 
-/* Rule 6: Instant Tactile Tap / Click Feedback Across Every Interactive Element */
+/* Instant Click / Tap Visual Feedback */
 a, button, summary {
   -webkit-tap-highlight-color: transparent;
 }
 button,
 summary,
 a[class*="rounded-"],
-.btn-tactile-dark,
-.btn-tactile-emerald,
-.btn-tactile-light {
+.btn-primary,
+.btn-secondary,
+.btn-accent {
   transition: transform 90ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 90ms ease;
 }
 button:active,
 summary:active,
 a[class*="rounded-"]:active {
   transform: scale(0.975);
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
-/* Subtle Architectural Grid (Monochrome, Zero Distracting Glow) */
+/* Subtle Architectural Grid (Monochrome) */
 .dot-matrix,
 .hero-da-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(17, 24, 39, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.035) 1px, transparent 1px);
   background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 78% 68% at 50% 10%, #000 32%, transparent 95%);
-  -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 10%, #000 32%, transparent 95%);
+  mask-image: radial-gradient(ellipse 80% 68% at 50% 10%, #000 32%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 68% at 50% 10%, #000 32%, transparent 95%);
 }
 .dark .dot-matrix,
 .dark .hero-da-grid {
@@ -59,110 +59,110 @@ a[class*="rounded-"]:active {
   background-size: 48px 48px;
 }
 
-/* Subtle Warm Editorial Emerald Aura (Light & Dark) */
+/* Sober Editorial Canvas Gradient (No Green Glow) */
 .spotlight,
 .hero-da-spotlight {
   background:
-    radial-gradient(60% 48% at 50% -6%, rgba(5, 150, 105, 0.11) 0%, rgba(5, 150, 105, 0.025) 46%, rgba(249, 249, 247, 0) 78%),
-    radial-gradient(36% 28% at 86% 10%, rgba(14, 165, 233, 0.05) 0%, rgba(249, 249, 247, 0) 72%),
-    linear-gradient(180deg, #FFFFFF 0%, #F9F9F7 68%, #F9F9F7 100%);
+    radial-gradient(56% 44% at 50% -8%, rgba(29, 78, 216, 0.045) 0%, rgba(249, 249, 247, 0) 74%),
+    linear-gradient(180deg, #FFFFFF 0%, #F9F9F7 66%, #F9F9F7 100%);
 }
 .dark .spotlight,
 .dark .hero-da-spotlight {
   background:
-    radial-gradient(58% 46% at 50% -8%, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.035) 45%, rgba(9, 9, 11, 0) 76%),
-    radial-gradient(36% 28% at 86% 8%, rgba(56, 189, 248, 0.05) 0%, rgba(9, 9, 11, 0) 70%),
-    linear-gradient(180deg, #101013 0%, #09090B 68%, #09090B 100%);
+    radial-gradient(56% 44% at 50% -8%, rgba(59, 130, 246, 0.08) 0%, rgba(9, 9, 11, 0) 74%),
+    linear-gradient(180deg, #101013 0%, #09090B 66%, #09090B 100%);
 }
 
-/* Rule 5: Flat Editorial Surfaces with Crisp 1px Hairlines (No Heavy Shadows) */
-.glass-card,
-.panel-da {
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-}
-.dark .glass-card,
-.dark .panel-da {
-  box-shadow: none;
-}
-
+/* Flat Editorial Panels with Fine #E5E7EB Hairlines */
 .panel-da {
   background: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.09);
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.025);
 }
 .dark .panel-da {
   background: #111114;
   border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: none;
 }
 
-/* Clickable Service Card (Accent strictly on hover/click + 1px hairline border) */
+/* Clickable Service Card (Slate-Blue Accent Strictly on Hover) */
 .service-card-da {
   position: relative;
   background: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.09);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.025);
   transition: transform 120ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms ease, background-color 150ms ease;
 }
 .service-card-da:hover {
   transform: translateY(-1px);
-  border-color: #059669;
+  border-color: #1D4ED8;
 }
 .service-card-da:active {
   transform: scale(0.985);
 }
-
 .dark .service-card-da {
   background: #111114;
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow: none;
 }
 .dark .service-card-da:hover {
-  border-color: #10B981;
+  border-color: #60A5FA;
 }
 
-/* Tactile Flat Buttons (Crisp Border, Zero Heavy Drop Shadows) */
-html:not(.dark) .btn-tactile-dark {
+/* Primary & Secondary Editorial Buttons */
+html:not(.dark) .btn-primary {
   background: #111827;
-  box-shadow: none;
+  color: #FFFFFF;
 }
-html:not(.dark) .btn-tactile-dark:hover {
+html:not(.dark) .btn-primary:hover {
   background: #1F2937;
 }
-html:not(.dark) .btn-tactile-emerald {
-  background: #059669;
-  box-shadow: none;
-}
-html:not(.dark) .btn-tactile-emerald:hover {
-  background: #047857;
-}
-html:not(.dark) .btn-tactile-light {
+html.dark .btn-primary {
   background: #FFFFFF;
-  border-color: rgba(15, 23, 42, 0.14);
-  box-shadow: none;
+  color: #09090B;
 }
-html:not(.dark) .btn-tactile-light:hover {
-  background: #F4F4F0;
-  border-color: rgba(15, 23, 42, 0.24);
+html.dark .btn-primary:hover {
+  background: #E4E4E7;
 }
 
-/* Uniform Preview Frame for Videos & Catalogue Mini-Visual */
-.mini-stage-da {
+html:not(.dark) .btn-secondary {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  color: #111827;
+}
+html:not(.dark) .btn-secondary:hover {
   background: #F4F4F0;
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-color: #D1D5DB;
+}
+html.dark .btn-secondary {
+  background: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #F4F4F5;
+}
+html.dark .btn-secondary:hover {
+  background: #18181B;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* Light-Mode Miniature Preview Frame */
+.mini-stage-da {
+  background: #F9F9F7;
+  border: 1px solid #E5E7EB;
 }
 .dark .mini-stage-da {
-  background: #0B0B0E;
+  background: #141418;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Modal Subtle Elevation Only */
+/* Modals (Ultra-Soft Elevation Only) */
 .modal-surface {
-  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 12px 32px -8px rgba(17, 24, 39, 0.16);
 }
 .dark .modal-surface {
-  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.6);
 }
 
-/* Beam pipeline connector (Emerald Flow) */
+/* Beam pipeline connector (Slate-Blue Flow) */
 .beam-line {
   position: relative;
   overflow: hidden;
@@ -173,11 +173,11 @@ html:not(.dark) .btn-tactile-light:hover {
   inset: 0;
   width: 45%;
   left: -45%;
-  background: linear-gradient(90deg, transparent, #059669, transparent);
+  background: linear-gradient(90deg, transparent, #1D4ED8, transparent);
   animation: beamSlide 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 .dark .beam-line::after {
-  background: linear-gradient(90deg, transparent, #10B981, transparent);
+  background: linear-gradient(90deg, transparent, #60A5FA, transparent);
 }
 @keyframes beamSlide {
   0% { left: -45%; }
@@ -207,7 +207,7 @@ details.solvik-accordion[open] .accordion-chevron {
   transition: transform 0.18s ease;
 }
 
-/* Subtle CSS Micro-Animation for Catalogue Card (3 real color variants + neutral active ring) */
+/* Subtle CSS Micro-Animation for Catalogue Card (3 real color variants) */
 @keyframes catPhotoCycle {
   0%, 28% { opacity: 1; }
   33.33%, 95% { opacity: 0; }
@@ -215,11 +215,11 @@ details.solvik-accordion[open] .accordion-chevron {
 }
 @keyframes catSwatchPulse {
   0%, 28% {
-    box-shadow: 0 0 0 2px #059669;
+    box-shadow: 0 0 0 2px #111827;
     transform: scale(1.1);
   }
   33.33%, 100% {
-    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0);
+    box-shadow: 0 0 0 0 rgba(17, 24, 39, 0);
     transform: scale(1);
   }
 }
@@ -228,11 +228,11 @@ details.solvik-accordion[open] .accordion-chevron {
 }
 @keyframes catSwatchPulseDark {
   0%, 28% {
-    box-shadow: 0 0 0 2px #10B981;
+    box-shadow: 0 0 0 2px #F4F4F5;
     transform: scale(1.1);
   }
   33.33%, 100% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 0 rgba(244, 244, 245, 0);
     transform: scale(1);
   }
 }

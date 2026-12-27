@@ -2,33 +2,46 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Catalogue Grossiste — Commande WhatsApp</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Démo Catalogue B2B — Merter Moda (Exemple client Solvik)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f9f9f7;
       --surface: #ffffff;
       --text: #111827;
       --muted: #6b7280;
       --border: #e5e7eb;
       --primary: #111827;
       --primary-hover: #1f2937;
+      --link: #1d4ed8;
       --accent: #16a34a;
       --accent-hover: #15803d;
       --badge-bg: #f3f4f6;
       --danger: #dc2626;
       --radius: 14px;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      --shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       padding-bottom: 96px;
-      line-height: 1.45;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a {
+      transition: transform 90ms ease, background-color 140ms ease, border-color 140ms ease, opacity 90ms ease;
+    }
+    button:active, a:active {
+      transform: scale(0.975);
+      opacity: 0.9;
     }
 
     /* Header */
@@ -264,10 +277,11 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(255, 255, 255, 0.92);
-      color: #15803d;
+      background: rgba(255, 255, 255, 0.94);
+      color: #374151;
+      border: 1px solid rgba(17, 24, 39, 0.08);
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 600;
       padding: 4px 8px;
       border-radius: 7px;
     }
@@ -419,7 +433,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.16);
       z-index: 50;
       cursor: pointer;
       transition: transform 0.2s ease, opacity 0.2s ease;
@@ -579,8 +593,15 @@
     <div class="header-inner">
       <div class="top-bar">
         <div class="brand">
-          <h1 id="companyTitle">Catalogue Grossiste</h1>
-          <span id="subtitleText">Commande rapide WhatsApp B2B</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a href="catalogue.html" style="font-size:0.75rem;font-weight:600;color:var(--link);text-decoration:none;display:inline-flex;align-items:center;gap:4px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+              <span>Solvik</span>
+            </a>
+            <span style="color:var(--border);">·</span>
+            <h1 id="companyTitle">Catalogue Grossiste</h1>
+          </div>
+          <span id="subtitleText">Exemple client (€) · Commande rapide WhatsApp B2B</span>
         </div>
         <div class="lang-switch" role="group" aria-label="Language">
           <button class="lang-btn active" data-lang="fr">FR</button>
@@ -590,8 +611,10 @@
       </div>
 
       <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Rechercher par code (ex: 9875) ou modèle..." />
+        <span class="search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input type="text" id="searchInput" placeholder="Rechercher par code (ex: MM-201) ou modèle..." />
       </div>
 
       <div class="categories" id="categoryBar"></div>
@@ -619,7 +642,9 @@
     <div class="drawer">
       <div class="drawer-header">
         <h2 id="drawerTitle">Récapitulatif de commande</h2>
-        <button class="close-btn" id="closeDrawer">✕</button>
+        <button class="close-btn" id="closeDrawer" aria-label="Fermer" style="display:inline-flex;align-items:center;justify-content:center;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
       <div class="cart-items" id="cartItems"></div>
       <div id="cartTotalRow" style="font-weight:800; font-size:0.95rem; text-align:right;"></div>
@@ -652,10 +677,10 @@
     // Catalogue fictif Merter Moda 2026 (6 modèles uniques — 100 % fidèles aux photos studio + 3 variantes couleur chacun)
     const DEMO_PRODUCTS = [
       { code: "MM-101", categorie: "Abaya & Ferace", modele: "Abaya Col Châle Crêpe", modele_tr: "Şal Yaka Krep Abaya", modele_en: "Shawl Collar Crepe Abaya", tailles: "1-5", couleurs: "Noir, Marine, Marron", prix: "24", stock: "En stock", image_url: "images/abaya.jpg", images: ABAYA_IMGS },
-      { code: "MM-201", categorie: "Robes", modele: "Robe Plissée Ceinture", modele_tr: "Kemerli Pileli Elbise", modele_en: "Belted Pleated Dress", tailles: "0-5", couleurs: "Sauge, Noir, Bordeaux", prix: "19", stock: "En stock", image_url: "images/robe.jpg", images: ROBE_IMGS },
+      { code: "MM-201", categorie: "Robes", modele: "Robe Plissée Ceinture", modele_tr: "Kemerli Pileli Elbise", modele_en: "Belted Pleated Dress", tailles: "1-5", couleurs: "Sauge, Noir, Bordeaux", prix: "19", stock: "En stock", image_url: "images/robe.jpg", images: ROBE_IMGS },
       { code: "MM-202", categorie: "Robes", modele: "Robe Chemise Lin Boutonnée", modele_tr: "Düğmeli Keten Gömlek Elbise", modele_en: "Buttoned Linen Shirt Dress", tailles: "1-4", couleurs: "Camel, Noir, Kaki", prix: "22", stock: "En stock", image_url: "images/robe_chemise_camel.jpg", images: ROBE_CHEMISE_IMGS },
       { code: "MM-301", categorie: "Ensembles", modele: "Ensemble Lin Tunique Pantalon", modele_tr: "Keten Tunik Pantolon Takım", modele_en: "Linen Tunic & Trousers Set", tailles: "1-5", couleurs: "Beige, Noir, Marine", prix: "28", stock: "En stock", image_url: "images/ensemble.jpg", images: ENSEMBLE_IMGS },
-      { code: "MM-401", categorie: "Manteaux & Trench", modele: "Trench Long Gabardine", modele_tr: "Uzun Gabardin Trençkot", modele_en: "Long Gabardine Trench Coat", tailles: "0-5", couleurs: "Beige, Noir, Kaki", prix: "34", stock: "En stock", image_url: "images/trench.jpg", images: TRENCH_IMGS },
+      { code: "MM-401", categorie: "Manteaux & Trench", modele: "Trench Long Gabardine", modele_tr: "Uzun Gabardin Trençkot", modele_en: "Long Gabardine Trench Coat", tailles: "1-5", couleurs: "Beige, Noir, Kaki", prix: "34", stock: "En stock", image_url: "images/trench.jpg", images: TRENCH_IMGS },
       { code: "MM-402", categorie: "Manteaux & Trench", modele: "Manteau Droit Laine Doublé", modele_tr: "Astarlı Düz Yün Kaban", modele_en: "Lined Straight Wool Coat", tailles: "1-4", couleurs: "Anthracite, Noir, Camel", prix: "42", stock: "En stock", image_url: "images/manteau_droit_anthracite.jpg", images: MANTEAU_IMGS }
     ];
 
@@ -704,7 +729,7 @@
 
     const I18N = {
       fr: {
-        subtitle: "Catalogue mobile • Commande directe WhatsApp",
+        subtitle: "Exemple client (€) • Catalogue mobile B2B WhatsApp",
         search: "Rechercher par code (ex: MM-101) ou modèle...",
         all: "Tout",
         products: "produits",
@@ -729,7 +754,7 @@
         waTotal: "Total estimé"
       },
       tr: {
-        subtitle: "Mobil katalog • Doğrudan WhatsApp siparişi",
+        subtitle: "Müşteri örneği (€) • Mobil B2B WhatsApp kataloğu",
         search: "Kod (örn: MM-101) veya model ara...",
         all: "Tümü",
         products: "ürün",
@@ -754,7 +779,7 @@
         waTotal: "Tahmini toplam"
       },
       en: {
-        subtitle: "Mobile catalog • Direct WhatsApp order",
+        subtitle: "Client example (€) • Mobile B2B WhatsApp catalog",
         search: "Search by code (e.g. MM-101) or model...",
         all: "All",
         products: "items",
