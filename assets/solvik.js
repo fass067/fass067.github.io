@@ -19,12 +19,12 @@
       nav_home: 'Accueil',
       nav_systems: 'Systèmes',
       nav_packs: 'Packs',
-      nav_packs_badge: 'Packs (−10 %)',
+      nav_packs_badge: 'Packs (−20 %)',
       nav_contact: 'Nous contacter',
       sys_tab_01: '01 · Assistant IA',
       sys_tab_02: '02 · Catalogue',
       sys_tab_03: '03 · Back-Office',
-      sys_tab_packs: 'Packs (−10 %)',
+      sys_tab_packs: 'Packs (−20 %)',
       btn_reset: 'Réinitialiser',
       accordion_title: 'Détails & conditions',
       accordion_sub: 'Frais directs, autonomie, maintenance optionnelle et garanties',
@@ -72,9 +72,9 @@
       card3_desc: 'Lit vos factures et devis PDF automatiquement, met à jour votre tableau de bord multi-devises et isole les scans flous.',
 
       // Homepage Bundle Banner
-      home_bundle_kicker: 'Offre Pack · Jusqu’à −10 % de remise immédiate',
-      home_bundle_title: 'Combiner deux offres (jusqu’à −10 %)',
-      home_bundle_desc: 'Associez deux systèmes sur mesure (ex. Catalogue + Back-Office ou Assistant + Factures) et bénéficiez jusqu’à −10 % de réduction directe sur le pack.',
+      home_bundle_kicker: 'Offre Pack · Jusqu’à −20 % de remise immédiate',
+      home_bundle_title: 'Combiner plusieurs offres (jusqu’à −20 %)',
+      home_bundle_desc: 'Associez 2 systèmes à tarif pack ou les 3 systèmes ensemble pour bénéficier de −20 % de réduction immédiate.',
       home_bundle_cta: 'Voir les packs & la réduction',
 
       // Homepage Method (Uniform 3–7 j)
@@ -194,12 +194,9 @@
       s3_acc_3_d: 'Test gratuit sur votre vraie facture sous 24 h, paiement 50 % / 50 % (445 $ / 445 $), remboursement complet si non satisfait et 30 jours de garantie corrective.',
 
       // Packs Page
-      packs_kicker: 'Offre Multi-Systèmes · Jusqu’à −10 % par pack',
-      packs_title: 'Combiner deux offres (jusqu’à −10 %)',
-      packs_sub: 'Associez deux systèmes Solvik dans un même déploiement et bénéficiez de 6 % à 10 % de remise immédiate. Même livraison rapide, 100 % sur vos comptes.',
-      pk1_save_badge: '−10 % inclus',
-      pk2_save_badge: '−9 % inclus',
-      pk3_save_badge: '−10 % inclus',
+      packs_kicker: 'Offre Multi-Systèmes · Jusqu’à −20 %',
+      packs_title: 'Combiner plusieurs offres (jusqu’à −20 %)',
+      packs_sub: 'Associez 2 systèmes à tarif pack ou combinez les 3 systèmes Solvik pour bénéficier de −20 % de remise immédiate. Même livraison rapide, 100 % sur vos comptes.',
       packs_instead: 'au lieu de',
       packs_wa_btn: 'Demander via WhatsApp',
       packs_email_btn: 'Par email',
@@ -211,21 +208,27 @@
       pk2_title: 'Assistant IA + Back-Office Factures',
       pk2_items: 'Assistant IA Essentiel (790 $) + Back-Office Factures & Devis (890 $)',
       pk2_desc: 'Vos demandes clients sont traitées 24/7 et vos pièces comptables sont extraites automatiquement dans Google Sheets.',
-      pk2_note: 'Aussi valable avec l’Assistant Complet RAG + RDV (1 490 $) : 2 230 $ au lieu de 2 380 $ (−6 %).',
+      pk2_note: 'Aussi valable avec l’Assistant Complet RAG + RDV (1 490 $) : 2 230 $ au lieu de 2 380 $.',
       pk3_tag: 'Pack 03 · Acquisition + Vente',
       pk3_title: 'Catalogue Mobile + Assistant IA Essentiel',
       pk3_items: 'Catalogue PDF → Mini-App (650 $) + Assistant IA Essentiel (790 $)',
       pk3_desc: 'Un catalogue mobile rapide relié à un assistant WhatsApp 24/7 qui répond et traduit chaque demande pour votre équipe.',
+      pk4_tag: 'Pack Intégral · 3 systèmes',
+      pk4_save_badge: '−20 % inclus',
+      pk4_title: 'Assistant IA + Catalogue Mobile + Back-Office Factures',
+      pk4_items: 'Assistant IA Essentiel (790 $) + Catalogue Mobile (650 $) + Back-Office Factures (890 $)',
+      pk4_desc: 'Déploiement complet des 3 systèmes Solvik sur vos comptes avec −20 % de remise immédiate sur l’ensemble.',
+      pk4_note: 'Avec l’Assistant Complet RAG + RDV (1 490 $) : 2 424 $ au lieu de 3 030 $.',
       packs_how_kicker: 'Comment accéder à la réduction',
-      packs_how_title: '3 étapes simples pour activer jusqu’à −10 %.',
-      pk_s1_t: '1. Choisissez 2 systèmes',
-      pk_s1_d: 'Sélectionnez l’un des 3 packs ci-dessus selon votre activité (ou précisez la version Essentiel / Complet).',
+      packs_how_title: '3 étapes simples pour activer jusqu’à −20 %.',
+      pk_s1_t: '1. Choisissez 2 ou 3 systèmes',
+      pk_s1_d: 'Sélectionnez l’un des packs 2 systèmes ou le Pack Intégral 3 systèmes (−20 %) selon votre activité.',
       pk_s2_t: '2. Envoyez 1 exemple de chaque besoin',
       pk_s2_d: 'Transmettez 1 fichier par système par email à contact@solvik.studio ou sur WhatsApp.',
       pk_s3_t: '3. Aperçu gratuit + devis pack sous&nbsp;24&nbsp;h',
-      pk_s3_d: 'Vous recevez votre aperçu fonctionnel et votre devis pack (jusqu’à −10 % appliqués), règlement 50 % / 50 %.',
-      packs_cta_title: 'Prêt à combiner deux systèmes sous&nbsp;24&nbsp;h&nbsp;?',
-      packs_cta_sub: 'Envoyez vos deux exemples par email ou WhatsApp : aperçu gratuit et devis avec jusqu’à −10 % de remise livrés sous&nbsp;24&nbsp;h.',
+      pk_s3_d: 'Vous recevez votre aperçu fonctionnel et votre devis pack (jusqu’à −20 % appliqués), règlement 50 % / 50 %.',
+      packs_cta_title: 'Prêt à combiner plusieurs systèmes sous&nbsp;24&nbsp;h&nbsp;?',
+      packs_cta_sub: 'Envoyez vos exemples par email ou WhatsApp : aperçu gratuit et devis avec jusqu’à −20 % de remise livrés sous&nbsp;24&nbsp;h.',
       packs_cta_wa: 'Demander un pack sur WhatsApp',
 
       // Prefills
@@ -233,7 +236,7 @@
       wa_prefill_s1: 'Bonjour Solvik, je souhaite un aperçu gratuit pour le Système 01 (Assistant IA WhatsApp & Instagram 24/7).',
       wa_prefill_s2: 'Bonjour Solvik, je souhaite un aperçu gratuit pour le Système 02 (Catalogue PDF → Mini-App WhatsApp).',
       wa_prefill_s3: 'Bonjour Solvik, je souhaite un aperçu gratuit pour le Système 03 (Back-Office Google Workspace Factures).',
-      wa_prefill_pack: 'Bonjour Solvik, je souhaite profiter de la remise pack (jusqu’à −10 %) en combinant deux systèmes. Voici mes besoins :'
+      wa_prefill_pack: 'Bonjour Solvik, je souhaite profiter d’une offre pack (jusqu’à −20 %) en combinant plusieurs systèmes. Voici mes besoins :'
     },
 
     tr: {
@@ -241,12 +244,12 @@
       nav_home: 'Ana Sayfa',
       nav_systems: 'Sistemler',
       nav_packs: 'Paketler',
-      nav_packs_badge: 'Paketler (%10)',
+      nav_packs_badge: 'Paketler (%20)',
       nav_contact: 'İletişime geç',
       sys_tab_01: '01 · AI Asistan',
       sys_tab_02: '02 · Katalog',
       sys_tab_03: '03 · Ön Muhasebe',
-      sys_tab_packs: 'Paketler (%10)',
+      sys_tab_packs: 'Paketler (%20)',
       btn_reset: 'Sıfırla',
       accordion_title: 'Detaylar ve koşullar',
       accordion_sub: 'Doğrudan API maliyetleri, tam kontrol, isteğe bağlı bakım ve garanti',
@@ -294,9 +297,9 @@
       card3_desc: 'PDF faturalarınızı otomatik okur, çoklu döviz panelinizi günceller ve bulanık taramaları ayrı kontrol sekmesine alır.',
 
       // Homepage Bundle Banner
-      home_bundle_kicker: 'Paket Avantajı · %10’a varan anında indirim',
-      home_bundle_title: 'İki sistemi birleştirin (%10’a varan indirim)',
-      home_bundle_desc: 'İşinize uygun iki sistemi birlikte kurdurun (örn. Mobil Katalog + Fatura Sistemi veya Asistan + Fatura) ve pakette %10’a varan indirim kazanın.',
+      home_bundle_kicker: 'Paket Avantajı · %20’ye varan anında indirim',
+      home_bundle_title: 'Sistemleri birleştirin (%20’ye varan indirim)',
+      home_bundle_desc: '2 sistemi paket fiyatıyla veya 3 sistemi birden %20 anında indirimle kendi hesaplarınıza kurdurun.',
       home_bundle_cta: 'Paketleri ve indirimi gör',
 
       // Homepage Method (Uniform 3–7 gün)
@@ -416,12 +419,9 @@
       s3_acc_3_d: 'Gerçek faturanızla 24 saatte ücretsiz test, %50 / %50 ödeme (445 $ / 445 $), memnun kalmazsanız tam iade ve 30 gün düzeltme garantisi.',
 
       // Packs Page
-      packs_kicker: 'Çoklu Sistem Avantajı · %10’a varan indirim',
-      packs_title: 'İki sistemi birleştirin (%10’a varan indirim)',
-      packs_sub: 'İki Solvik sistemini tek kurulumda birleştirin ve %6 ile %10 arası anında indirim kazanın. Aynı hızlı teslimat, %100 kendi hesaplarınızda.',
-      pk1_save_badge: '%10 indirimli',
-      pk2_save_badge: '%9 indirimli',
-      pk3_save_badge: '%10 indirimli',
+      packs_kicker: 'Çoklu Sistem Avantajı · %20’ye varan indirim',
+      packs_title: 'Sistemleri birleştirin (%20’ye varan indirim)',
+      packs_sub: '2 sistemi paket fiyatıyla birleştirin veya 3 Solvik sistemini birden alarak %20 anında indirim kazanın. Aynı hızlı teslimat, %100 kendi hesaplarınızda.',
       packs_instead: 'normalde',
       packs_wa_btn: 'WhatsApp ile iste',
       packs_email_btn: 'E-posta ile',
@@ -433,21 +433,27 @@
       pk2_title: 'AI Asistan + Fatura Sistemi',
       pk2_items: 'AI Asistan Temel (790 $) + Google Workspace Fatura Sistemi (890 $)',
       pk2_desc: 'Müşteri mesajlarınız 7/24 yanıtlanır, faturalarınız ve teklifleriniz otomatik olarak Google Sheets’e aktarılır.',
-      pk2_note: 'Tam Paket RAG + Randevu (1 490 $) ile de geçerlidir: 2 380 $ yerine 2 230 $ (%6 indirim).',
+      pk2_note: 'Tam Paket RAG + Randevu (1 490 $) ile de geçerlidir: 2 380 $ yerine 2 230 $.',
       pk3_tag: 'Paket 03 · Satış + Dönüşüm',
       pk3_title: 'Mobil Katalog + AI Asistan Temel',
       pk3_items: 'Mobil Katalog (650 $) + AI Asistan Temel (790 $)',
       pk3_desc: 'Hızlı mobil katalog, her talebi 7/24 yanıtlayıp ekibinize Türkçe özetleyen WhatsApp asistanıyla birleşir.',
+      pk4_tag: 'Tam Paket · 3 sistem',
+      pk4_save_badge: '%20 indirimli',
+      pk4_title: 'AI Asistan + Mobil Katalog + Fatura Sistemi',
+      pk4_items: 'AI Asistan Temel (790 $) + Mobil Katalog (650 $) + Fatura Sistemi (890 $)',
+      pk4_desc: '3 Solvik sisteminin tamamı kendi hesaplarınıza tek kurulumda, toplamda %20 anında indirimle teslim edilir.',
+      pk4_note: 'Tam Paket RAG + Randevu (1 490 $) ile: 3 030 $ yerine 2 424 $.',
       packs_how_kicker: 'İndirimden nasıl yararlanırsınız?',
-      packs_how_title: '%10’a varan indirim için 3 basit adım.',
-      pk_s1_t: '1. İki sistem seçin',
-      pk_s1_d: 'Yukarıdaki 3 paketten işinize uygun olanı belirleyin (Temel veya Tam Asistan seçeneğini belirtin).',
+      packs_how_title: '%20’ye varan indirim için 3 basit adım.',
+      pk_s1_t: '1. 2 veya 3 sistem seçin',
+      pk_s1_d: 'İhtiyacınıza göre 2’li paketlerden birini veya %20 indirimli 3’lü Tam Paketi seçin.',
       pk_s2_t: '2. Her ihtiyaç için 1 örnek gönderin',
       pk_s2_d: 'contact@solvik.studio adresine e-posta veya WhatsApp üzerinden her sistem için 1 örnek dosya paylaşın.',
       pk_s3_t: '3. 24&nbsp;saatte ücretsiz önizleme + paket teklifi',
-      pk_s3_d: 'Çalışan önizlemeniz ve %10’a varan indirimli sabit teklifiniz 24&nbsp;saatte iletilir; ödeme %50 / %50.',
-      packs_cta_title: 'İki sistemi birleştirmeye hazır mısınız?',
-      packs_cta_sub: 'İki örneğinizi e-posta veya WhatsApp ile gönderin: 24&nbsp;saatte ücretsiz önizleme ve %10’a varan indirimli teklif alın.',
+      pk_s3_d: 'Çalışan önizlemeniz ve %20’ye varan indirimli sabit teklifiniz 24&nbsp;saatte iletilir; ödeme %50 / %50.',
+      packs_cta_title: 'Sistemleri birleştirmeye hazır mısınız?',
+      packs_cta_sub: 'Örnek dosyalarınızı e-posta veya WhatsApp ile gönderin: 24&nbsp;saatte ücretsiz önizleme ve %20’ye varan indirimli teklif alın.',
       packs_cta_wa: 'WhatsApp’tan paket iste',
 
       // Prefills
@@ -455,7 +461,7 @@
       wa_prefill_s1: 'Merhaba Solvik, Sistem 01 (7/24 WhatsApp & Instagram AI Asistanı) için ücretsiz önizleme istiyorum.',
       wa_prefill_s2: 'Merhaba Solvik, Sistem 02 (PDF Katalog → WhatsApp Mini-App) için ücretsiz önizleme istiyorum.',
       wa_prefill_s3: 'Merhaba Solvik, Sistem 03 (Google Workspace Fatura Sistemi) için ücretsiz önizleme istiyorum.',
-      wa_prefill_pack: 'Merhaba Solvik, iki sistemi birleştirerek %10’a varan paket indiriminden yararlanmak istiyorum. İhtiyaçlarım:'
+      wa_prefill_pack: 'Merhaba Solvik, birden fazla sistemi birleştirerek %20’ye varan paket indiriminden yararlanmak istiyorum. İhtiyaçlarım:'
     },
 
     en: {
@@ -463,12 +469,12 @@
       nav_home: 'Home',
       nav_systems: 'Systems',
       nav_packs: 'Bundles',
-      nav_packs_badge: 'Bundles (−10%)',
+      nav_packs_badge: 'Bundles (−20%)',
       nav_contact: 'Contact us',
       sys_tab_01: '01 · AI Assistant',
       sys_tab_02: '02 · Catalogue',
       sys_tab_03: '03 · Back-Office',
-      sys_tab_packs: 'Bundles (−10%)',
+      sys_tab_packs: 'Bundles (−20%)',
       btn_reset: 'Reset',
       accordion_title: 'Details & terms',
       accordion_sub: 'Direct API costs, ownership, optional maintenance & guarantees',
@@ -516,9 +522,9 @@
       card3_desc: 'Reads PDF invoices automatically, updates your multi-currency dashboard and routes blurry scans to a review queue.',
 
       // Homepage Bundle Banner
-      home_bundle_kicker: 'Bundle Offer · Up to 10% off immediately',
-      home_bundle_title: 'Combine two systems (up to 10% off)',
-      home_bundle_desc: 'Pair two tailored systems in one deployment (e.g. Mobile Catalogue + Invoices or Assistant + Invoices) and save up to 10% straight away.',
+      home_bundle_kicker: 'Bundle Offer · Up to 20% off immediately',
+      home_bundle_title: 'Combine multiple systems (up to 20% off)',
+      home_bundle_desc: 'Pair 2 systems at bundle pricing or deploy all 3 systems together for an instant 20% discount.',
       home_bundle_cta: 'View bundles & discount',
 
       // Homepage Method (Uniform 3–7 days)
@@ -638,12 +644,9 @@
       s3_acc_3_d: 'Free test on your real invoice in 24h, 50% / 50% payment ($445 / $445), full refund if not satisfied and 30-day bug-fix warranty.',
 
       // Packs Page
-      packs_kicker: 'Multi-System Offer · Up to 10% off',
-      packs_title: 'Combine two systems (up to 10% off)',
-      packs_sub: 'Pair two Solvik systems in one rollout and get 6% to 10% off immediately. Same fast turnaround, 100% deployed on your own accounts.',
-      pk1_save_badge: '10% off',
-      pk2_save_badge: '9% off',
-      pk3_save_badge: '10% off',
+      packs_kicker: 'Multi-System Offer · Up to 20% off',
+      packs_title: 'Combine multiple systems (up to 20% off)',
+      packs_sub: 'Pair 2 systems at bundle pricing or combine all 3 Solvik systems for an instant 20% discount. Same fast turnaround, 100% deployed on your own accounts.',
       packs_instead: 'instead of',
       packs_wa_btn: 'Request via WhatsApp',
       packs_email_btn: 'By email',
@@ -655,21 +658,27 @@
       pk2_title: 'AI Assistant + Invoice Back-Office',
       pk2_items: 'AI Assistant Essential ($790) + Invoice Back-Office ($890)',
       pk2_desc: 'Client inquiries are handled 24/7 while invoices and quotes flow straight into Google Sheets.',
-      pk2_note: 'Also applies with Full RAG + Booking Assistant ($1,490): $2,230 instead of $2,380 (6% off).',
+      pk2_note: 'Also applies with Full RAG + Booking Assistant ($1,490): $2,230 instead of $2,380.',
       pk3_tag: 'Bundle 03 · Acquisition + Sales',
       pk3_title: 'Mobile Catalogue + AI Assistant Essential',
       pk3_items: 'Mobile Catalogue ($650) + AI Assistant Essential ($790)',
       pk3_desc: 'A fast mobile catalogue paired with a 24/7 WhatsApp assistant that answers and translates leads for your team.',
+      pk4_tag: 'Full Suite · All 3 systems',
+      pk4_save_badge: '20% off',
+      pk4_title: 'AI Assistant + Mobile Catalogue + Invoice Back-Office',
+      pk4_items: 'AI Assistant Essential ($790) + Mobile Catalogue ($650) + Invoice Back-Office ($890)',
+      pk4_desc: 'Complete rollout of all 3 Solvik systems on your accounts with an instant 20% discount on the full suite.',
+      pk4_note: 'With Full RAG + Booking Assistant ($1,490): $2,424 instead of $3,030.',
       packs_how_kicker: 'How to claim the discount',
-      packs_how_title: '3 simple steps to activate up to 10% off.',
-      pk_s1_t: '1. Choose 2 systems',
-      pk_s1_d: 'Pick one of the 3 bundles above based on your workflow (specify Essential or Full Assistant if needed).',
+      packs_how_title: '3 simple steps to activate up to 20% off.',
+      pk_s1_t: '1. Choose 2 or 3 systems',
+      pk_s1_d: 'Pick one of the 2-system bundles or the Full 3-System Suite (20% off) based on your workflow.',
       pk_s2_t: '2. Send 1 sample file per need',
       pk_s2_d: 'Share 1 sample per system by email at contact@solvik.studio or via WhatsApp.',
       pk_s3_t: '3. Free preview + bundle quote in&nbsp;24h',
-      pk_s3_d: 'Receive your working preview and fixed bundle quote (up to 10% off applied), paid 50% / 50%.',
-      packs_cta_title: 'Ready to combine two systems?',
-      packs_cta_sub: 'Send both samples by email or WhatsApp: get your free preview and bundle quote (up to 10% off) within&nbsp;24&nbsp;hours.',
+      pk_s3_d: 'Receive your working preview and fixed bundle quote (up to 20% off applied), paid 50% / 50%.',
+      packs_cta_title: 'Ready to combine multiple systems?',
+      packs_cta_sub: 'Send your samples by email or WhatsApp: get your free preview and bundle quote (up to 20% off) within&nbsp;24&nbsp;hours.',
       packs_cta_wa: 'Request a bundle on WhatsApp',
 
       // Prefills
@@ -677,7 +686,7 @@
       wa_prefill_s1: 'Hi Solvik, I would like a free preview for System 01 (24/7 WhatsApp & Instagram AI Assistant).',
       wa_prefill_s2: 'Hi Solvik, I would like a free preview for System 02 (PDF Catalogue → WhatsApp Mini-App).',
       wa_prefill_s3: 'Hi Solvik, I would like a free preview for System 03 (Google Workspace Invoice Back-Office).',
-      wa_prefill_pack: 'Hi Solvik, I would like to claim the bundle discount (up to 10% off) by combining two systems. Here are my two needs:'
+      wa_prefill_pack: 'Hi Solvik, I would like to claim a bundle offer (up to 20% off) by combining multiple systems. Here are my needs:'
     }
   };
 
