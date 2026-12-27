@@ -108,7 +108,7 @@
           <a href="packs.html" class="px-3 py-1.5 rounded-lg border border-slate-900/10 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-zinc-400 hover:border-[#059669] hover:text-[#059669] dark:hover:border-emerald-500 dark:hover:text-emerald-400" data-i18n="sys_tab_packs">Packs (−150 $)</a>
         </div>
 
-        <p class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-zinc-400" data-i18n="s1_kicker">Système 01 · Cliniques · Export · Services</p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#047857] dark:text-emerald-400" data-i18n="s1_kicker">Système 01 · Cliniques · Export · Services</p>
         <h1 class="mt-2.5 text-2xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111827] dark:text-white leading-tight" data-i18n="s1_title">
           Assistant IA WhatsApp &amp; Instagram 24/7
         </h1>
@@ -182,8 +182,8 @@
                   Bonjour, vous faites quel tarif pour 50 robes satinées livrées à Lyon sous 7 jours ?
                 </div>
 
-                <div id="sim-wa-reply" class="hidden mt-3 rounded-xl rounded-tr-sm bg-[#111827] dark:bg-white text-white dark:text-zinc-950 p-3 text-xs leading-relaxed fade-up">
-                  <div class="flex items-center justify-between mb-1.5 text-slate-300 dark:text-zinc-600">
+                <div id="sim-wa-reply" class="hidden mt-3 rounded-xl rounded-tr-sm bg-emerald-50/90 dark:bg-emerald-500/12 border border-emerald-200/80 dark:border-emerald-500/25 text-[#111827] dark:text-emerald-50 p-3 text-xs leading-relaxed fade-up">
+                  <div class="flex items-center justify-between mb-1.5 text-[#047857] dark:text-emerald-400">
                     <span id="bridge-reply-badge" class="text-xs font-semibold">Solvik AI · 1.8 s</span>
                   </div>
                   <p id="bridge-reply-text">Bonjour Nadia ! Pour 50 pièces, le tarif grossiste démarre à 32 € / pièce avec livraison express Lyon en 5 jours. Je transmets votre demande à notre équipe à Istanbul pour le devis exact.</p>
@@ -229,7 +229,7 @@
               <div id="sim-tg-card" class="hidden rounded-xl bg-[#F9F9F7] dark:bg-elevated border border-slate-900/10 dark:border-white/10 p-4 text-xs space-y-2.5 fade-up">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-semibold text-[#111827] dark:text-white">Yeni Lead (FR → TR)</span>
-                  <span id="tg-tag" class="text-xs font-semibold px-2 py-0.5 rounded bg-[#111827] text-white dark:bg-white dark:text-zinc-950">KALİFİYE</span>
+                  <span id="tg-tag" class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-50 text-[#047857] border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/25">KALİFİYE</span>
                 </div>
                 <div class="text-slate-700 dark:text-zinc-300 space-y-1.5 text-xs">
                   <p><span class="text-slate-500 dark:text-zinc-400">Müşteri :</span> <span id="tg-name" class="font-medium text-[#111827] dark:text-white">Nadia Slimani</span></p>
@@ -436,17 +436,19 @@
 
     <!-- Final Contact CTA -->
     <section id="contact" class="max-w-5xl mx-auto px-4 sm:px-6 pb-20 sm:pb-28">
-      <div class="rounded-3xl border border-slate-900/15 dark:border-white/10 bg-[#111827] dark:bg-surface text-white p-8 sm:p-12 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-        <div class="max-w-xl">
+      <div class="relative overflow-hidden rounded-3xl border border-slate-900/15 dark:border-white/10 bg-[#111827] dark:bg-surface text-white p-8 sm:p-12 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/20 blur-3xl"></div>
+        <div class="relative max-w-xl">
           <div class="inline-flex items-center gap-3 mb-5">
-            <div class="shrink-0 w-10 h-10 rounded-xl bg-white/[0.08] border border-white/15 flex items-center justify-center">
+            <div class="relative shrink-0 w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M16.5 6.5C15.4 5.4 13.7 4.75 11.75 4.75C8.5 4.75 6.5 6.4 6.5 8.6C6.5 10.95 8.55 11.8 11.95 12.45C15.55 13.15 17.5 14.05 17.5 16.55C17.5 18.95 15.25 20.5 11.85 20.5C9.5 20.5 7.4 19.7 6.1 18.25" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
+              <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#111827]"></span>
             </div>
             <div>
               <p class="text-sm font-semibold text-white leading-tight">Solvik Studio</p>
-              <p class="text-xs text-slate-300 dark:text-zinc-400 mt-0.5" data-i18n="cta_kicker">Aperçu gratuit livré sous 24 h · Sans engagement</p>
+              <p class="text-xs text-emerald-400 mt-0.5" data-i18n="cta_kicker">Aperçu gratuit livré sous 24 h · Sans engagement</p>
             </div>
           </div>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white" data-i18n="cta_title">

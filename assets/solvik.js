@@ -962,7 +962,7 @@
     function activatePipe(id) {
       const el = document.getElementById(id);
       if (!el) return;
-      el.className = 'pipe-node px-2.5 py-1 rounded-md border border-[#111827] dark:border-white bg-[#111827] dark:bg-white text-white dark:text-zinc-950 font-semibold';
+      el.className = 'pipe-node px-2.5 py-1 rounded-md border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-300 font-semibold';
     }
 
     function syncBridgeLang() {
@@ -1407,7 +1407,7 @@
         const tr = document.createElement('tr');
         const hi = omniFaqHighlighted && idx === 0;
         tr.className = hi
-          ? 'bg-slate-100/90 dark:bg-white/[0.06] text-[#111827] dark:text-white transition-colors'
+          ? 'bg-emerald-50/80 dark:bg-emerald-500/12 text-[#111827] dark:text-emerald-50 transition-colors'
           : 'transition-colors';
         row.forEach((cell, cIdx) => {
           const td = document.createElement('td');
@@ -1415,7 +1415,7 @@
           if (hi && cIdx === 0) {
             td.innerHTML = `<span class="font-semibold">${cell}</span>`;
           } else if (hi && cIdx === 2) {
-            td.innerHTML = `<span>${cell}</span> <span class="ml-1 inline-block text-xs px-1.5 py-0.5 rounded bg-[#111827] dark:bg-white text-white dark:text-zinc-950 font-semibold">${L.readTag}</span>`;
+            td.innerHTML = `<span>${cell}</span> <span class="ml-1 inline-block text-xs px-1.5 py-0.5 rounded bg-[#059669] dark:bg-emerald-500 text-white dark:text-zinc-950 font-semibold">${L.readTag}</span>`;
           } else if (cIdx === 1) {
             td.className += ' tabular-nums font-semibold text-[#111827] dark:text-white whitespace-nowrap';
             td.textContent = cell;
@@ -1447,14 +1447,14 @@
       rows.forEach((row) => {
         const tr = document.createElement('tr');
         tr.className = row.isNew
-          ? 'fade-up bg-slate-100/90 dark:bg-white/[0.06] text-[#111827] dark:text-white font-medium'
+          ? 'fade-up bg-emerald-50/80 dark:bg-emerald-500/12 text-[#111827] dark:text-emerald-50 font-medium'
           : 'text-slate-600 dark:text-zinc-400';
         row.cells.forEach((cell, cIdx) => {
           const td = document.createElement('td');
           td.className = 'py-2 px-2.5 whitespace-nowrap' + (cIdx < 3 ? ' border-r border-slate-900/[0.06] dark:border-white/[0.06]' : '');
           if (cIdx === 0) td.className += ' tabular-nums';
           if (cIdx === 3 && row.isNew) {
-            td.innerHTML = `<span class="inline-block text-xs px-1.5 py-0.5 rounded bg-[#111827] dark:bg-white text-white dark:text-zinc-950 font-semibold">${cell}</span>`;
+            td.innerHTML = `<span class="inline-block text-xs px-1.5 py-0.5 rounded bg-[#059669] dark:bg-emerald-500 text-white dark:text-zinc-950 font-semibold">${cell}</span>`;
           } else {
             td.textContent = cell;
           }
@@ -1862,13 +1862,13 @@
 
         setTimeout(() => {
           if (id === 'dup' || (id !== 'blur' && s3State.added.has(id))) {
-            banner.className = 'rounded-xl border border-slate-900/20 dark:border-white/20 bg-slate-100 dark:bg-white/[0.06] px-4 py-3 text-xs font-medium text-[#111827] dark:text-zinc-100 text-center fade-up';
+            banner.className = 'rounded-xl border border-amber-300/80 dark:border-amber-500/35 bg-amber-50/80 dark:bg-amber-500/10 px-4 py-3 text-xs font-medium text-amber-900 dark:text-amber-200 text-center fade-up';
             banner.textContent = t.dupMsg;
             return;
           }
 
           if (id === 'blur') {
-            banner.className = 'rounded-xl border border-slate-900/20 dark:border-white/20 bg-slate-100 dark:bg-white/[0.06] px-4 py-3 text-xs font-medium text-[#111827] dark:text-zinc-100 text-center fade-up';
+            banner.className = 'rounded-xl border border-amber-300/80 dark:border-amber-500/35 bg-amber-50/80 dark:bg-amber-500/10 px-4 py-3 text-xs font-medium text-amber-900 dark:text-amber-200 text-center fade-up';
             banner.textContent = t.blurBanner;
             if (!s3State.added.has('blur')) {
               s3State.added.add('blur');
@@ -1876,15 +1876,15 @@
               renderS3Kpis();
               const item = S3_PDFS.blur;
               const row = document.createElement('div');
-              row.className = 'rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-900/12 dark:border-white/12 px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2 fade-up';
+              row.className = 'rounded-xl bg-amber-50/60 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2 fade-up';
               row.innerHTML = `
                 <div class="flex items-center gap-2">
-                  <span class="tabular-nums font-semibold text-[#111827] dark:text-white">${item.ref}</span>
-                  <span class="text-slate-600 dark:text-zinc-300">${t.blurVendor}</span>
+                  <span class="tabular-nums font-semibold text-amber-900 dark:text-amber-300">${item.ref}</span>
+                  <span class="text-slate-700 dark:text-zinc-200">${t.blurVendor}</span>
                 </div>
                 <div class="tabular-nums text-xs flex items-center gap-2">
-                  <span class="text-slate-600 dark:text-zinc-400">${t.blurNote}</span>
-                  <span class="px-2 py-0.5 rounded bg-[#111827] text-white dark:bg-white dark:text-zinc-950 font-semibold">${t.blurBadge}</span>
+                  <span class="text-amber-900/80 dark:text-amber-200">${t.blurNote}</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-200/80 text-amber-950 dark:bg-amber-500/25 dark:text-amber-200 font-semibold">${t.blurBadge}</span>
                 </div>`;
               rowsList.prepend(row);
             }
@@ -1899,7 +1899,7 @@
           s3State.alerts += item.alertInc;
           renderS3Kpis();
 
-          banner.className = 'rounded-xl border border-slate-900/15 dark:border-white/15 bg-white dark:bg-carbon px-4 py-3 text-xs font-medium text-[#111827] dark:text-zinc-100 text-center fade-up';
+          banner.className = 'rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/80 dark:bg-emerald-500/10 px-4 py-3 text-xs font-medium text-[#047857] dark:text-emerald-300 text-center fade-up';
           banner.textContent = t.extracted(item.ref);
 
           const row = document.createElement('div');
@@ -1907,12 +1907,12 @@
           row.className = 'rounded-xl bg-white dark:bg-carbon border border-slate-900/10 dark:border-white/10 px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2 fade-up';
           row.innerHTML = `
             <div class="flex items-center gap-2">
-              <span class="tabular-nums font-semibold text-[#111827] dark:text-white">${isRev ? '+' : '−'} ${item.ref}</span>
-              <span class="text-slate-600 dark:text-zinc-300">${item.vendor}</span>
+              <span class="tabular-nums font-semibold ${isRev ? 'text-[#047857] dark:text-emerald-400' : 'text-slate-600 dark:text-zinc-400'}">${isRev ? '+' : '−'} ${item.ref}</span>
+              <span class="text-slate-700 dark:text-zinc-200">${item.vendor}</span>
             </div>
             <div class="tabular-nums text-xs flex items-center gap-2">
               <span class="font-semibold text-[#111827] dark:text-white">${isRev ? '+' : '−'}${item.amount.toLocaleString('fr-FR')} € ${t.ttc}</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-zinc-200 font-medium">${t[item.badgeKey]}</span>
+              <span class="px-2 py-0.5 rounded ${isRev ? 'bg-emerald-50 text-[#047857] dark:bg-emerald-500/15 dark:text-emerald-300' : 'bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-zinc-200'} font-medium">${t[item.badgeKey]}</span>
             </div>`;
           rowsList.prepend(row);
         }, 300);
