@@ -1961,9 +1961,80 @@
     });
   }
 
+  function initCardPreviewVideos() {
+    const videos = Array.from(document.querySelectorAll('.card-preview-video'));
+    if (!videos.length) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const tryPlay = (video) => {
+      if (!video || video.closest('.is-fallback')) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      const p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
+
+    videos.forEach((video) => {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+
+      video.addEventListener('error', () => {
+        const stage = video.closest('.mini-stage-video');
+        if (stage) stage.classList.add('is-fallback');
+      });
+
+      if (video.readyState >= 2) {
+        tryPlay(video);
+      } else {
+        video.addEventListener('loadeddata', () => tryPlay(video), { once: true });
+        video.addEventListener('canplay', () => tryPlay(video), { once: true });
+      }
+    });
+
+    const playAllVisible = () => {
+      videos.forEach((video) => {
+        if (video.paused) tryPlay(video);
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              tryPlay(entry.target);
+            } else if (!entry.target.paused) {
+              entry.target.pause();
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      videos.forEach((video) => observer.observe(video));
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) playAllVisible();
+    });
+    window.addEventListener('pageshow', playAllVisible);
+
+    const unlockOnGesture = () => {
+      playAllVisible();
+      window.removeEventListener('touchstart', unlockOnGesture);
+      window.removeEventListener('pointerdown', unlockOnGesture);
+    };
+    window.addEventListener('touchstart', unlockOnGesture, { passive: true, once: true });
+    window.addEventListener('pointerdown', unlockOnGesture, { passive: true, once: true });
+  }
+
   function init() {
     initTheme();
     initModals();
+    initCardPreviewVideos();
     initSystem01();
     initSystem02();
     initSystem03();
