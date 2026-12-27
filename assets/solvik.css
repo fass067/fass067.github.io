@@ -258,6 +258,11 @@ details.solvik-accordion[open] .accordion-chevron {
 .cat-swatch-2 { animation-delay: 3s; }
 .cat-swatch-3 { animation-delay: 6s; }
 
+.card-preview-video {
+  display: block;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cat-photo-slide,
   .cat-swatch-dot {
@@ -267,4 +272,6 @@ details.solvik-accordion[open] .accordion-chevron {
   .cat-photo-2,
   .cat-photo-3 { opacity: 0; }
   .cat-swatch-1 { box-shadow: 0 0 0 2px #111827; }
+  .card-preview-video { display: none; }
+  .card-preview-fallback { display: block; }
 }
