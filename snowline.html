@@ -1114,6 +1114,95 @@
       transform: translate(-50%, 0);
     }
 
+
+    /* Demo preview lock overlay on 4th model */
+    .card.demo-locked {
+      position: relative;
+      pointer-events: none;
+    }
+
+    .card.demo-locked .card-inner-blur {
+      filter: blur(8px);
+      -webkit-filter: blur(8px);
+      opacity: 0.36;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(12, 12, 14, 0.25) 0%, rgba(12, 12, 14, 0.82) 48%, rgba(12, 12, 14, 0.94) 100%);
+      pointer-events: auto;
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 340px;
+      background: rgba(20, 20, 24, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 122, 0.48);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 32px rgba(212, 175, 122, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lock-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 122, 0.5);
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    .lock-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .lock-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .lock-pill {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e0be89 0%, #c9a165 100%);
+      color: #0c0c0e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      box-shadow: 0 6px 20px rgba(212, 175, 122, 0.25);
+    }
+
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
@@ -1365,6 +1454,9 @@
         remove: "Sil",
         estTotal: "Tahmini birim toplam",
         empty: "Aramanıza uygun model bulunamadı.",
+        lockTitle: "Ücretsiz Önizleme Sürümü",
+        lockDesc: "Bu bir demo önizlemedir. Tüm koleksiyon ve sınırsız modeller tam sürümde aktif edilir.",
+        lockCta: "Tam Sürüm · Solvik Studio",
         footerNote: "Snow Line Laleli® için özel B2B WhatsApp katalog önizlemesi",
         waHeader: "Merhaba Snow Line Laleli, toptan sipariş talebim aşağıdadır:",
         waQty: "Seri",
@@ -1396,6 +1488,9 @@
         remove: "Retirer",
         estTotal: "Total estimé (unitaire)",
         empty: "Aucun modèle trouvé.",
+        lockTitle: "Version d’aperçu gratuite",
+        lockDesc: "Ceci est un aperçu démo. Toute la collection et l’ensemble des modèles sont activés dans la version complète.",
+        lockCta: "Version complète · Solvik Studio",
         footerNote: "Aperçu catalogue B2B WhatsApp préparé pour Snow Line Laleli®",
         waHeader: "Bonjour Snow Line Laleli, voici ma demande de commande grossiste :",
         waQty: "Séries",
@@ -1427,6 +1522,9 @@
         remove: "Remove",
         estTotal: "Estimated unit total",
         empty: "No matching models found.",
+        lockTitle: "Free Preview Version",
+        lockDesc: "This is a demo preview. The full collection and all models are unlocked in the complete version.",
+        lockCta: "Full Version · Solvik Studio",
         footerNote: "Custom B2B WhatsApp catalog preview for Snow Line Laleli®",
         waHeader: "Hello Snow Line Laleli, here is my wholesale order request:",
         waQty: "Series",
@@ -1547,8 +1645,10 @@
         const modelLabel = tModel(p);
         const imgSrc = getProductImage(p, sel.color);
 
+        const isLocked = p.code === "5205";
         return `
-          <article class="card" data-code="${p.code}">
+          <article class="card ${isLocked ? "demo-locked" : ""}" data-code="${p.code}">
+            ${isLocked ? `<div class="card-inner-blur">` : ""}
             <div class="photo-wrap">
               <img src="${imgSrc}" alt="${modelLabel}" loading="lazy" />
               <span class="code-badge">CODE ${p.code}</span>
@@ -1604,11 +1704,22 @@
                 <button type="button" class="btn-gold add-btn">${t("add")}</button>
               </div>
             </div>
+            ${isLocked ? `</div>
+            <div class="lock-overlay">
+              <div class="lock-box">
+                <span class="lock-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <div class="lock-title">${t("lockTitle")}</div>
+                <p class="lock-desc">${t("lockDesc")}</p>
+                <span class="lock-pill">${t("lockCta")}</span>
+              </div>
+            </div>` : ""}
           </article>
         `;
       }).join("");
 
-      grid.querySelectorAll(".card").forEach(card => {
+      grid.querySelectorAll(".card:not(.demo-locked)").forEach(card => {
         const code = card.dataset.code;
         const product = state.products.find(x => x.code === code);
         const imgEl = card.querySelector(".photo-wrap img");
