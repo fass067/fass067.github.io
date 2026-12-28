@@ -50,7 +50,7 @@
     }
 
     .header-inner {
-      max-width: 860px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 14px 16px 10px;
       display: flex;
@@ -178,7 +178,7 @@
     }
 
     main {
-      max-width: 860px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 16px 16px 24px;
     }
@@ -314,6 +314,15 @@
       white-space: nowrap;
     }
 
+    .card-price.on-req {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
     .swatch-block {
       display: flex;
       flex-direction: column;
@@ -430,7 +439,7 @@
     .add-btn:hover { background: #2a2a2a; }
 
     .catalog-footer {
-      max-width: 860px;
+      max-width: 960px;
       margin: 28px auto 0;
       padding: 18px 0 0;
       border-top: 1px solid var(--border);
@@ -694,7 +703,7 @@
           <span class="search-icon" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </span>
-          <input type="text" id="searchInput" placeholder="Kod (2054, 2008...) veya model ara" />
+          <input type="text" id="searchInput" placeholder="Kod (5205, 2054, 2008, 1001) veya model ara" />
         </div>
         <div class="categories" id="categoryBar"></div>
       </div>
@@ -703,7 +712,7 @@
 
   <main>
     <div class="meta-bar">
-      <span class="meta-pill"><span class="meta-dot"></span><span id="countLabel">2 model</span></span>
+      <span class="meta-pill"><span class="meta-dot"></span><span id="countLabel">4 model</span></span>
       <span id="unitHint">Toptan · Seri 44-46-48-50</span>
     </div>
     <div class="grid" id="productGrid"></div>
@@ -753,6 +762,23 @@
 
     const DEMO_PRODUCTS = [
       {
+        code: "5205",
+        categorie: "Uzun Elbise",
+        modele: "Robe Longue Plissée Perles",
+        modele_tr: "Taş İşlemeli Pileli Uzun Elbise",
+        modele_en: "Beaded Pleated Long Dress",
+        tailles: "44-46-48-50",
+        couleurs: "Chocolat, Marine, Noir & Blanc, Noir, Taupe",
+        prix: "69",
+        images: {
+          "Chocolat": "images/snowline/5205_chocolat_hd.jpg",
+          "Marine": "images/snowline/5205_marine_hd.jpg",
+          "Noir & Blanc": "images/snowline/5205_noir_blanc_hd.jpg",
+          "Noir": "images/snowline/5205_noir_hd.jpg",
+          "Taupe": "images/snowline/5205_taupe_hd.jpg"
+        }
+      },
+      {
         code: "2054",
         categorie: "Uzun Elbise",
         modele: "Robe Longue Plissée Ceinture",
@@ -762,10 +788,10 @@
         couleurs: "Violet, Anthracite, Jaune, Chocolat",
         prix: "45",
         images: {
-          "Violet": "images/snowline/2054_violet.jpg",
-          "Anthracite": "images/snowline/2054_anthracite.jpg",
-          "Jaune": "images/snowline/2054_jaune.jpg",
-          "Chocolat": "images/snowline/2054_chocolat.jpg"
+          "Violet": "images/snowline/2054_violet_hd.jpg",
+          "Anthracite": "images/snowline/2054_anthracite_hd.jpg",
+          "Jaune": "images/snowline/2054_jaune_hd.jpg",
+          "Chocolat": "images/snowline/2054_chocolat_hd.jpg"
         }
       },
       {
@@ -775,22 +801,50 @@
         modele_tr: "Ceket & Pileli Etek Takım",
         modele_en: "Jacket & Pleated Skirt Set",
         tailles: "44-46-48-50",
-        couleurs: "Noir & Jaune, Noir & Rouge",
+        couleurs: "Noir & Jaune, Noir & Rouge, Noir & Turquoise, Noir & Fuchsia",
         prix: "55",
         images: {
-          "Noir & Jaune": "images/snowline/2008_jaune.jpg",
-          "Noir & Rouge": "images/snowline/2008_rouge.jpg"
+          "Noir & Jaune": "images/snowline/2008_jaune_hd.jpg",
+          "Noir & Rouge": "images/snowline/2008_rouge_hd.jpg",
+          "Noir & Turquoise": "images/snowline/2008_turquoise_hd.jpg",
+          "Noir & Fuchsia": "images/snowline/2008_fuchsia_hd.jpg"
+        }
+      },
+      {
+        code: "1001",
+        categorie: "Uzun Elbise",
+        modele: "Robe Longue Fleurie Boutonnée",
+        modele_tr: "Çiçek Desenli Uzun Elbise",
+        modele_en: "Floral Buttoned Long Dress",
+        tailles: "44-46-48-50",
+        couleurs: "Menthe, Pêche, Violet, Jaune, Crème & Rouge",
+        prix: "",
+        images: {
+          "Menthe": "images/snowline/1001_menthe_hd.jpg",
+          "Pêche": "images/snowline/1001_peche_hd.jpg",
+          "Violet": "images/snowline/1001_violet_hd.jpg",
+          "Jaune": "images/snowline/1001_jaune_hd.jpg",
+          "Crème & Rouge": "images/snowline/1001_creme_rouge_hd.jpg"
         }
       }
     ];
 
     const COLOR_HEX = {
+      "Chocolat": "#472c22",
+      "Marine": "#1c2841",
+      "Noir & Blanc": "linear-gradient(135deg, #18181b 50%, #f5f5f5 50%)",
+      "Noir": "#141414",
+      "Taupe": "#7d6e63",
       "Violet": "#53266d",
       "Anthracite": "#2f3237",
       "Jaune": "#d9dc1e",
-      "Chocolat": "#472c22",
       "Noir & Jaune": "linear-gradient(135deg, #18181b 50%, #eab308 50%)",
-      "Noir & Rouge": "linear-gradient(135deg, #18181b 50%, #dc2626 50%)"
+      "Noir & Rouge": "linear-gradient(135deg, #18181b 50%, #dc2626 50%)",
+      "Noir & Turquoise": "linear-gradient(135deg, #18181b 50%, #0d9488 50%)",
+      "Noir & Fuchsia": "linear-gradient(135deg, #18181b 50%, #db2777 50%)",
+      "Menthe": "#99c5b5",
+      "Pêche": "#f1b299",
+      "Crème & Rouge": "linear-gradient(135deg, #f5efe6 50%, #b91c1c 50%)"
     };
 
     const CATEGORY_I18N = {
@@ -799,18 +853,27 @@
     };
 
     const COLOR_I18N = {
+      "Chocolat": { tr: "Kahve", fr: "Chocolat", en: "Brown" },
+      "Marine": { tr: "Lacivert", fr: "Marine", en: "Navy" },
+      "Noir & Blanc": { tr: "Siyah & Beyaz", fr: "Noir & Blanc", en: "Black & White" },
+      "Noir": { tr: "Siyah", fr: "Noir", en: "Black" },
+      "Taupe": { tr: "Vizon", fr: "Taupe", en: "Taupe" },
       "Violet": { tr: "Mor", fr: "Violet", en: "Purple" },
       "Anthracite": { tr: "Antrasit", fr: "Anthracite", en: "Charcoal" },
       "Jaune": { tr: "Sarı", fr: "Jaune", en: "Yellow" },
-      "Chocolat": { tr: "Kahve", fr: "Chocolat", en: "Brown" },
       "Noir & Jaune": { tr: "Siyah & Sarı", fr: "Noir & Jaune", en: "Black & Yellow" },
-      "Noir & Rouge": { tr: "Siyah & Kırmızı", fr: "Noir & Rouge", en: "Black & Red" }
+      "Noir & Rouge": { tr: "Siyah & Kırmızı", fr: "Noir & Rouge", en: "Black & Red" },
+      "Noir & Turquoise": { tr: "Siyah & Turkuaz", fr: "Noir & Turquoise", en: "Black & Teal" },
+      "Noir & Fuchsia": { tr: "Siyah & Fuşya", fr: "Noir & Fuchsia", en: "Black & Fuchsia" },
+      "Menthe": { tr: "Mint", fr: "Menthe", en: "Mint Floral" },
+      "Pêche": { tr: "Şeftali", fr: "Pêche", en: "Peach Floral" },
+      "Crème & Rouge": { tr: "Krem & Kırmızı", fr: "Crème & Rouge", en: "Cream & Red" }
     };
 
     const I18N = {
       tr: {
         subtitle: "Laleli · 2026 Toptan Koleksiyon",
-        search: "Kod (2054, 2008...) veya model ara",
+        search: "Kod (5205, 2054, 2008, 1001) veya model ara",
         all: "Tümü",
         products: "model",
         unitHint: "Toptan · Seri 44-46-48-50",
@@ -818,6 +881,7 @@
         seriesLabel: "Seri (4 adet)",
         add: "Sepete Ekle",
         added: "Eklendi ✓",
+        onRequest: "Fiyat sorunuz",
         viewOrder: "Sipariş Özeti",
         drawerTitle: "Sipariş Özeti",
         notePlaceholder: "Adınız, şehir/ülke veya not (isteğe bağlı)",
@@ -833,7 +897,7 @@
       },
       fr: {
         subtitle: "Laleli · Collection Grossiste 2026",
-        search: "Rechercher par code (2054, 2008...) ou modèle",
+        search: "Rechercher par code (5205, 2054, 2008, 1001) ou modèle",
         all: "Tout",
         products: "modèles",
         unitHint: "Grossiste · Série 44-46-48-50",
@@ -841,6 +905,7 @@
         seriesLabel: "Série (4 pièces)",
         add: "Ajouter",
         added: "Ajouté ✓",
+        onRequest: "Sur demande",
         viewOrder: "Voir la commande",
         drawerTitle: "Récapitulatif de commande",
         notePlaceholder: "Votre nom, ville/pays ou remarque (optionnel)",
@@ -856,7 +921,7 @@
       },
       en: {
         subtitle: "Laleli · 2026 Wholesale Collection",
-        search: "Search by code (2054, 2008...) or model",
+        search: "Search by code (5205, 2054, 2008, 1001) or model",
         all: "All",
         products: "models",
         unitHint: "Wholesale · Series 44-46-48-50",
@@ -864,6 +929,7 @@
         seriesLabel: "Series (4 pcs)",
         add: "Add to Order",
         added: "Added ✓",
+        onRequest: "On request",
         viewOrder: "View Order",
         drawerTitle: "Order Summary",
         notePlaceholder: "Your name, city/country or note (optional)",
@@ -969,6 +1035,7 @@
         const sel = state.selections[p.code];
         const colors = p.couleurs.split(",").map(s => s.trim()).filter(Boolean);
         const priceNum = parseFloat((p.prix || "").replace(",", "."));
+        const hasPrice = !isNaN(priceNum);
         const modelLabel = tModel(p);
         const imgSrc = getProductImage(p, sel.color);
 
@@ -984,7 +1051,7 @@
             <div class="card-body">
               <div class="card-head">
                 <div class="card-title">${modelLabel}</div>
-                <div class="card-price">$${priceNum}</div>
+                <div class="card-price ${hasPrice ? "" : "on-req"}">${hasPrice ? `$${priceNum}` : t("onRequest")}</div>
               </div>
 
               <div class="swatch-block">
@@ -1079,23 +1146,25 @@
       }
 
       let estTotal = 0;
+      let hasAnyPrice = false;
+
       container.innerHTML = state.cart.map((item, idx) => {
         const pNum = parseFloat((item.prix || "").replace(",", "."));
-        if (!isNaN(pNum)) estTotal += pNum * item.qty;
+        if (!isNaN(pNum)) { estTotal += pNum * item.qty; hasAnyPrice = true; }
         const thumb = getProductImage(item.product, item.color);
         return `
           <div class="cart-item">
             <img class="cart-thumb" src="${thumb}" alt="" />
             <div class="cart-item-info">
               <strong>CODE ${item.code} — ${tModel(item.product)}</strong>
-              <span>${tColor(item.color)} • ${item.size} • x${item.qty} ($${pNum * item.qty})</span>
+              <span>${tColor(item.color)} • ${item.size} • x${item.qty}${!isNaN(pNum) ? ` ($${pNum * item.qty})` : ` (${t("onRequest")})`}</span>
             </div>
             <button class="remove-btn" data-idx="${idx}">${t("remove")}</button>
           </div>
         `;
       }).join("");
 
-      totalRow.textContent = `${t("estTotal")} : $${estTotal.toFixed(0)}`;
+      totalRow.textContent = hasAnyPrice ? `${t("estTotal")} : $${estTotal.toFixed(0)}` : "";
 
       container.querySelectorAll(".remove-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1109,13 +1178,14 @@
     function sendToWhatsApp() {
       if (!state.cart.length) return;
       let estTotal = 0;
+      let hasAnyPrice = false;
       const lines = [t("waHeader"), ""];
       state.cart.forEach(item => {
         const pNum = parseFloat((item.prix || "").replace(",", "."));
-        if (!isNaN(pNum)) estTotal += pNum * item.qty;
+        if (!isNaN(pNum)) { estTotal += pNum * item.qty; hasAnyPrice = true; }
         lines.push(`• CODE ${item.code} | ${tModel(item.product)} | ${tColor(item.color)} | ${item.size} | ${t("waQty")}: ${item.qty}`);
       });
-      lines.push("", `${t("waTotal")}: $${estTotal.toFixed(0)}`);
+      if (hasAnyPrice) lines.push("", `${t("waTotal")}: $${estTotal.toFixed(0)}`);
       const note = document.getElementById("clientNote").value.trim();
       if (note) lines.push(`${t("waNote")}: ${note}`);
       window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
