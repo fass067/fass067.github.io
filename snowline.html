@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snow Line Laleli® — B2B WhatsApp Katalog Önizleme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f9f9f7;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #111827;
+      --primary-hover: #1f2937;
+      --link: #1d4ed8;
+      --accent: #16a34a;
+      --accent-hover: #15803d;
+      --badge-bg: #f3f4f6;
+      --danger: #dc2626;
+      --radius: 14px;
+      --shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 96px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a {
+      transition: transform 90ms ease, background-color 140ms ease, border-color 140ms ease, opacity 90ms ease;
+    }
+    button:active, a:active {
+      transform: scale(0.975);
+      opacity: 0.9;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .preview-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--link);
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand span.subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .lang-switch {
+      display: flex;
+      background: var(--badge-bg);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 16px auto;
+      padding: 0 16px;
+    }
+
+    .demo-banner {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      padding: 10px 13px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-media {
+      height: 330px;
+      background: #f5f5f4;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .code-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(17, 24, 39, 0.88);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      letter-spacing: 0.03em;
+    }
+
+    .stock-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #374151;
+      border: 1px solid rgba(17, 24, 39, 0.08);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+    }
+
+    .stock-badge.out { color: var(--danger); }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-price {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .card-price.muted-price {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .color-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+
+    .chip.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .chip.selected .color-dot {
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .qty-box button {
+      width: 30px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .qty-box span {
+      min-width: 24px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .add-btn {
+      flex: 1;
+      height: 36px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .add-btn:hover { background: var(--primary-hover); }
+    .add-btn:disabled { background: #9ca3af; cursor: not-allowed; }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 560px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.16);
+      z-index: 50;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .cart-bar.hidden {
+      transform: translate(-50%, 120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cart-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-count {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 7px;
+    }
+
+    .cart-bar-cta {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .drawer {
+      background: var(--surface);
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .drawer-header h2 { font-size: 1.05rem; font-weight: 800; }
+
+    .close-btn {
+      border: none;
+      background: var(--badge-bg);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 38vh;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-item-info { font-size: 0.86rem; }
+    .cart-item-info strong { display: block; }
+    .cart-item-info span { color: var(--muted); font-size: 0.78rem; }
+
+    .remove-btn {
+      border: none;
+      background: #fee2e2;
+      color: var(--danger);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .note-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+
+    .wa-submit {
+      width: 100%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wa-submit:hover { background: var(--accent-hover); }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-row">
+            <h1 id="companyTitle">Snow Line Laleli®</h1>
+            <a href="catalogue.html" class="preview-pill" id="previewBadge">Solvik Önizleme</a>
+          </div>
+          <span class="subtitle" id="subtitleText">Laleli Toptan • Mobil B2B WhatsApp Katalog Önizlemesi ($)</span>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="tr">TR</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input type="text" id="searchInput" placeholder="Kod (örn: 5205, 2054) veya model ara..." />
+      </div>
+
+      <div class="categories" id="categoryBar"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="demo-banner" id="demoBanner"></div>
+    <div class="meta-row">
+      <span id="countLabel">0 ürün</span>
+      <span id="unitHint">Seri: 44-46-48-50 (4 adet)</span>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <div class="cart-bar hidden" id="cartBar">
+    <div class="cart-bar-left">
+      <span class="cart-count" id="cartCount">0</span>
+      <span id="cartBarText">Siparişi gör</span>
+    </div>
+    <button class="cart-bar-cta" id="cartBarBtn">WhatsApp →</button>
+  </div>
+
+  <div class="modal-backdrop" id="cartModal">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2 id="drawerTitle">Sipariş Özeti</h2>
+        <button class="close-btn" id="closeDrawer" aria-label="Kapat">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div id="cartTotalRow" style="font-weight:800; font-size:0.95rem; text-align:right;"></div>
+      <input type="text" id="clientNote" class="note-input" placeholder="Adınız, şehir/ülke veya not (isteğe bağlı)" />
+      <button class="wa-submit" id="sendWaBtn">WhatsApp'tan Siparişi Gönder</button>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      companyName: "Snow Line Laleli®",
+      whatsappNumber: "905468265833",
+      defaultLang: "tr",
+      currency: "$",
+      sheetCsvUrl: ""
+    };
+
+    const PRODUCTS_5205 = {
+      "Noir & Blanc": "images/snowline/5205_noir_blanc.jpg",
+      "Noir": "images/snowline/5205_noir.jpg",
+      "Taupe": "images/snowline/5205_taupe.jpg",
+      "Chocolat": "images/snowline/5205_chocolat.jpg"
+    };
+
+    const PRODUCTS_2054 = {
+      "Violet": "images/snowline/2054_violet.jpg",
+      "Anthracite": "images/snowline/2054_anthracite.jpg",
+      "Jaune": "images/snowline/2054_jaune.jpg",
+      "Chocolat": "images/snowline/2054_chocolat.jpg"
+    };
+
+    const PRODUCTS_2008 = {
+      "Noir & Jaune": "images/snowline/2008_jaune.jpg",
+      "Noir & Rouge": "images/snowline/2008_rouge.jpg",
+      "Noir & Turquoise": "images/snowline/2008_turquoise.jpg",
+      "Noir & Fuchsia": "images/snowline/2008_fuchsia.jpg"
+    };
+
+    const PRODUCTS_1001 = {
+      "Menthe": "images/snowline/1001_menthe.jpg",
+      "Pêche": "images/snowline/1001_peche.jpg",
+      "Violet": "images/snowline/1001_violet.jpg",
+      "Jaune": "images/snowline/1001_jaune.jpg",
+      "Crème & Rouge": "images/snowline/1001_creme_rouge.jpg"
+    };
+
+    const DEMO_PRODUCTS = [
+      {
+        code: "5205",
+        categorie: "Uzun Elbise",
+        modele: "Robe Longue Plissée Perles",
+        modele_tr: "Taş İşlemeli Pileli Uzun Elbise",
+        modele_en: "Beaded Pleated Long Dress",
+        tailles: "44-46-48-50",
+        couleurs: "Noir & Blanc, Noir, Taupe, Chocolat",
+        prix: "69",
+        stock: "Stokta",
+        image_url: "images/snowline/5205_noir_blanc.jpg",
+        images: PRODUCTS_5205
+      },
+      {
+        code: "2054",
+        categorie: "Uzun Elbise",
+        modele: "Robe Longue Plissée Ceinture",
+        modele_tr: "Kemerli Pileli Uzun Elbise",
+        modele_en: "Belted Pleated Long Dress",
+        tailles: "44-46-48-50",
+        couleurs: "Violet, Anthracite, Jaune, Chocolat",
+        prix: "45",
+        stock: "Stokta",
+        image_url: "images/snowline/2054_violet.jpg",
+        images: PRODUCTS_2054
+      },
+      {
+        code: "2008",
+        categorie: "Ceket & Etek",
+        modele: "Ensemble Veste & Jupe Plissée",
+        modele_tr: "Ceket & Pileli Etek Takım",
+        modele_en: "Jacket & Pleated Skirt Set",
+        tailles: "44-46-48-50",
+        couleurs: "Noir & Jaune, Noir & Rouge, Noir & Turquoise, Noir & Fuchsia",
+        prix: "55",
+        stock: "Stokta",
+        image_url: "images/snowline/2008_jaune.jpg",
+        images: PRODUCTS_2008
+      },
+      {
+        code: "1001",
+        categorie: "Uzun Elbise",
+        modele: "Robe Longue Fleurie Boutonnée",
+        modele_tr: "Çiçek Desenli Uzun Elbise",
+        modele_en: "Floral Buttoned Long Dress",
+        tailles: "44-46-48-50",
+        couleurs: "Menthe, Pêche, Violet, Jaune, Crème & Rouge",
+        prix: "",
+        stock: "Stokta",
+        image_url: "images/snowline/1001_menthe.jpg",
+        images: PRODUCTS_1001
+      }
+    ];
+
+    const COLOR_HEX = {
+      "Noir & Blanc": "#18181b",
+      "Noir": "#111111",
+      "Taupe": "#7d6e63",
+      "Chocolat": "#472c22",
+      "Violet": "#53266d",
+      "Anthracite": "#2f3237",
+      "Jaune": "#d9dc1e",
+      "Noir & Jaune": "#eab308",
+      "Noir & Rouge": "#dc2626",
+      "Noir & Turquoise": "#0d9488",
+      "Noir & Fuchsia": "#db2777",
+      "Menthe": "#99c5b5",
+      "Pêche": "#f1b299",
+      "Crème & Rouge": "#b91c1c"
+    };
+
+    const CATEGORY_I18N = {
+      "Uzun Elbise": { tr: "Uzun Elbise", fr: "Robes Longues", en: "Long Dresses" },
+      "Ceket & Etek": { tr: "Ceket & Etek", fr: "Veste & Jupe", en: "Jacket & Skirt" }
+    };
+
+    const COLOR_I18N = {
+      "Noir & Blanc": { tr: "Siyah & Beyaz", fr: "Noir & Blanc", en: "Black & White" },
+      "Noir": { tr: "Siyah", fr: "Noir", en: "Black" },
+      "Taupe": { tr: "Vizon", fr: "Taupe", en: "Taupe" },
+      "Chocolat": { tr: "Kahve", fr: "Chocolat", en: "Brown" },
+      "Violet": { tr: "Mor", fr: "Violet", en: "Purple" },
+      "Anthracite": { tr: "Antrasit", fr: "Anthracite", en: "Charcoal" },
+      "Jaune": { tr: "Sarı", fr: "Jaune", en: "Yellow" },
+      "Noir & Jaune": { tr: "Siyah & Sarı", fr: "Noir & Jaune", en: "Black & Yellow" },
+      "Noir & Rouge": { tr: "Siyah & Kırmızı", fr: "Noir & Rouge", en: "Black & Red" },
+      "Noir & Turquoise": { tr: "Siyah & Turkuaz", fr: "Noir & Turquoise", en: "Black & Teal" },
+      "Noir & Fuchsia": { tr: "Siyah & Fuşya", fr: "Noir & Fuchsia", en: "Black & Fuchsia" },
+      "Menthe": { tr: "Mint", fr: "Menthe", en: "Mint Floral" },
+      "Pêche": { tr: "Şeftali", fr: "Pêche", en: "Peach Floral" },
+      "Crème & Rouge": { tr: "Krem & Kırmızı", fr: "Crème & Rouge", en: "Cream & Red" }
+    };
+
+    const I18N = {
+      tr: {
+        previewBadge: "Solvik Önizleme",
+        subtitle: "Laleli Toptan • Mobil B2B WhatsApp Katalog Önizlemesi ($)",
+        banner: "Snow Line Laleli® 2026 koleksiyonundan 4 modelle hazırlanmış canlı önizleme. Ürün, renk, fiyat ve stoklar kendi Google Sheet tablonuzdan anında güncellenir.",
+        search: "Kod (örn: 5205, 2054) veya model ara...",
+        all: "Tümü",
+        products: "model",
+        unitHint: "Seri: 44-46-48-50 (4 adet)",
+        color: "Renk",
+        size: "Beden / Seri",
+        add: "Ekle",
+        added: "Eklendi ✓",
+        inStock: "Stokta",
+        outStock: "Tükendi",
+        onRequest: "Fiyat sorunuz",
+        viewOrder: "Siparişi gör",
+        drawerTitle: "Sipariş Özeti",
+        notePlaceholder: "Adınız, şehir/ülke veya not (isteğe bağlı)",
+        sendWa: "WhatsApp'tan Siparişi Gönder",
+        remove: "Sil",
+        estTotal: "Tahmini toplam (adet başı)",
+        empty: "Aramanıza uygun model bulunamadı.",
+        waHeader: "Merhaba Snow Line Laleli, toptan sipariş talebim aşağıdadır:",
+        waQty: "Seri",
+        waNote: "Not / Müşteri",
+        waTotal: "Tahmini birim toplam"
+      },
+      fr: {
+        previewBadge: "Aperçu Solvik",
+        subtitle: "Grossiste Laleli • Aperçu Catalogue Mobile B2B WhatsApp ($)",
+        banner: "Aperçu en direct préparé avec 4 modèles de la collection Snow Line Laleli® 2026. Produits, couleurs, prix et stocks se mettent à jour depuis votre Google Sheet.",
+        search: "Rechercher par code (ex: 5205, 2054) ou modèle...",
+        all: "Tout",
+        products: "modèles",
+        unitHint: "Série : 44-46-48-50 (4 pcs)",
+        color: "Couleur",
+        size: "Série / Taille",
+        add: "Ajouter",
+        added: "Ajouté ✓",
+        inStock: "En stock",
+        outStock: "Rupture",
+        onRequest: "Sur demande",
+        viewOrder: "Voir ma commande",
+        drawerTitle: "Récapitulatif de commande",
+        notePlaceholder: "Votre nom, ville/pays ou remarque (optionnel)",
+        sendWa: "Envoyer la commande sur WhatsApp",
+        remove: "Retirer",
+        estTotal: "Total estimé (prix pièce)",
+        empty: "Aucun modèle trouvé pour cette recherche.",
+        waHeader: "Bonjour Snow Line Laleli, voici ma demande de commande grossiste :",
+        waQty: "Séries",
+        waNote: "Remarque / Client",
+        waTotal: "Total estimé (unitaire)"
+      },
+      en: {
+        previewBadge: "Solvik Preview",
+        subtitle: "Laleli Wholesale • Mobile B2B WhatsApp Catalog Preview ($)",
+        banner: "Live preview built with 4 models from the Snow Line Laleli® 2026 collection. Products, colors, prices and stock update directly from your Google Sheet.",
+        search: "Search by code (e.g. 5205, 2054) or model...",
+        all: "All",
+        products: "models",
+        unitHint: "Series: 44-46-48-50 (4 pcs)",
+        color: "Color",
+        size: "Size / Series",
+        add: "Add",
+        added: "Added ✓",
+        inStock: "In stock",
+        outStock: "Out of stock",
+        onRequest: "On request",
+        viewOrder: "View order",
+        drawerTitle: "Order Summary",
+        notePlaceholder: "Your name, city/country or note (optional)",
+        sendWa: "Send Order on WhatsApp",
+        remove: "Remove",
+        estTotal: "Estimated total (unit price)",
+        empty: "No models match your search.",
+        waHeader: "Hello Snow Line Laleli, here is my wholesale order request:",
+        waQty: "Series",
+        waNote: "Note / Client",
+        waTotal: "Estimated unit total"
+      }
+    };
+
+    let state = {
+      lang: CONFIG.defaultLang || "tr",
+      products: [],
+      category: "ALL",
+      search: "",
+      cart: [],
+      selections: {}
+    };
+
+    function tCat(cat) { return (CATEGORY_I18N[cat] && CATEGORY_I18N[cat][state.lang]) || cat; }
+    function tColor(col) { return (COLOR_I18N[col] && COLOR_I18N[col][state.lang]) || col; }
+    function tModel(p) {
+      if (state.lang === "tr" && p.modele_tr) return p.modele_tr;
+      if (state.lang === "en" && p.modele_en) return p.modele_en;
+      return p.modele;
+    }
+    function t(key) { return I18N[state.lang][key] || key; }
+
+    function isOutOfStock(stockStr) {
+      const s = (stockStr || "").toLowerCase();
+      return s.includes("rupture") || s.includes("tükendi") || s.includes("out") || s === "0" || s === "non";
+    }
+
+    function initSelections() {
+      state.products.forEach(p => {
+        const colors = (p.couleurs || "Standard").split(",").map(s => s.trim()).filter(Boolean);
+        const sizes = (p.tailles || "44-46-48-50").split(",").map(s => s.trim()).filter(Boolean);
+        state.selections[p.code] = {
+          color: colors[0] || "Standard",
+          size: sizes[0] || "44-46-48-50",
+          qty: 1
+        };
+      });
+    }
+
+    function getProductImage(p, color) {
+      if (p.images && p.images[color]) return p.images[color];
+      return p.image_url || "";
+    }
+
+    function renderStaticText() {
+      document.documentElement.lang = state.lang;
+      document.getElementById("companyTitle").textContent = CONFIG.companyName;
+      document.getElementById("previewBadge").textContent = t("previewBadge");
+      document.getElementById("subtitleText").textContent = t("subtitle");
+      document.getElementById("demoBanner").textContent = t("banner");
+      document.getElementById("searchInput").placeholder = t("search");
+      document.getElementById("unitHint").textContent = t("unitHint");
+      document.getElementById("cartBarText").textContent = t("viewOrder");
+      document.getElementById("drawerTitle").textContent = t("drawerTitle");
+      document.getElementById("clientNote").placeholder = t("notePlaceholder");
+      document.getElementById("sendWaBtn").textContent = t("sendWa");
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === state.lang);
+      });
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      const cats = ["ALL", ...new Set(state.products.map(p => p.categorie).filter(Boolean))];
+      bar.innerHTML = cats.map(c => `
+        <button class="cat-pill ${state.category === c ? "active" : ""}" data-cat="${c}">
+          ${c === "ALL" ? t("all") : tCat(c)}
+        </button>
+      `).join("");
+      bar.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const q = state.search.toLowerCase();
+      const filtered = state.products.filter(p => {
+        const matchCat = state.category === "ALL" || p.categorie === state.category;
+        const matchQ = !q ||
+          (p.code || "").toLowerCase().includes(q) ||
+          (p.modele || "").toLowerCase().includes(q) ||
+          (tModel(p) || "").toLowerCase().includes(q) ||
+          (p.couleurs || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById("countLabel").textContent = `${filtered.length} ${t("products")}`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">${t("empty")}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const sel = state.selections[p.code] || { color: "Standard", size: "44-46-48-50", qty: 1 };
+        const colors = (p.couleurs || "Standard").split(",").map(s => s.trim()).filter(Boolean);
+        const sizes = (p.tailles || "44-46-48-50").split(",").map(s => s.trim()).filter(Boolean);
+        const out = isOutOfStock(p.stock);
+        const priceNum = parseFloat((p.prix || "").replace(",", "."));
+        const hasPrice = !isNaN(priceNum);
+        const priceDisplay = hasPrice ? `${priceNum} ${CONFIG.currency}` : t("onRequest");
+        const modelLabel = tModel(p);
+        const imgSrc = getProductImage(p, sel.color);
+
+        return `
+          <article class="card" data-code="${p.code}">
+            <div class="card-media">
+              <img src="${imgSrc}" alt="${modelLabel}" loading="lazy" />
+              <span class="code-badge">CODE ${p.code}</span>
+              <span class="stock-badge ${out ? "out" : ""}">${out ? t("outStock") : t("inStock")}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <div class="card-title">${modelLabel}</div>
+                <div class="card-price ${hasPrice ? "" : "muted-price"}">${priceDisplay}</div>
+              </div>
+
+              <div>
+                <span class="field-label">${t("color")}</span>
+                <div class="chip-group">
+                  ${colors.map(col => `
+                    <button type="button" class="chip ${sel.color === col ? "selected" : ""}" data-type="color" data-val="${col}">
+                      <span class="color-dot" style="background:${COLOR_HEX[col] || "#9ca3af"}"></span>${tColor(col)}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div>
+                <span class="field-label">${t("size")}</span>
+                <div class="chip-group">
+                  ${sizes.map(sz => `
+                    <button type="button" class="chip ${sel.size === sz ? "selected" : ""}" data-type="size" data-val="${sz}">${sz}</button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="card-actions">
+                <div class="qty-box">
+                  <button type="button" data-qty="-1">−</button>
+                  <span class="qty-val">${sel.qty}</span>
+                  <button type="button" data-qty="1">+</button>
+                </div>
+                <button type="button" class="add-btn" ${out ? "disabled" : ""}>${t("add")}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".card").forEach(card => {
+        const code = card.dataset.code;
+        const product = state.products.find(x => x.code === code);
+
+        card.querySelectorAll(".chip").forEach(chip => {
+          chip.addEventListener("click", () => {
+            const type = chip.dataset.type;
+            const val = chip.dataset.val;
+            state.selections[code][type] = val;
+            card.querySelectorAll(`.chip[data-type="${type}"]`).forEach(c => {
+              c.classList.toggle("selected", c.dataset.val === val);
+            });
+            if (type === "color") {
+              const img = card.querySelector(".card-media img");
+              const nextSrc = getProductImage(product, val);
+              if (img && nextSrc) img.src = nextSrc;
+            }
+          });
+        });
+
+        card.querySelectorAll("[data-qty]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const delta = parseInt(btn.dataset.qty, 10);
+            state.selections[code].qty = Math.max(1, state.selections[code].qty + delta);
+            card.querySelector(".qty-val").textContent = state.selections[code].qty;
+          });
+        });
+
+        const addBtn = card.querySelector(".add-btn");
+        addBtn.addEventListener("click", () => {
+          const sel = state.selections[code];
+          const existing = state.cart.find(
+            i => i.code === code && i.color === sel.color && i.size === sel.size
+          );
+          if (existing) {
+            existing.qty += sel.qty;
+          } else {
+            state.cart.push({
+              code: product.code,
+              product,
+              color: sel.color,
+              size: sel.size,
+              qty: sel.qty,
+              prix: product.prix
+            });
+          }
+          addBtn.textContent = t("added");
+          setTimeout(() => { addBtn.textContent = t("add"); }, 900);
+          renderCartBar();
+        });
+      });
+    }
+
+    function renderCartBar() {
+      const bar = document.getElementById("cartBar");
+      const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("cartCount").textContent = totalItems;
+      bar.classList.toggle("hidden", totalItems === 0);
+    }
+
+    function renderDrawer() {
+      const container = document.getElementById("cartItems");
+      const totalRow = document.getElementById("cartTotalRow");
+
+      if (!state.cart.length) {
+        document.getElementById("cartModal").classList.remove("open");
+        return;
+      }
+
+      let estTotal = 0;
+      let hasAnyPrice = false;
+
+      container.innerHTML = state.cart.map((item, idx) => {
+        const pNum = parseFloat((item.prix || "").replace(",", "."));
+        if (!isNaN(pNum)) {
+          estTotal += pNum * item.qty;
+          hasAnyPrice = true;
+        }
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <strong>CODE ${item.code} — ${tModel(item.product)}</strong>
+              <span>${tColor(item.color)} • ${item.size} • x${item.qty}${!isNaN(pNum) ? ` (${pNum * item.qty} ${CONFIG.currency})` : ` (${t("onRequest")})`}</span>
+            </div>
+            <button class="remove-btn" data-idx="${idx}">${t("remove")}</button>
+          </div>
+        `;
+      }).join("");
+
+      totalRow.textContent = hasAnyPrice ? `${t("estTotal")} : ${estTotal.toFixed(0)} ${CONFIG.currency}` : "";
+
+      container.querySelectorAll(".remove-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.cart.splice(parseInt(btn.dataset.idx, 10), 1);
+          renderCartBar();
+          renderDrawer();
+        });
+      });
+    }
+
+    function sendToWhatsApp() {
+      if (!state.cart.length) return;
+      let estTotal = 0;
+      let hasAnyPrice = false;
+
+      const lines = [t("waHeader"), ""];
+      state.cart.forEach(item => {
+        const pNum = parseFloat((item.prix || "").replace(",", "."));
+        if (!isNaN(pNum)) { estTotal += pNum * item.qty; hasAnyPrice = true; }
+        lines.push(`• CODE ${item.code} | ${tModel(item.product)} | ${tColor(item.color)} | ${item.size} | ${t("waQty")}: ${item.qty}`);
+      });
+
+      if (hasAnyPrice) {
+        lines.push("", `${t("waTotal")}: ${estTotal.toFixed(0)} ${CONFIG.currency}`);
+      }
+
+      const note = document.getElementById("clientNote").value.trim();
+      if (note) {
+        lines.push(`${t("waNote")}: ${note}`);
+      }
+
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+    }
+
+    function renderAll() {
+      renderStaticText();
+      renderCategories();
+      renderProducts();
+      renderCartBar();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        renderAll();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("cartBar").addEventListener("click", () => {
+      renderDrawer();
+      document.getElementById("cartModal").classList.add("open");
+    });
+
+    document.getElementById("closeDrawer").addEventListener("click", () => {
+      document.getElementById("cartModal").classList.remove("open");
+    });
+
+    document.getElementById("cartModal").addEventListener("click", e => {
+      if (e.target.id === "cartModal") {
+        document.getElementById("cartModal").classList.remove("open");
+      }
+    });
+
+    document.getElementById("sendWaBtn").addEventListener("click", sendToWhatsApp);
+
+    state.products = DEMO_PRODUCTS;
+    initSelections();
+    renderAll();
+  </script>
+</body>
+</html>
