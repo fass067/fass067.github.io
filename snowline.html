@@ -186,12 +186,12 @@
       z-index: 1;
       max-width: 1040px;
       margin: 0 auto;
-      padding: 16px 16px 10px;
+      padding: 28px 16px 18px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
     }
 
     .pill-wholesale {
@@ -278,10 +278,10 @@
       z-index: 1;
       max-width: 1040px;
       margin: 0 auto;
-      padding: 4px 16px 12px;
+      padding: 4px 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 12px;
     }
 
     @media (min-width: 680px) {
@@ -438,6 +438,14 @@
       position: relative;
       overflow: hidden;
       cursor: zoom-in;
+    }
+
+    .photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(12, 12, 14, 0.28) 0%, transparent 22%, transparent 74%, rgba(12, 12, 14, 0.58) 100%);
     }
 
     .photo-wrap img {
@@ -1144,7 +1152,12 @@
       <span id="heroPill">Sadece Toptan · Laleli Showroom</span>
     </div>
     <h1 class="hero-title" id="heroTitle">Yeni sezon <em>Snow Line</em> koleksiyonu</h1>
-
+    <p class="hero-sub" id="heroSub">Modelinizi, renginizi ve serinizi seçin; düzenli toptan siparişinizi tek tıkla WhatsApp üzerinden iletin.</p>
+    <div class="hero-stats">
+      <span class="stat-chip"><strong id="statSeries">44-46-48-50</strong> <span id="statSeriesLabel">Seri</span></span>
+      <span class="stat-chip"><strong>18</strong> <span id="statPhotosLabel">HD Fotoğraf</span></span>
+      <span class="stat-chip"><strong>TR / FR / EN</strong></span>
+    </div>
   </section>
 
   <section class="controls">
@@ -1163,12 +1176,6 @@
       <span id="unitHint">Toptan · Seri 44-46-48-50</span>
     </div>
     <div class="grid" id="productGrid"></div>
-    <p class="hero-sub" id="heroSub" style="margin:24px auto 0; text-align:center;">Modelinizi, renginizi ve serinizi seçin; düzenli toptan siparişinizi tek tıkla WhatsApp üzerinden iletin.</p>
-    <div class="hero-stats" style="margin-top:12px;">
-      <span class="stat-chip"><strong id="statSeries">44-46-48-50</strong> <span id="statSeriesLabel">Seri</span></span>
-      <span class="stat-chip"><strong>18</strong> <span id="statPhotosLabel">HD Fotoğraf</span></span>
-      <span class="stat-chip"><strong>TR / FR / EN</strong></span>
-    </div>
     <footer class="catalog-footer">
       <span id="footerNote">Snow Line Laleli® için özel B2B WhatsApp katalog önizlemesi</span>
       <div class="footer-links">
@@ -1544,12 +1551,21 @@
           <article class="card" data-code="${p.code}">
             <div class="photo-wrap">
               <img src="${imgSrc}" alt="${modelLabel}" loading="lazy" />
+              <span class="code-badge">CODE ${p.code}</span>
+              <span class="series-badge">${p.tailles}</span>
+              <span class="photo-color-tag">
+                <span class="photo-color-dot" style="background:${COLOR_HEX[sel.color] || "#9ca3af"}"></span>
+                <span class="photo-color-text">${tColor(sel.color)}</span>
+              </span>
+              <span class="zoom-hint" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+              </span>
             </div>
             <div class="card-body">
               <div class="card-head">
                 <div>
-                  <div class="card-cat" style="color:var(--gold-bright); margin-top:0; margin-bottom:2px;">CODE ${p.code} · ${tCat(p.categorie)}</div>
                   <div class="card-title">${modelLabel}</div>
+                  <div class="card-cat">${tCat(p.categorie)}</div>
                 </div>
                 ${hasPrice
                   ? `<div class="card-price">$${priceNum}<small>${t("perPiece")}</small></div>`
@@ -1608,6 +1624,8 @@
             state.selections[code].color = col;
             card.querySelectorAll(".swatch").forEach(b => b.classList.toggle("active", b.dataset.color === col));
             card.querySelector(".active-color-name").textContent = tColor(col);
+            card.querySelector(".photo-color-text").textContent = tColor(col);
+            card.querySelector(".photo-color-dot").style.background = COLOR_HEX[col] || "#9ca3af";
             const nextSrc = getProductImage(product, col);
             if (nextSrc && imgEl.getAttribute("src") !== nextSrc) {
               imgEl.style.opacity = "0.45";
