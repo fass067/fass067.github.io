@@ -67,7 +67,9 @@
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-zinc-400">
         <a href="/" class="text-[#111827] dark:text-white font-semibold" data-i18n="nav_home">Accueil</a>
         <a href="#systemes" class="hover:text-[#1D4ED8] dark:hover:text-blue-400" data-i18n="nav_systems">Systèmes</a>
+        <!-- Temporairement masqué jusqu'à 3 clients signés
         <a href="packs.html" class="hover:text-[#1D4ED8] dark:hover:text-blue-400" data-i18n="nav_packs">Packs</a>
+        -->
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -94,7 +96,9 @@
       <div class="max-w-5xl mx-auto px-4 h-11 flex items-center justify-around text-xs font-medium text-slate-600 dark:text-zinc-400">
         <a href="/" class="text-[#111827] dark:text-white font-semibold" data-i18n="nav_home">Accueil</a>
         <a href="#systemes" class="hover:text-[#1D4ED8] dark:hover:text-blue-400" data-i18n="nav_systems">Systèmes</a>
+        <!-- Temporairement masqué jusqu'à 3 clients signés
         <a href="packs.html" class="text-[#1D4ED8] dark:text-blue-400 font-semibold" data-i18n="nav_packs_badge">Packs (−20 %)</a>
+        -->
       </div>
     </nav>
   </header>
@@ -161,11 +165,11 @@
     <!-- 3 Service Cards with Crisp Light-Mode Product Miniatures -->
     <section id="systemes" class="max-w-5xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
       <div class="mb-12 sm:mb-14 space-y-2">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400" data-i18n="home_sys_kicker">3 systèmes prêts à déployer</p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400" data-i18n="home_sys_kicker">2 systèmes prêts à déployer</p>
         <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#111827] dark:text-white" data-i18n="home_sys_title">Choisissez le système à tester.</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
         <!-- Card 1: System 01 — Editorial Video Preview -->
         <a href="assistant.html" class="service-card-da group rounded-2xl p-6 flex flex-col justify-between gap-6 min-w-0">
           <div class="space-y-5">
@@ -242,7 +246,7 @@
             <div>
               <div class="flex items-center justify-between gap-2">
                 <p class="text-xs font-medium text-slate-500 dark:text-zinc-400" data-i18n="card2_num">Système 02</p>
-                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-[#F9F9F7] border border-[#E5E7EB] dark:border-white/10 dark:bg-white/[0.04] text-[#111827] dark:text-zinc-200 tabular-nums" data-i18n="card2_price">650 $</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-[#F9F9F7] border border-[#E5E7EB] dark:border-white/10 dark:bg-white/[0.04] text-[#111827] dark:text-zinc-200 tabular-nums" data-i18n="card2_price">290–350 $</span>
               </div>
               <h3 class="mt-3 text-lg font-bold tracking-[-0.02em] text-[#111827] dark:text-white leading-snug" data-i18n="card2_title">
                 Catalogue PDF → Mini-App WhatsApp
@@ -259,63 +263,7 @@
           </div>
         </a>
 
-        <!-- Card 3: System 03 — Editorial Video Preview -->
-        <a href="backoffice.html" class="service-card-da group rounded-2xl p-6 flex flex-col justify-between gap-6 min-w-0">
-          <div class="space-y-5">
-            <div class="mini-stage-da mini-stage-video relative aspect-video rounded-xl overflow-hidden">
-              <video
-                class="card-preview-video absolute inset-0 w-full h-full object-cover"
-                src="videos/offre3_backoffice.mp4"
-                autoplay
-                muted
-                loop
-                playsinline
-                webkit-playsinline
-                disablepictureinpicture
-                preload="auto"
-                poster="videos/offre3_poster.jpg"
-                onloadeddata="this.muted=true;this.play().catch(function(){})"
-                aria-label="Aperçu animé — Back-Office Google Workspace Factures"
-              ></video>
-              <span class="pointer-events-none absolute bottom-2 right-2 z-10 rounded-md bg-white/92 dark:bg-zinc-950/88 backdrop-blur-sm border border-[#E5E7EB] dark:border-white/15 px-2 py-0.5 text-[10px] font-semibold tracking-tight text-[#111827] dark:text-zinc-100">
-                PDF → Sheets
-              </span>
-            </div>
-
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <p class="text-xs font-medium text-slate-500 dark:text-zinc-400" data-i18n="card3_num">Système 03</p>
-                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-[#F9F9F7] border border-[#E5E7EB] dark:border-white/10 dark:bg-white/[0.04] text-[#111827] dark:text-zinc-200 tabular-nums" data-i18n="card3_price">890 $</span>
-              </div>
-              <h3 class="mt-3 text-lg font-bold tracking-[-0.02em] text-[#111827] dark:text-white leading-snug" data-i18n="card3_title">
-                Back-Office Google Workspace Factures
-              </h3>
-              <p class="mt-2.5 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed" data-i18n="card3_desc">
-                Lit vos factures et devis PDF automatiquement, met à jour votre tableau de bord multi-devises et isole les scans flous.
-              </p>
-            </div>
-          </div>
-
-          <div class="pt-4 border-t border-[#E5E7EB] dark:border-white/[0.08] text-sm font-semibold text-[#1D4ED8] dark:text-blue-400 flex items-center justify-between">
-            <span data-i18n="card_cta">En savoir plus &amp; tester</span>
-            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </div>
-        </a>
-      </div>
-
-      <!-- Clean Bundle Banner pointing to packs.html -->
-      <div class="mt-12 panel-da rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div class="space-y-1.5 max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400" data-i18n="home_bundle_kicker">Offre Pack · Jusqu’à −20 % de remise immédiate</p>
-          <p class="font-bold text-lg text-[#111827] dark:text-white" data-i18n="home_bundle_title">Combiner plusieurs offres (jusqu’à −20 %)</p>
-          <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed" data-i18n="home_bundle_desc">
-            Associez 2 systèmes à tarif pack ou les 3 systèmes ensemble pour bénéficier de −20 % de réduction immédiate.
-          </p>
-        </div>
-        <a href="packs.html" class="btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shrink-0">
-          <span data-i18n="home_bundle_cta">Voir les packs &amp; la réduction</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
+        <!-- Card 3 (Back-Office) et bannière Packs temporairement masqués jusqu'à 3 clients signés -->
       </div>
     </section>
 
@@ -396,8 +344,8 @@
         </p>
         <div class="flex flex-wrap items-center gap-5 text-xs shrink-0">
           <button type="button" id="open-legal-btn" class="hover:text-[#1D4ED8] dark:hover:text-blue-400 underline underline-offset-4 decoration-slate-300 dark:decoration-zinc-700" data-i18n="footer_legal_btn">Mentions légales &amp; Confidentialité</button>
-          <a href="https://github.com/fass067" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#1D4ED8] dark:hover:text-blue-400">
-            <span>GitHub</span>
+          <a href="https://wa.me/905340774648" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#1D4ED8] dark:hover:text-blue-400 font-medium">
+            <span>Appel 5–10 min</span>
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
           <a href="https://solvik.studio/catalogue_whatsapp.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#1D4ED8] dark:hover:text-blue-400">
@@ -440,6 +388,6 @@
     </div>
   </div>
 
-  <script src="assets/solvik.js?v=20261227v5"></script>
+  <script src="assets/solvik.js?v=20261230v1"></script>
 </body>
 </html>

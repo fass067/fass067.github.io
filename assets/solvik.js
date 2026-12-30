@@ -55,7 +55,7 @@
       mv3_row_status: 'Classée',
 
       // Homepage Services Cards
-      home_sys_kicker: '3 systèmes prêts à déployer',
+      home_sys_kicker: '2 systèmes prêts à déployer',
       home_sys_title: 'Choisissez le système à tester.',
       card_cta: 'En savoir plus & tester',
       card1_num: 'Système 01',
@@ -63,7 +63,7 @@
       card1_title: 'Assistant IA WhatsApp & Instagram 24/7',
       card1_desc: 'Répond à vos clients en français, turc ou anglais, qualifie chaque demande et réserve vos créneaux automatiquement.',
       card2_num: 'Système 02',
-      card2_price: '650 $',
+      card2_price: '290–350 $',
       card2_title: 'Catalogue PDF → Mini-App WhatsApp',
       card2_desc: 'Transforme votre catalogue PDF en page mobile rapide (FR/TR/EN) avec variantes couleur et commande pré-remplie en 1 clic.',
       card3_num: 'Système 03',
@@ -158,13 +158,13 @@
       s2_wa_hint: 'Testez les pastilles couleur, la quantité ou la langue (FR / TR / EN) pour voir le message se mettre à jour (1 série = 5 pcs, tailles 1–5).',
       s2_open_btn: 'Ouvrir la démo Catalogue B2B',
       s2_price_lbl: 'Forfait unique · Livré en 3–5 jours',
-      s2_price_split: '325 $ au cadrage · 325 $ après validation',
+      s2_price_split: '12 000–15 000 ₺ · 50 % validation · 50 % livraison',
       s2_acc_1_t: 'Hébergement & options de mise à jour',
       s2_acc_1_d: '0 $ / mois Solvik obligatoire et 0 $ / mois d’hébergement sur votre propre compte. Option maintenance sans engagement : 99 $ / mois (2 mises à jour/mois) ou 149 $ / mois (mises à jour hebdomadaires sous 24 h).',
       s2_acc_2_t: 'Autonomie sur votre catalogue',
       s2_acc_2_d: 'Ajoutez de nouveaux modèles, ajustez vos tarifs ou masquez une rupture de stock depuis votre Google Sheet dédié — sans repayer à chaque saison.',
       s2_acc_3_t: 'Garanties & règlement',
-      s2_acc_3_d: 'Aperçu gratuit sur 1 page de votre vrai PDF sous 24 h, règlement 50 % / 50 % (325 $ / 325 $), remboursement complet si non satisfait et 30 jours de garantie corrective.',
+      s2_acc_3_d: 'Aperçu gratuit sur 1 page de votre vrai PDF sous 24 h, règlement 50 % / 50 % (50 % validation / 50 % livraison), remboursement complet si non satisfait et 30 jours de garantie corrective.',
 
       // System 03 — Back-Office Page (5–7 jours)
       s3_kicker: 'Système 03 · PME · Cabinets · Export',
@@ -280,7 +280,7 @@
       mv3_row_status: 'İşlendi',
 
       // Homepage Services Cards
-      home_sys_kicker: 'Kuruluma hazır 3 sistem',
+      home_sys_kicker: 'Kuruluma hazır 2 sistem',
       home_sys_title: 'Test etmek istediğiniz sistemi seçin.',
       card_cta: 'Detaylar & canlı test',
       card1_num: 'Sistem 01',
@@ -288,7 +288,7 @@
       card1_title: '7/24 WhatsApp & Instagram AI Asistanı',
       card1_desc: 'Müşterilerinize FR/TR/EN dillerinde anında yanıt verir, talepleri sınıflandırır ve takviminize otomatik randevu ekler.',
       card2_num: 'Sistem 02',
-      card2_price: '650 $',
+      card2_price: '12 000–15 000 ₺',
       card2_title: 'PDF Katalog → WhatsApp Mini-App',
       card2_desc: 'Ağır PDF katalogları 3 dilli hızlı mobil sayfaya dönüştürür; renk seçimi ve tek tıkla hazır WhatsApp siparişi sunar.',
       card3_num: 'Sistem 03',
@@ -383,13 +383,13 @@
       s2_wa_hint: 'Mesajın anlık güncellenmesini görmek için renkleri, seri adedini veya dili değiştirin (1 seri = 5 adet, beden 1–5).',
       s2_open_btn: 'B2B Katalog Demosunu Aç',
       s2_price_lbl: 'Tek seferlik · 3–5 günde teslim',
-      s2_price_split: '325 $ başlangıç · 325 $ onay sonrası',
+      s2_price_split: '290–350 $ · %50 onayda · %50 teslimde',
       s2_acc_1_t: 'Barındırma ve güncelleme seçenekleri',
       s2_acc_1_d: '0 $ / ay zorunlu Solvik ücreti ve kendi hesabınızda 0 $ / ay barındırma. İsteğe bağlı taahhütsüz bakım: 99 $ / ay (ayda 2 güncelleme) veya 149 $ / ay (haftalık 24 saat içinde güncelleme).',
       s2_acc_2_t: 'Katalogda tam bağımsızlık',
       s2_acc_2_d: 'Yeni modelleri eklemek, fiyatları değiştirmek veya tükenen ürünleri gizlemek için size özel Google Sheet’i kullanabilirsiniz — her sezon yeniden ödeme yapmazsınız.',
       s2_acc_3_t: 'Garanti ve ödeme',
-      s2_acc_3_d: 'Gerçek PDF’inizden 1 sayfa ile 24 saatte ücretsiz önizleme, %50 / %50 ödeme (325 $ / 325 $), memnun kalmazsanız tam iade ve 30 gün düzeltme garantisi.',
+      s2_acc_3_d: 'Gerçek PDF’inizden 1 sayfa ile 24 saatte ücretsiz önizleme, %50 / %50 ödeme (%50 onay / %50 teslim), memnun kalmazsanız tam iade ve 30 gün düzeltme garantisi.',
 
       // System 03 — Back-Office Page (5–7 gün)
       s3_kicker: 'Sistem 03 · KOBİ · Ofisler · İhracat',
@@ -505,7 +505,7 @@
       mv3_row_status: 'Logged',
 
       // Homepage Services Cards
-      home_sys_kicker: '3 turnkey systems',
+      home_sys_kicker: '2 turnkey systems',
       home_sys_title: 'Pick a system to explore and test.',
       card_cta: 'Learn more & test',
       card1_num: 'System 01',
@@ -513,7 +513,7 @@
       card1_title: '24/7 WhatsApp & Instagram AI Assistant',
       card1_desc: 'Replies to leads in French, Turkish or English, filters duplicates and books appointments automatically into your calendar.',
       card2_num: 'System 02',
-      card2_price: '$650',
+      card2_price: '$290–$350',
       card2_title: 'PDF Catalogue → WhatsApp Mini-App',
       card2_desc: 'Turns heavy PDF catalogues into a fast trilingual mobile storefront with live color switches and 1-click WhatsApp orders.',
       card3_num: 'System 03',
@@ -608,13 +608,13 @@
       s2_wa_hint: 'Switch color swatches, quantity or language (FR / TR / EN) to watch the WhatsApp order update live (1 set = 5 pcs, sizes 1–5).',
       s2_open_btn: 'Open B2B Catalogue Demo',
       s2_price_lbl: 'One-time fee · Delivered in 3–5 days',
-      s2_price_split: '$325 on scope · $325 on approval',
+      s2_price_split: '12,000–15,000 TRY · 50% on approval · 50% on delivery',
       s2_acc_1_t: 'Hosting & update options',
       s2_acc_1_d: '$0 / mo mandatory Solvik fee and $0 / mo hosting on your own account. Optional maintenance (no lock-in): $99 / mo (2 updates/month) or $149 / mo (weekly 24h turnaround).',
       s2_acc_2_t: 'Self-serve catalogue updates',
       s2_acc_2_d: 'Add new styles, update prices or hide out-of-stock items from your dedicated Google Sheet — no need to repay every season.',
       s2_acc_3_t: 'Guarantee & payment',
-      s2_acc_3_d: 'Free preview on 1 page of your real PDF in 24h, 50% / 50% payment ($325 / $325), full refund if not satisfied and 30-day bug-fix warranty.',
+      s2_acc_3_d: 'Free preview on 1 page of your real PDF in 24h, 50% / 50% payment (50% approval / 50% delivery), full refund if not satisfied and 30-day bug-fix warranty.',
 
       // System 03 — Back-Office Page (5–7 days)
       s3_kicker: 'System 03 · SMBs · Firms · Export',
